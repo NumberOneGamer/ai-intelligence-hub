@@ -31,10 +31,11 @@ class PublishingService:
     def _admin(self, actor):
         """Human-approval identity: the existing trusted Telegram identity mechanism (AIH_ADMIN_USER_IDS)."""
         atype, _ = _actor(actor)
-        if atype != "HUMAN" or (self.admins and actor not in self.admins):
-            raise PermissionError("not an authorised editor/admin")
         if atype != "HUMAN":
             raise PermissionError("AI cannot approve, schedule or publish")
+        # Fail closed (Phase 8 finding P8-F01): an empty or missing allowlist authorises nobody. It used to authorise every id.
+        if not self.admins or actor not in self.admins:
+            raise PermissionError("not an authorised editor/admin")
 
     def get(self, publication_id):
         return self.c.execute("SELECT * FROM pub_publication WHERE publication_id=?", (publication_id,)).fetchone()

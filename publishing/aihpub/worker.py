@@ -23,14 +23,24 @@ def recover_interrupted(conn, clock=utcnow, stale_seconds=600):
     cut = iso(now - dt.timedelta(seconds=stale_seconds))
     n = 0
     for j in conn.execute("SELECT * FROM pub_job WHERE status='RUNNING' AND last_attempt_at < ?", (cut,)).fetchall():
-        write(conn, "UPDATE pub_job SET status='QUEUED', next_attempt_at=?, updated_at=? WHERE job_id=? AND status='RUNNING'",
-              (iso(now), iso(now), j["job_id"]))
+        ambiguous = 0
         for t in conn.execute("SELECT * FROM pub_target WHERE publication_id=? AND status='SENDING'", (j["publication_id"],)).fetchall():
             if t["telegram_message_id"] is not None:
                 write(conn, "UPDATE pub_target SET status='SENT', published_at=COALESCE(published_at, ?) WHERE target_id=?", (iso(now), t["target_id"]))
             else:
-                write(conn, "UPDATE pub_target SET status='PENDING' WHERE target_id=?", (t["target_id"],))
-        history.record(conn, j["publication_id"], "JOB_RECOVERED", "SYSTEM", None, clock, job_id=j["job_id"])
+                # The process died while this send was in flight: Telegram may or may not have delivered it. A blind resend can post
+                # twice, so the target is held for operator reconciliation (Phase 8 finding P8-F03, brief rule: no blind retry).
+                write(conn, "UPDATE pub_target SET status='UNCERTAIN', last_error='process interrupted during send; delivery unknown' WHERE target_id=?", (t["target_id"],))
+                ambiguous += 1
+        if ambiguous:
+            write(conn, "UPDATE pub_job SET status='UNCERTAIN', updated_at=?, last_error='interrupted during send; operator reconciliation required' WHERE job_id=? AND status='RUNNING'",
+                  (iso(now), j["job_id"]))
+            write(conn, "UPDATE pub_publication SET status='PUBLISH_FAILED', updated_at=? WHERE publication_id=?", (iso(now), j["publication_id"]))
+            history.record(conn, j["publication_id"], "JOB_RECOVERED_UNCERTAIN", "SYSTEM", None, clock, job_id=j["job_id"])
+        else:
+            write(conn, "UPDATE pub_job SET status='QUEUED', next_attempt_at=?, updated_at=? WHERE job_id=? AND status='RUNNING'",
+                  (iso(now), iso(now), j["job_id"]))
+            history.record(conn, j["publication_id"], "JOB_RECOVERED", "SYSTEM", None, clock, job_id=j["job_id"])
         n += 1
     return n
 

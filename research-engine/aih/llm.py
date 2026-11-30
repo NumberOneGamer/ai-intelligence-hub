@@ -1,7 +1,7 @@
 """Provider-independent LLM interface. The engine works without any provider (NullProvider).
 Credentials come from the environment only. A spending cap is mandatory: with no AIH_LLM_MAX_USD set, no paid
 call is made (docs/03-ai-research-engine/05)."""
-import json, os, time, urllib.request, urllib.error
+import json, math, os, time, urllib.request, urllib.error
 
 
 class ProviderError(Exception):
@@ -46,6 +46,8 @@ class OpenAICompatibleProvider(LLMProvider):
         if not self.base.startswith("https://"): raise ProviderError("base URL must be https")
         try: self.cap = float(env.get("AIH_LLM_MAX_USD", ""))
         except ValueError: raise ProviderError("AIH_LLM_MAX_USD must be set to a number (spending cap in USD) before any paid call")
+        if not (math.isfinite(self.cap) and self.cap > 0):      # Phase 8 finding P8-F06: nan/inf/negative caps disabled the limit
+            raise ProviderError("AIH_LLM_MAX_USD must be a finite number greater than 0")
         self.p_in = float(env.get("AIH_LLM_PRICE_IN_PER_MTOK", "nan")); self.p_out = float(env.get("AIH_LLM_PRICE_OUT_PER_MTOK", "nan"))
         self.spent = 0.0; self.transport = transport or self._http; self.retries = 2
 
@@ -68,7 +70,11 @@ class OpenAICompatibleProvider(LLMProvider):
                 ti, to = u.get("prompt_tokens"), u.get("completion_tokens")
                 cost = None
                 if ti is not None and to is not None and self.p_in == self.p_in and self.p_out == self.p_out:
-                    cost = (ti * self.p_in + to * self.p_out) / 1e6; self.spent += cost
+                    cost = (ti * self.p_in + to * self.p_out) / 1e6
+                    if cost < 0: cost = self.cap       # a negative price must never refund the budget
+                    self.spent += cost
+                else:
+                    self.spent = self.cap              # unknown cost: fail closed, the cap is treated as used (P8-F06)
                 return json.loads(text), {"tokens_in": ti, "tokens_out": to, "cost_usd": cost}
             except (urllib.error.URLError, TimeoutError, KeyError, ValueError, json.JSONDecodeError) as e:
                 last = type(e).__name__          # never include headers or keys in errors

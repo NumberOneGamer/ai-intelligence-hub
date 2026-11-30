@@ -113,6 +113,8 @@ def validate_target(url: str, resolver=default_resolver):
     host = urllib.parse.urlsplit(n).hostname
     if host in {"localhost"} or host.endswith((".localhost", ".local", ".internal", ".lan")):
         raise UnsafeURL("local hostname")
+    if not re.fullmatch(r"[a-z0-9.-]+", host):     # Phase 8 finding P8-F08: only plain ASCII hostnames (defence in depth)
+        raise UnsafeURL("hostname has unusual characters")
     if _looks_like_ip_literal(host) or ":" in host:
         raise UnsafeURL("IP literal hosts are not allowed")
     try:

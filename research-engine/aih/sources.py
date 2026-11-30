@@ -1,6 +1,10 @@
 import hashlib, json, urllib.parse
 from .db import *
-SHARED_HOSTS = {'github.com', 'githubusercontent.com', 'gitlab.com', 'huggingface.co'}
+SHARED_HOSTS = {'github.com', 'githubusercontent.com', 'gitlab.com', 'huggingface.co',
+                # Phase 8 finding P8-F07: anyone can register a subdomain here, so the domain alone proves nothing
+                'github.io', 'vercel.app', 'netlify.app', 'pages.dev', 'herokuapp.com', 'web.app', 'firebaseapp.com',
+                'onrender.com', 'fly.dev', 'azurewebsites.net', 'notion.site', 'webflow.io', 'wixsite.com', 'blogspot.com',
+                'workers.dev', 'streamlit.app', 'gradio.live', 'replit.app', 'repl.co', 'glitch.me', 'surge.sh'}
 from .urlsafe import SafeFetcher, FetchError, UnsafeURL, normalize_url, registrable_domain
 
 

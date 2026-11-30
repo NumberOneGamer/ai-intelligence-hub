@@ -101,6 +101,8 @@ class App:
                 n = int(env.get("CONTENT_LENGTH") or 0)
             except ValueError:
                 n = 0
+            if n < 0:       # Phase 8 finding P8-F08: read(-1) would wait for the client to close the connection
+                return "400 Bad Request", self._headers(), "bad request"
             if n > MAX_BODY:
                 return "413 Payload Too Large", self._headers(), "too large"
             form = {k: v[0] for k, v in parse_qs(env["wsgi.input"].read(n).decode("utf-8", "replace"), keep_blank_values=True).items()}

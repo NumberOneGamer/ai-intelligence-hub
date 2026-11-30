@@ -94,6 +94,7 @@ def add_corroboration(c, claim_id, source_id, quote, role="CORROBORATING"):
     if role == "CONTRADICTING" and cl["state"] in ("PROPOSED", "VERIFIED", "EXPIRED"):
         _transition(c, claim_id, "DISPUTED", "system", "contradicting evidence added")
         c.execute("UPDATE claim SET state='DISPUTED', updated_at=? WHERE claim_id=?", (now(), claim_id))
+        refresh_tool_status(c, cl["tool_id"])      # Phase 8 finding P8-F05: the tool status must not stay VERIFIED while a claim is DISPUTED
 
 
 def verify_claim(c, claim_id, reviewer, attest_opened_source=False, note=None):

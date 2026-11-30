@@ -105,12 +105,12 @@ class Scheduling(unittest.TestCase):
         self.conn.execute("UPDATE pub_target SET status='SENDING' WHERE publication_id=?", (pid,))
         n = worker.recover_interrupted(self.conn, stale_seconds=600)
         self.assertEqual(n, 1)
-        self.assertEqual(self.conn.execute("SELECT status FROM pub_job WHERE publication_id=?", (pid,)).fetchone()[0], "QUEUED")
-        self.assertEqual(self.conn.execute("SELECT status FROM pub_target WHERE publication_id=?", (pid,)).fetchone()[0], "PENDING")
+        # Phase 8 (P8-F03): delivery is unknown, so the target is held UNCERTAIN for an operator and is never blindly re-sent
+        self.assertEqual(self.conn.execute("SELECT status FROM pub_job WHERE publication_id=?", (pid,)).fetchone()[0], "UNCERTAIN")
+        self.assertEqual(self.conn.execute("SELECT status FROM pub_target WHERE publication_id=?", (pid,)).fetchone()[0], "UNCERTAIN")
         client = FakeClient()
         worker.process_due(self.conn, TelegramPublisher(client), self.c)
-        self.assertEqual(len(client.calls), 1)
-        self.assertEqual(self.svc.get(pid)["status"], "PUBLISHED")
+        self.assertEqual(len(client.calls), 0)
 
     def test_fresh_running_job_is_not_recovered(self):
         pid = self._approved()

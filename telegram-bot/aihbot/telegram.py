@@ -6,6 +6,7 @@ from .config import redact
 
 log = logging.getLogger("aihbot.telegram")
 API = "https://api.telegram.org"
+NO_BLIND_RETRY = frozenset({"sendMessage"})
 
 
 class TelegramError(Exception):
@@ -23,6 +24,9 @@ class TelegramClient:
 
     def call(self, method, params=None, timeout=None):
         no_retry = method in {"answerPreCheckoutQuery", "refundStarPayment", "sendInvoice", "createChatInviteLink"}
+        # sendMessage is not idempotent: after a timeout or a 5xx Telegram may already have delivered it, so a blind retry can
+        # post twice (Phase 8 finding P8-F02). Only an explicit 429 (rejected before processing) is retried for it.
+        only_429 = method in NO_BLIND_RETRY
         body = json.dumps(params or {}).encode()
         url = f"{API}/bot{self._token}/{method}"
         attempt = 0
@@ -35,18 +39,18 @@ class TelegramClient:
                 payload = self._read_error(e)
                 err = TelegramError(redact(payload.get("description", f"HTTP {e.code}"), self._token), payload.get("error_code", e.code),
                                     (payload.get("parameters") or {}).get("retry_after"))
-                if not no_retry and self._should_retry(err, attempt):
+                if not no_retry and self._should_retry(err, attempt, only_429):
                     self._backoff(err, attempt); attempt += 1; continue
                 raise err from None
             except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
                 err = TelegramError("network error: " + redact(type(e).__name__, self._token), None)
-                if not no_retry and attempt < self.max_retries:
+                if not no_retry and not only_429 and attempt < self.max_retries:
                     self._backoff(err, attempt); attempt += 1; continue
                 raise err from None
             if payload.get("ok"):
                 return payload.get("result")
             err = TelegramError(redact(payload.get("description", "unknown error"), self._token), payload.get("error_code"), (payload.get("parameters") or {}).get("retry_after"))
-            if not no_retry and self._should_retry(err, attempt):
+            if not no_retry and self._should_retry(err, attempt, only_429):
                 self._backoff(err, attempt); attempt += 1; continue
             raise err
 
@@ -57,7 +61,9 @@ class TelegramClient:
         except Exception:
             return {"description": f"HTTP {e.code}", "error_code": e.code}
 
-    def _should_retry(self, err, attempt):
+    def _should_retry(self, err, attempt, only_429=False):
+        if only_429:
+            return attempt < self.max_retries and err.code == 429
         return attempt < self.max_retries and (err.code == 429 or (err.code is not None and err.code >= 500))
 
     def _backoff(self, err, attempt):

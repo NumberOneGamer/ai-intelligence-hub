@@ -33,6 +33,12 @@ class Outbox:
             except sqlite3.Error as e:
                 event(log, logging.ERROR, "outbox database error", job=j["outbox_id"], error=type(e).__name__)
                 stats["retry"] += 1
+            except Exception as e:                # a malformed job must not block the jobs behind it (Phase 8 finding P8-F04)
+                event(log, logging.ERROR, "outbox job error", job=j["outbox_id"], error=type(e).__name__)
+                try:
+                    stats["failed" if self._retry(j, f"unexpected {type(e).__name__}") else "retry"] += 1
+                except sqlite3.Error:
+                    stats["retry"] += 1
         return stats
 
     def _do(self, j):

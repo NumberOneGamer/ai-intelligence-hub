@@ -46,6 +46,10 @@ See [Phase 6 report](docs/06-channel-publishing/PHASE-6-REPORT.md). Publishing s
 
 Phase 4 formally accepted by the owner. Channels created and verified read-only (bot is admin with post, invite and ban rights in both). Editors: owner only. Real publishing authorized in principle; no post goes out without the owner's separate OK for that post. Repo stays public until the remaining phases finish. Details: [doc 17](docs/06-channel-publishing/17-owner-answers-channels-editors-publishing-switch.md).
 
+## Phase 8: security and quality assurance (audit complete, PASS WITH LIMITATIONS)
+
+See [Phase 8 report](docs/08-security-quality-assurance/PHASE-8-REPORT.md). 8 defects fixed with 16 regression tests in `security-tests/`. Billing is NOT PRODUCTION READY (no durable receipt inbox). Nothing deployed or published.
+
 ## Phase 7: admin and analytics (not deployed)
 
 See [Phase 7 report](docs/07-admin-analytics/PHASE-7-REPORT.md). Dashboard code is in `admin-dashboard/`, tested with synthetic data only. Not accepted by the owner. Nothing is deployed or published.
