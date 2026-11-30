@@ -26,6 +26,7 @@ Phase 1 (Business Foundation) complete. Phase 2 (Content Infrastructure and Edit
 | [docs/04-telegram-bot-core/](docs/04-telegram-bot-core/PHASE-4-REPORT.md) | Phase 4: bot architecture, commands and navigation, onboarding, tool discovery and search, workflows and resources, access control, user data and privacy, message design, error handling, analytics events, testing, deployment, acceptance criteria, phase report |
 | [telegram-bot/](telegram-bot/README.md) | Phase 4 code: Telegram bot (Python 3 standard library), 159 tests |
 | [publishing/](publishing/README.md) | Phase 6 code: channel and publishing system (Python 3 standard library), 81 tests |
+| [admin-dashboard/](admin-dashboard/README.md) | Phase 7 code: admin and analytics dashboard (Python 3 standard library), 126 tests |
 | [research-engine/](research-engine/README.md) | Phase 3 code: research engine (Python 3 standard library, SQLite), 84 tests, research data exports and unpublished drafts |
 
 ## First commercial goal
@@ -44,3 +45,7 @@ See [Phase 6 report](docs/06-channel-publishing/PHASE-6-REPORT.md). Publishing s
 ## Owner answers, 2026-12-01
 
 Phase 4 formally accepted by the owner. Channels created and verified read-only (bot is admin with post, invite and ban rights in both). Editors: owner only. Real publishing authorized in principle; no post goes out without the owner's separate OK for that post. Repo stays public until the remaining phases finish. Details: [doc 17](docs/06-channel-publishing/17-owner-answers-channels-editors-publishing-switch.md).
+
+## Phase 7: admin and analytics (not deployed)
+
+See [Phase 7 report](docs/07-admin-analytics/PHASE-7-REPORT.md). Dashboard code is in `admin-dashboard/`, tested with synthetic data only. Not accepted by the owner. Nothing is deployed or published.

@@ -1,0 +1,3 @@
+# 16 Database schema and migrations
+
+Additive schema in `aihadmin/admin_schema.sql`, applied idempotently by `python -m aihadmin init-db` (CREATE IF NOT EXISTS). Tables: `admin_meta` (data_origin), `admin_account`, `admin_role_history`, `admin_session`, `admin_login_attempt`, `admin_audit`, `admin_note`, `admin_alert`, `admin_heartbeat`. Triggers make role history, audit and notes append only. Indexes cover sessions, login attempts, audit time, actor and action. No Phase 3 to 6 table is altered. Rollback: drop the `admin_*` tables; nothing else depends on them. Validation: `open_db` is used by every test on a fresh in-memory database, and the smoke run in doc 18 shows `init-db` on an empty file. A second run on an existing file is NOT separately tested.

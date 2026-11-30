@@ -1,0 +1,3 @@
+# 14 Reporting and data exports
+
+`/export/<kind>.<csv|json>?since=&until=`. Kinds: users, memberships, payments, refunds, publications, content, analytics, audit, each behind its own permission. Row cap `AIHADM_EXPORT_MAX_ROWS` (default 5000); truncation is flagged in JSON and the `X-AIH-Truncated` header. Columns are fixed per kind and exclude payloads, charge ids, invite links, tokens, channel ids and message bodies. CSV cells starting with = + - @ tab or CR are prefixed with a quote. Dates are UTC; JSON carries timezone and data origin. Every export is audited. Exports are generated on request and never stored.
