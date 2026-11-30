@@ -1,0 +1,18 @@
+# 0003 - Friday content: Verified Deals and Free Resources
+
+- **Date:** 2026-11-30
+- **Status:** Proposed (requires owner approval; not yet accepted)
+
+## Context
+
+Phase 1 section 7 names Friday "Verified Deals". The Phase 2 brief names Friday "Deals and Free Resources". A verified deal may not exist every week, and Phase 1 content formats also include "resource collection".
+
+## Decision proposed
+
+Friday keeps the Phase 1 name "Verified Deals" and its rule that a deal is verified. When no deal passes verification, the slot carries a genuinely free tool or resource (template 7). Definitions are in [11](../02-content-infrastructure/11-content-operations-and-calendar.md) section 7.
+
+## Consequences
+
+- Phase 1 schedule is unchanged in structure (seven days, one publication per day).
+- No unverified deal is published to fill the slot.
+- If the owner prefers the strict Phase 1 meaning (deals only), the fallback becomes "skip the slot".
