@@ -1,0 +1,16 @@
+# 09 Growth experiment backlog
+
+All experiments: **not started, need explicit owner authorization per experiment**. Budget 0 unless noted. Targets are measurement thresholds for deciding to continue, not predictions. Thresholds are the owner's to set; the values below are starting suggestions.
+
+| ID | Hypothesis | Audience | Channel | Execution steps | Assets | Budget | Success metric | Window | Stop condition | Learning objective |
+|---|---|---|---|---|---|---|---|---|---|---|
+| X1 | A weekly useful post in the public channel brings bot starts from followers | people in the owner's own network, 20 to 30 who opt in | Own channel | 1 Owner shares channel link in his private chats (public action, needs OK). 2 Post per calendar. 3 Read start counts weekly | Channel description, 3 posts | 0 | Number of bot starts with source `tg_pub` and number who open a tool or workflow | 4 weeks | no starts after 3 posts, or complaints | Does anyone come and stay |
+| X2 | Showing how verification works builds trust and earns replies | followers | Own channel | Post E1 to E3 (doc 07) | E1 to E3 | 0 | Replies and forwards (qualitative) | 2 weeks | none | Does the trust message land |
+| X3 | One useful, rule-compliant post in one freelancer community brings starts | freelancers | one community where rules allow it | 1 Read rules and note them. 2 Post a useful workflow summary with no pitch, link only if allowed. 3 Answer questions | V1 | 0 | starts from that source, quality of comments | 7 days | any rule warning or removal | Can value-first posting work there |
+| X4 | A short comparison guide is shared more than a tool profile | followers | Own channel | Post comparison 1 and profile 2, same week | V2, V3 | 0 | forwards and starts per post | 2 weeks | none | Which format works |
+| X5 | A private beta of 3 to 5 people finds the real confusion points | people the owner knows | direct invite by owner | 1 Owner names testers. 2 Give access through the real flow (needs fixed billing or a free beta decision). 3 Ask five fixed questions | beta terms, feedback form | 0 | issues found, willingness to pay stated, any access failure | 2 weeks | any payment or access failure that is not fixed | UX and delivery problems |
+| X6 | Exchanging a shout-out with a small related channel brings aligned starts | creators or freelancers | Telegram partnership | 1 Pick one channel with fit. 2 Propose a swap by message from the owner. 3 Track source | brand intro | 0 | starts and trial opens | 2 weeks | partner declines or off-topic traffic | Do partnerships beat solo posting |
+| X7 | A deeper reply to a real question in a developer community builds credibility | developers | one dev community | Reply with a verified fact and link to source, not to our bot unless asked | verified facts | 0 | replies, profile visits (if visible) | ongoing | any spam complaint | Is credibility a viable path |
+| X8 | A newsletter feature brings paying members | small business audiences | one newsletter | Pitch only after 4 weeks of posts and a visible library | sample, one-pager | possible fee, owner decides; none assumed | paid members from that source | 4 weeks | fee not agreed | Value of partnerships |
+
+Priority order: X5, X1, X2, X4, X3, X6, X7, X8. X5 comes first because the product cannot take payments yet and the first signal is whether the experience works.

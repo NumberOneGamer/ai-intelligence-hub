@@ -53,3 +53,7 @@ See [Phase 8 report](docs/08-security-quality-assurance/PHASE-8-REPORT.md). 8 de
 ## Phase 7: admin and analytics (not deployed)
 
 See [Phase 7 report](docs/07-admin-analytics/PHASE-7-REPORT.md). Dashboard code is in `admin-dashboard/`, tested with synthetic data only. Not accepted by the owner. Nothing is deployed or published.
+
+## Phase 9: launch and growth preparation (not launched)
+
+See [Phase 9 report](docs/09-launch-growth/PHASE-9-REPORT.md). Docs 01 to 20 cover readiness, owner decisions, content, marketing copy, acquisition, economics, support, operations and risks. Commercial launch is BLOCKED (billing L-01 and others open, no verified content). Nothing launched, posted, sold or deployed. ADR statuses in the table above are out of date; see docs/09-launch-growth/02-dependency-and-owner-decision-register.md.
