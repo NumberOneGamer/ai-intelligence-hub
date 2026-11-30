@@ -4,7 +4,7 @@ Python 3 standard library only. Reads the Phase 3 research database. Documentati
 
 ```sh
 cd telegram-bot
-python3 -m unittest discover -s tests     # 88 tests, Telegram mocked
+python3 -m unittest discover -s tests     # 159 tests (88 was the Phase 4 baseline), Telegram mocked
 python3 -m aihbot check                   # config and database check, no network
 AIH_BOT_TOKEN=... python3 -m aihbot run   # long polling (use a development bot first)
 ```

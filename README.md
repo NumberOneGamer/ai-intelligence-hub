@@ -2,58 +2,81 @@
 
 Curated AI tools. Practical workflows. Real productivity.
 
-A global, Telegram-first membership platform for discovering useful AI tools and learning how to apply them.
+A planned Telegram-first membership business for discovering useful AI tools and learning how to apply them. **This repository is a prototype and a set of plans. Nothing is deployed, published, launched or selling.** Final audit and handover: [docs/10-final-audit-documentation/](docs/10-final-audit-documentation/01-final-project-overview.md).
 
-- **Audience:** global (freelancers, solopreneurs, creators, independent developers)
-- **Language:** English
-- **Main interface:** Telegram Bot
-- **Free surface:** public Telegram channel
-- **Paid product:** private premium channel (Telegram Stars)
-- **Content model:** hybrid (AI-assisted research + human verification + editorial approval)
+## Who it serves
 
-## Status
+Freelancers, solopreneurs, creators and independent developers, worldwide, in English (Phase 1, [docs/01-business-foundation.md](docs/01-business-foundation.md)).
 
-Phase 1 (Business Foundation) complete. Phase 2 (Content Infrastructure and Editorial System) documentation delivered; see [PHASE-2-REPORT.md](docs/02-content-infrastructure/PHASE-2-REPORT.md). Phase 3 (AI Research Engine) delivered for owner review: research engine code plus 13 researched tools, unpublished drafts and full report in [PHASE-3-REPORT.md](docs/03-ai-research-engine/PHASE-3-REPORT.md); nothing is verified or published. Phase 4 (Telegram Bot Core) delivered for owner review: working bot code (tested with mocked Telegram only, never run against the real service) and the report in [PHASE-4-REPORT.md](docs/04-telegram-bot-core/PHASE-4-REPORT.md); the bot shows no tools yet because no claim is verified.
+## Product surfaces and current implementation status
 
-## Documentation
+| Surface | Status at audit commit `e6156d5` |
+| --- | --- |
+| Research engine (`research-engine/`) | Implemented, 84 tests. 13 tools researched, 0 verified claims |
+| Free Telegram bot (`telegram-bot/`) | Implemented, 159 tests (mocked Telegram). Shows no tools until claims are verified |
+| Premium and Stars billing (`telegram-bot/aihbot/billing*.py` etc.) | Offline, mock-tested, **not wired to the bot, not production ready** |
+| Publishing (`publishing/`) | Mock-tested, disabled by default, nothing posted |
+| Admin dashboard (`admin-dashboard/`) | Tested with synthetic data, never deployed |
+| Public and private Telegram channels | Exist (per project records); no content published |
+
+Phase 4 is accepted by the owner. Phases 5 to 9 are not accepted. Commercial launch is blocked ([readiness](docs/10-final-audit-documentation/18-production-readiness-assessment.md), [owner decisions](docs/10-final-audit-documentation/17-owner-decision-register.md)).
+
+## Architecture
+
+Four Python programs share one SQLite file. See [04 architecture](docs/10-final-audit-documentation/04-final-system-architecture.md), [08 schema](docs/10-final-audit-documentation/08-database-schema-reference.md), [09 ERD](docs/10-final-audit-documentation/09-entity-relationship-diagram.md).
+
+## Technology stack
+
+Python 3.10+ standard library only, SQLite, Telegram Bot API (outbound only), optional OpenAI-compatible LLM endpoint (never run live). No third-party packages, no Docker, no CI.
+
+## Repository structure
+
+```
+research-engine/   admin-dashboard/   telegram-bot/   publishing/   security-tests/   docs/
+```
+Details: [05 repository structure](docs/10-final-audit-documentation/05-repository-structure.md).
+
+## Prerequisites, installation, configuration, database, running
+
+Python 3.10+, git. No install step. Configuration is environment variables only ([07 reference](docs/10-final-audit-documentation/07-environment-configuration-reference.md)); never commit a real `.env`. Databases are created on first use; set one `AIH_DB` for all components. Step-by-step commands: [06 developer setup](docs/10-final-audit-documentation/06-developer-setup-guide.md).
+
+## Running tests
+
+```bash
+(cd research-engine && python3 -m unittest discover -s tests)    # 84 (13 skipped without the real research db)
+(cd telegram-bot && python3 -m unittest discover -s tests)       # 159
+(cd publishing && python3 -m unittest discover -s tests)         # 81
+(cd admin-dashboard && python3 -m unittest discover -s tests)    # 126
+python3 -m unittest discover -s security-tests                   # 16
+```
+Results and classification: [13 testing baseline](docs/10-final-audit-documentation/13-testing-and-quality-baseline.md). These are mocked or synthetic; none used real Telegram, payments or an LLM.
+
+## Research engine usage and administrative operations
+
+[research-engine/README.md](research-engine/README.md) and doc 06. Admin operations: dashboard ([11 routes](docs/10-final-audit-documentation/11-api-reference.md)) and the CLIs; handbook in [15](docs/10-final-audit-documentation/15-operations-and-recovery-handbook.md).
+
+## Deployment, security and known limitations
+
+No deployment configuration exists. Security status and open findings: [14](docs/10-final-audit-documentation/14-final-security-review.md). Known issues: [19](docs/10-final-audit-documentation/19-known-issues-and-technical-debt.md). Main limits: no payment receipt handling (L-01), no verified content, no backups or monitoring, no legal review of terms.
+
+## Documentation index
 
 | Doc | Contents |
 | --- | --- |
-| [docs/01-business-foundation.md](docs/01-business-foundation.md) | Phase 1 baseline: business model, pricing hypothesis, audience, positioning, content strategy, product definition, MVP scope, financial model, acquisition, budget, compliance, success metrics |
-| [docs/decisions/](docs/decisions/) | Decision records (0001 accepted; 0002 to 0012 proposed, awaiting owner approval) |
-| [docs/02-content-infrastructure/](docs/02-content-infrastructure/README.md) | Phase 2: content architecture, tool and workflow data models, taxonomy, rating system, sources, editorial workflow, templates, quality, lifecycle, calendar, database spec, acceptance criteria |
-| [docs/03-ai-research-engine/](docs/03-ai-research-engine/PHASE-3-REPORT.md) | Phase 3: evaluation protocols, research engine architecture, source collection, claim and evidence verification, extraction and drafts, operations, security, tests, real-world research results, acceptance criteria, phase report |
-| [docs/04-telegram-bot-core/](docs/04-telegram-bot-core/PHASE-4-REPORT.md) | Phase 4: bot architecture, commands and navigation, onboarding, tool discovery and search, workflows and resources, access control, user data and privacy, message design, error handling, analytics events, testing, deployment, acceptance criteria, phase report |
-| [telegram-bot/](telegram-bot/README.md) | Phase 4 code: Telegram bot (Python 3 standard library), 159 tests |
-| [publishing/](publishing/README.md) | Phase 6 code: channel and publishing system (Python 3 standard library), 81 tests |
-| [admin-dashboard/](admin-dashboard/README.md) | Phase 7 code: admin and analytics dashboard (Python 3 standard library), 126 tests |
-| [research-engine/](research-engine/README.md) | Phase 3 code: research engine (Python 3 standard library, SQLite), 84 tests, research data exports and unpublished drafts |
+| [docs/10-final-audit-documentation/](docs/10-final-audit-documentation/01-final-project-overview.md) | Final audit, handover and report ([PHASE-10-REPORT.md](docs/10-final-audit-documentation/PHASE-10-REPORT.md)) |
+| [docs/01-business-foundation.md](docs/01-business-foundation.md) | Phase 1 business baseline |
+| [docs/02-content-infrastructure/](docs/02-content-infrastructure/README.md) | Phase 2 content system specs |
+| [docs/03-ai-research-engine/](docs/03-ai-research-engine/PHASE-3-REPORT.md) | Phase 3 |
+| [docs/04-telegram-bot-core/](docs/04-telegram-bot-core/PHASE-4-REPORT.md) | Phase 4 |
+| [docs/05-premium-monetization/](docs/05-premium-monetization/PHASE-5-REPORT.md) | Phase 5 |
+| [docs/06-channel-publishing/](docs/06-channel-publishing/PHASE-6-REPORT.md) | Phase 6 |
+| [docs/07-admin-analytics/](docs/07-admin-analytics/PHASE-7-REPORT.md) | Phase 7 |
+| [docs/08-security-quality-assurance/](docs/08-security-quality-assurance/PHASE-8-REPORT.md) | Phase 8 |
+| [docs/09-launch-growth/](docs/09-launch-growth/PHASE-9-REPORT.md) | Phase 9 |
+| [docs/decisions/](docs/decisions/) | ADRs 0001 to 0016. Statuses are in each file; the table in [owner register](docs/10-final-audit-documentation/17-owner-decision-register.md) is current |
 
-## First commercial goal
+Earlier phase documents are kept as written. Where they disagree with doc 10, doc 10 supersedes them ([03 consistency audit](docs/10-final-audit-documentation/03-cross-phase-consistency-audit.md)).
 
-10-15 paying members.
+## Support and contribution
 
-
-## Phase 5: offline premium foundations (PARTIAL, not launched)
-
-See [Phase 5 report](docs/05-premium-monetization/PHASE-5-REPORT.md). Billing services and mock-only tests are in `telegram-bot/aihbot/`; no live checkout or production migration is enabled. `/paysupport` is available. Owner acceptance, policy decisions and payment-update recovery are still blockers.
-
-## Phase 6: channel and publishing foundations (not live)
-
-See [Phase 6 report](docs/06-channel-publishing/PHASE-6-REPORT.md). Publishing services and 81 mock-only tests are in `publishing/`; production publishing stays disabled (`AIH_PUB_ENABLED` unset), nothing was published, and all owner decisions (price, cadence, channels, terms) remain Pending.
-
-## Owner answers, 2026-12-01
-
-Phase 4 formally accepted by the owner. Channels created and verified read-only (bot is admin with post, invite and ban rights in both). Editors: owner only. Real publishing authorized in principle; no post goes out without the owner's separate OK for that post. Repo stays public until the remaining phases finish. Details: [doc 17](docs/06-channel-publishing/17-owner-answers-channels-editors-publishing-switch.md).
-
-## Phase 8: security and quality assurance (audit complete, PASS WITH LIMITATIONS)
-
-See [Phase 8 report](docs/08-security-quality-assurance/PHASE-8-REPORT.md). 8 defects fixed with 16 regression tests in `security-tests/`. Billing is NOT PRODUCTION READY (no durable receipt inbox). Nothing deployed or published.
-
-## Phase 7: admin and analytics (not deployed)
-
-See [Phase 7 report](docs/07-admin-analytics/PHASE-7-REPORT.md). Dashboard code is in `admin-dashboard/`, tested with synthetic data only. Not accepted by the owner. Nothing is deployed or published.
-
-## Phase 9: launch and growth preparation (not launched)
-
-See [Phase 9 report](docs/09-launch-growth/PHASE-9-REPORT.md). Docs 01 to 20 cover readiness, owner decisions, content, marketing copy, acquisition, economics, support, operations and risks. Commercial launch is BLOCKED (billing L-01 and others open, no verified content). Nothing launched, posted, sold or deployed. ADR statuses in the table above are out of date; see docs/09-launch-growth/02-dependency-and-owner-decision-register.md.
+Single owner and operator. First commercial goal: 10 to 15 paying members, not started. No contribution process exists; open an issue or contact the owner. The repository is public until the remaining work is finished; do not add secrets, channel invite links or real user data.
