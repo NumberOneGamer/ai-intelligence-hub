@@ -1,0 +1,181 @@
+{
+  "tool_id": "TL-0012",
+  "name": "Notion",
+  "slug": "notion",
+  "official_website_url": "https://www.notion.com/",
+  "developer_name": "Notion Labs",
+  "primary_category": "productivity",
+  "product_type": "WEB_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [],
+    "pricing_model": "FREEMIUM",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "PROPRIETARY",
+    "api_availability": "PUBLIC_API",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WEB",
+      "MACOS",
+      "WINDOWS",
+      "IOS",
+      "ANDROID"
+    ],
+    "target_audiences": [
+      "GENERAL",
+      "SOLOPRENEUR"
+    ],
+    "use_case_summary": "Workspace for notes, docs, databases and AI features.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000044",
+      "tool_id": "TL-0012",
+      "field_path": "pricing_details.plans",
+      "statement": "Free $0, Plus $10, Business $20 per seat per month; Enterprise custom pricing. Plus includes a trial of Notion AI.",
+      "source_id": "SRC-0025",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "business": "20",
+        "currency": "USD",
+        "free": "0",
+        "plus": "10",
+        "unit": "per seat per month"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "$0 per seat / month",
+          "source_id": "SRC-0025"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$10 per seat / month",
+          "source_id": "SRC-0025"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$20 per seat / month",
+          "source_id": "SRC-0025"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Trial of Notion AI",
+          "source_id": "SRC-0025"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000045",
+      "tool_id": "TL-0012",
+      "field_path": "free_plan_available",
+      "statement": "A Free plan at $0 per seat per month is listed for individuals.",
+      "source_id": "SRC-0025",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "true",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "$0 per seat / month For individuals to organize personal projects and life.",
+          "source_id": "SRC-0025"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000046",
+      "tool_id": "TL-0012",
+      "field_path": "api_availability",
+      "statement": "Developer docs show how to create a page with a personal access token and a single API request.",
+      "source_id": "SRC-0026",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "PUBLIC_API",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Create a page in your Notion workspace with a personal access token and a single API request.",
+          "source_id": "SRC-0026"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0025",
+      "url": "https://www.notion.com/pricing",
+      "final_url": "https://www.notion.com/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Notion Labs",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:60ffe47b375bc4f929ea5174f654b03baa9ff6e9eb6e9f824d83cd8e0fbb0086",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0026",
+      "url": "https://developers.notion.com/",
+      "final_url": "https://developers.notion.com/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Notion Labs",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:a80133d448e7c85b7e6406756605dc6059bbfee4e30c766573c0d11cb14371a0",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.43,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "key_features",
+      "privacy_notes",
+      "availability_status",
+      "open_source_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

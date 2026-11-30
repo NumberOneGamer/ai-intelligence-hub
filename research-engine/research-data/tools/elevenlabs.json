@@ -1,0 +1,215 @@
+{
+  "tool_id": "TL-0006",
+  "name": "ElevenLabs",
+  "slug": "elevenlabs",
+  "official_website_url": "https://elevenlabs.io/",
+  "developer_name": "ElevenLabs",
+  "primary_category": "audio-voice",
+  "product_type": "WEB_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [],
+    "pricing_model": "FREEMIUM",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "PROPRIETARY",
+    "api_availability": "PUBLIC_API",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WEB",
+      "API"
+    ],
+    "target_audiences": [
+      "CREATOR",
+      "DEVELOPER"
+    ],
+    "use_case_summary": "Text to speech, speech to text and voice tools.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000025",
+      "tool_id": "TL-0006",
+      "field_path": "free_plan_available",
+      "statement": "A Free plan at $0/mo is listed (Text to Speech, Speech to Text and other tools).",
+      "source_id": "SRC-0012",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "true",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "### Free $0/mo",
+          "source_id": "SRC-0012"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000026",
+      "tool_id": "TL-0006",
+      "field_path": "pricing_details.paid",
+      "statement": "Page shows a Black Friday promotion: Starter $1 first month then $6 per month, Creator $22 per month, Pro $99/mo. Promotional pricing, so it can lapse.",
+      "source_id": "SRC-0012",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "creator": "22",
+        "currency": "USD",
+        "pro": "99",
+        "promotional": true,
+        "starter_first": "1",
+        "starter_then": "6"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "$1 first month Then $6 per month",
+          "source_id": "SRC-0012"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Then $22 per month",
+          "source_id": "SRC-0012"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$99/mo",
+          "source_id": "SRC-0012"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000027",
+      "tool_id": "TL-0006",
+      "field_path": "api_availability",
+      "statement": "Docs say the API can be used over HTTP or WebSocket with official Python and Node.js libraries.",
+      "source_id": "SRC-0013",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "PUBLIC_API",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "You can interact with the API through HTTP or Websocket requests from any language",
+          "source_id": "SRC-0013"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000028",
+      "tool_id": "TL-0006",
+      "field_path": "commercial_use_notes",
+      "statement": "Terms of Use: free-of-charge users may only use the Services for non-commercial purposes.",
+      "source_id": "SRC-0014",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "allowed": "false_on_free_plan",
+        "conditions": "free users non-commercial; paid-plan terms not read in full"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "you may only use the Services for non-commercial purposes",
+          "source_id": "SRC-0014"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0012",
+      "url": "https://elevenlabs.io/pricing",
+      "final_url": "https://elevenlabs.io/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "ElevenLabs",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:fca5d9050fe07b524919ecec11fd0ab34185e8a58da70f9872c933395a4a51db",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0013",
+      "url": "https://elevenlabs.io/docs/api-reference/introduction",
+      "final_url": "https://elevenlabs.io/docs/api-reference/introduction",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "ElevenLabs",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:d3d048d962203f61295a08be792f19b47d1350dc3b1352d2f9098f29afbddd8f",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0014",
+      "url": "https://elevenlabs.io/terms-of-use",
+      "final_url": "https://elevenlabs.io/terms-of-use",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "ElevenLabs",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:e05a9d733b8a32326112acf9382d757f82aa800f58d2b1c4377e488b1956d72a",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.43,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "key_features",
+      "privacy_notes",
+      "availability_status",
+      "open_source_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

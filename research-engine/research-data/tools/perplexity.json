@@ -1,0 +1,159 @@
+{
+  "tool_id": "TL-0009",
+  "name": "Perplexity",
+  "slug": "perplexity",
+  "official_website_url": "https://www.perplexity.ai/",
+  "developer_name": "Perplexity AI",
+  "primary_category": "research-knowledge",
+  "product_type": "WEB_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [],
+    "pricing_model": "FREEMIUM",
+    "free_plan_available": "UNKNOWN",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "PROPRIETARY",
+    "api_availability": "PUBLIC_API",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WEB"
+    ],
+    "target_audiences": [
+      "GENERAL",
+      "FREELANCER"
+    ],
+    "use_case_summary": "Answer engine that searches the web and cites sources.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000035",
+      "tool_id": "TL-0009",
+      "field_path": "pricing_details.top_tier",
+      "statement": "A higher tier is listed at US$167 per month billed annually; its plan name was not captured, and the Pro price was not captured.",
+      "source_id": "SRC-0019",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "currency": "USD",
+        "period": "MONTH (billed annually)",
+        "plan_name": "NOT_CAPTURED",
+        "price": "167"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "US$167 /month when billed annually",
+          "source_id": "SRC-0019"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000036",
+      "tool_id": "TL-0009",
+      "field_path": "free_plan_available",
+      "statement": "The retrieved page does not state whether a free plan exists.",
+      "source_id": "SRC-0019",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated in the captured page text"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000037",
+      "tool_id": "TL-0009",
+      "field_path": "api_availability",
+      "statement": "Docs describe an API platform with several APIs for research and Q&A.",
+      "source_id": "SRC-0020",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "PUBLIC_API",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "The Perplexity API Platform is seven APIs that",
+          "source_id": "SRC-0020"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0019",
+      "url": "https://www.perplexity.ai/pro",
+      "final_url": "https://www.perplexity.ai/pro",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Perplexity AI",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:35ee3a3e8f9879aeae77f6983aacb8d338af6bbcbfe2310e6289e678a778ac62",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0020",
+      "url": "https://docs.perplexity.ai/",
+      "final_url": "https://docs.perplexity.ai/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Perplexity AI",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:571340bf6a127a2916dfcaa0b194f426ed4d71c6b2fe3cc5c92c4ab5986b4102",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.29,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "free_plan_available",
+      "key_features",
+      "privacy_notes",
+      "availability_status",
+      "open_source_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

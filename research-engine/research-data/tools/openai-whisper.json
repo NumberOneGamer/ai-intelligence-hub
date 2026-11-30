@@ -1,0 +1,198 @@
+{
+  "tool_id": "TL-0007",
+  "name": "OpenAI Whisper",
+  "slug": "openai-whisper",
+  "official_website_url": "https://github.com/openai/whisper",
+  "developer_name": "OpenAI",
+  "primary_category": "audio-voice",
+  "product_type": "MODEL_OR_LIBRARY",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [
+      "openai.com"
+    ],
+    "official_repo_prefixes": [
+      "github.com/openai/",
+      "raw.githubusercontent.com/openai/"
+    ],
+    "pricing_model": "OPEN_SOURCE_FREE",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "OPEN_SOURCE",
+    "licence_spdx": "MIT",
+    "repository_url": "https://github.com/openai/whisper",
+    "api_availability": "UNKNOWN",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WINDOWS",
+      "MACOS",
+      "LINUX",
+      "SELF_HOSTED"
+    ],
+    "target_audiences": [
+      "DEVELOPER",
+      "CREATOR"
+    ],
+    "use_case_summary": "Open-source speech recognition model and command-line tool.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000029",
+      "tool_id": "TL-0007",
+      "field_path": "licence_spdx",
+      "statement": "The LICENSE file is titled MIT License, copyright 2022 OpenAI.",
+      "source_id": "SRC-0016",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "MIT",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "MIT License Copyright (c) 2022 OpenAI",
+          "source_id": "SRC-0016"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000030",
+      "tool_id": "TL-0007",
+      "field_path": "key_features",
+      "statement": "README: code and model weights are released under the MIT License (weights are covered too).",
+      "source_id": "SRC-0015",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "feature": "weights under MIT (README statement)"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Whisper's code and model weights are released under the MIT License.",
+          "source_id": "SRC-0015"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000031",
+      "tool_id": "TL-0007",
+      "field_path": "open_source_status",
+      "statement": "The LICENSE file is the MIT License.",
+      "source_id": "SRC-0016",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "OPEN_SOURCE",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+          "source_id": "SRC-0016"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000032",
+      "tool_id": "TL-0007",
+      "field_path": "commercial_use_notes",
+      "statement": "MIT grants rights to use, modify, distribute and sell copies of the software; this covers the software, not legal advice.",
+      "source_id": "SRC-0016",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "allowed": "true",
+        "conditions": "keep copyright and licence notice"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+          "source_id": "SRC-0016"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0015",
+      "url": "https://github.com/openai/whisper",
+      "final_url": "https://github.com/openai/whisper",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "OpenAI",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:c1a74a9e52fa867c6510dedc441bf2e932cdc1d6fa8af3e198c0ffc5386cf2a6",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0016",
+      "url": "https://raw.githubusercontent.com/openai/whisper/main/LICENSE",
+      "final_url": "https://raw.githubusercontent.com/openai/whisper/main/LICENSE",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "OpenAI",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:616525c45ef4ffbebc39bb528ff9dc6c7cc9248871b0b4b8ae6b1c3b84cc783a",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.29,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "pricing_details",
+      "free_plan_available",
+      "api_availability",
+      "privacy_notes",
+      "availability_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

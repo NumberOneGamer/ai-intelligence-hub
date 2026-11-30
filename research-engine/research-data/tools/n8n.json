@@ -1,0 +1,179 @@
+{
+  "tool_id": "TL-0010",
+  "name": "n8n",
+  "slug": "n8n",
+  "official_website_url": "https://n8n.io/",
+  "developer_name": "n8n GmbH",
+  "primary_category": "automation-agents",
+  "product_type": "AGENT_PLATFORM",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [],
+    "official_repo_prefixes": [
+      "github.com/n8n-io/",
+      "raw.githubusercontent.com/n8n-io/"
+    ],
+    "pricing_model": "OPEN_SOURCE_WITH_PAID_HOSTING",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "SOURCE_AVAILABLE",
+    "licence_spdx": null,
+    "repository_url": "https://github.com/n8n-io/n8n",
+    "api_availability": "UNKNOWN",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WEB",
+      "SELF_HOSTED"
+    ],
+    "target_audiences": [
+      "DEVELOPER",
+      "SOLOPRENEUR"
+    ],
+    "use_case_summary": "Workflow automation platform with AI nodes, hosted or self-hosted.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000038",
+      "tool_id": "TL-0010",
+      "field_path": "pricing_details.paid",
+      "statement": "Hosted plans: Starter 20 EUR/mo and Pro 50 EUR/mo billed annually, Business 667 EUR/mo billed annually, Enterprise contact sales.",
+      "source_id": "SRC-0021",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "billed": "annually",
+        "business": "667",
+        "currency": "EUR",
+        "pro": "50",
+        "starter": "20"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "20€/mo, billed annually",
+          "source_id": "SRC-0021"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "50€/mo, billed annually",
+          "source_id": "SRC-0021"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "667€/mo, billed annually",
+          "source_id": "SRC-0021"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000039",
+      "tool_id": "TL-0010",
+      "field_path": "free_plan_available",
+      "statement": "A self-hosted Community Edition is available on GitHub; no free hosted plan is listed on the pricing page.",
+      "source_id": "SRC-0021",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "true",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "A standard, self-hosted version of n8n is available on GitHub.",
+          "source_id": "SRC-0021"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000040",
+      "tool_id": "TL-0010",
+      "field_path": "open_source_status",
+      "statement": "LICENSE.md uses the Sustainable Use License for most of the code and a separate Enterprise licence for .ee files. This is source-available, not an OSI open-source licence.",
+      "source_id": "SRC-0022",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "SOURCE_AVAILABLE",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "the Sustainable Use License",
+          "source_id": "SRC-0022"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0021",
+      "url": "https://n8n.io/pricing/",
+      "final_url": "https://n8n.io/pricing/",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "n8n GmbH",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:e0b7db25d8385ed8c2e2d1a8ef635078314abab7318229413ba97cf872f9ced7",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0022",
+      "url": "https://raw.githubusercontent.com/n8n-io/n8n/master/LICENSE.md",
+      "final_url": "https://raw.githubusercontent.com/n8n-io/n8n/master/LICENSE.md",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "n8n GmbH",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:2fc2ce32b5b3ba203dd4bfa8af2c9361365eecd3a14796ca56474eacd899e3db",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.43,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "key_features",
+      "api_availability",
+      "privacy_notes",
+      "availability_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

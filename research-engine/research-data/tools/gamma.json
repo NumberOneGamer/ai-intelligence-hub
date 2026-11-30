@@ -1,0 +1,155 @@
+{
+  "tool_id": "TL-0013",
+  "name": "Gamma",
+  "slug": "gamma",
+  "official_website_url": "https://gamma.app/",
+  "developer_name": "Gamma",
+  "primary_category": "business-marketing",
+  "product_type": "WEB_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [],
+    "pricing_model": "FREEMIUM",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "PROPRIETARY",
+    "api_availability": "UNKNOWN",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WEB"
+    ],
+    "target_audiences": [
+      "FREELANCER",
+      "SOLOPRENEUR"
+    ],
+    "use_case_summary": "AI presentation, document and website builder (would sit under 'design' if ADR 0002 is accepted).",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000047",
+      "tool_id": "TL-0013",
+      "field_path": "free_plan_available",
+      "statement": "A Free plan is listed ('Create up to 10 slides per prompt', no credit card required).",
+      "source_id": "SRC-0027",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "true",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Create up to 10 slides per prompt",
+          "source_id": "SRC-0027"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "No credit card required",
+          "source_id": "SRC-0027"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000048",
+      "tool_id": "TL-0013",
+      "field_path": "free_plan_limitations",
+      "statement": "Free: up to 10 slides per prompt. Plus: up to 100 slides per prompt and removes Gamma branding.",
+      "source_id": "SRC-0027",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "free_slides_per_prompt": 10,
+        "plus_slides_per_prompt": 100
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Create up to 10 slides per prompt",
+          "source_id": "SRC-0027"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Create up to 100 slides per prompt",
+          "source_id": "SRC-0027"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000049",
+      "tool_id": "TL-0013",
+      "field_path": "pricing_details.amounts",
+      "statement": "Price amounts are absent from the retrieved pricing page text.",
+      "source_id": "SRC-0027",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated in the captured page text"
+      },
+      "evidence": []
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0027",
+      "url": "https://gamma.app/pricing",
+      "final_url": "https://gamma.app/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Gamma",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:65aedbd18af1e5e14d4f028f4b665889a8da6228dea068ccda8dbe4b9768895a",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.14,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "pricing_details",
+      "key_features",
+      "api_availability",
+      "privacy_notes",
+      "availability_status",
+      "open_source_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

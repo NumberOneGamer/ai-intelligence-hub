@@ -1,0 +1,197 @@
+{
+  "tool_id": "TL-0003",
+  "name": "ComfyUI",
+  "slug": "comfyui",
+  "official_website_url": "https://www.comfy.org/",
+  "developer_name": "Comfy Org",
+  "primary_category": "image-generation",
+  "product_type": "DESKTOP_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [
+      "comfy.org"
+    ],
+    "official_repo_prefixes": [
+      "github.com/comfyanonymous/",
+      "raw.githubusercontent.com/comfyanonymous/"
+    ],
+    "pricing_model": "OPEN_SOURCE_FREE",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "OPEN_SOURCE",
+    "licence_spdx": "GPL-3.0",
+    "repository_url": "https://github.com/comfyanonymous/ComfyUI",
+    "api_availability": "UNKNOWN",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WINDOWS",
+      "MACOS",
+      "LINUX",
+      "SELF_HOSTED"
+    ],
+    "target_audiences": [
+      "CREATOR",
+      "DEVELOPER"
+    ],
+    "use_case_summary": "Node-graph interface for running image, video and audio generation models locally.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000012",
+      "tool_id": "TL-0003",
+      "field_path": "licence_spdx",
+      "statement": "The repository licence file is the GNU General Public License version 3 (SPDX GPL-3.0; the exact -only/-or-later variant was not checked).",
+      "source_id": "SRC-0007",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "GPL-3.0",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+          "source_id": "SRC-0007"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000013",
+      "tool_id": "TL-0003",
+      "field_path": "open_source_status",
+      "statement": "The licence file is GPL version 3, a copyleft open-source licence.",
+      "source_id": "SRC-0007",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "OPEN_SOURCE",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
+          "source_id": "SRC-0007"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000014",
+      "tool_id": "TL-0003",
+      "field_path": "key_features",
+      "statement": "README: runs large open-source models on as low as 4GB VRAM and 8GB RAM (vendor claim, untested).",
+      "source_id": "SRC-0006",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "feature": "low-VRAM inference (vendor claim)"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "as low as 4GB vram + 8GB ram",
+          "source_id": "SRC-0006"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000015",
+      "tool_id": "TL-0003",
+      "field_path": "key_features",
+      "statement": "README: partner nodes provide access to closed-source models (may carry third-party costs; not researched).",
+      "source_id": "SRC-0006",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "feature": "partner nodes"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Partner nodes provide access to the best closed source models",
+          "source_id": "SRC-0006"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0006",
+      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "final_url": "https://github.com/comfyanonymous/ComfyUI",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Comfy Org",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:af36ef33e1584d01406dbd4f52fa2b82c17260d55ee8817f1b347a5146bcf9c4",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0007",
+      "url": "https://raw.githubusercontent.com/comfyanonymous/ComfyUI/master/LICENSE",
+      "final_url": "https://raw.githubusercontent.com/comfyanonymous/ComfyUI/master/LICENSE",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Comfy Org",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:56c81a6b530cda2e2f4ec3b30380a4f7266f431fcc82bc219a64188d300592db",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.29,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "pricing_details",
+      "free_plan_available",
+      "api_availability",
+      "privacy_notes",
+      "availability_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

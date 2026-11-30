@@ -1,0 +1,275 @@
+{
+  "tool_id": "TL-0002",
+  "name": "Claude",
+  "slug": "claude",
+  "official_website_url": "https://claude.com/",
+  "developer_name": "Anthropic",
+  "primary_category": "writing",
+  "product_type": "WEB_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [
+      "anthropic.com",
+      "claude.ai"
+    ],
+    "pricing_model": "FREEMIUM",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "PROPRIETARY",
+    "api_availability": "PUBLIC_API",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WEB",
+      "IOS",
+      "ANDROID",
+      "MACOS",
+      "WINDOWS"
+    ],
+    "target_audiences": [
+      "GENERAL",
+      "DEVELOPER"
+    ],
+    "use_case_summary": "AI assistant used for writing, analysis and coding help.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000006",
+      "tool_id": "TL-0002",
+      "field_path": "pricing_details.free",
+      "statement": "A Free plan at $0 with limited usage every 5 hours and every week is listed.",
+      "source_id": "SRC-0003",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "currency": "USD",
+        "plan": "Free",
+        "price": "0"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Try Claude $0 Free for everyone",
+          "source_id": "SRC-0003"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Limited usage every 5 hours and every week*",
+          "source_id": "SRC-0003"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000007",
+      "tool_id": "TL-0002",
+      "field_path": "free_plan_available",
+      "statement": "The pricing page lists a Free plan: 'Free for everyone'.",
+      "source_id": "SRC-0003",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "true",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Free for everyone",
+          "source_id": "SRC-0003"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000008",
+      "tool_id": "TL-0002",
+      "field_path": "pricing_details.pro",
+      "statement": "The Pro plan is listed at $17 per month with an annual subscription discount ($200 billed up front), $20 if billed monthly.",
+      "source_id": "SRC-0003",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "annual_per_month": "17",
+        "currency": "USD",
+        "monthly": "20",
+        "plan": "Pro"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "For everyday work $17 Per month with annual subscription discount ($200 billed up front). $20 if billed monthly.",
+          "source_id": "SRC-0003"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000009",
+      "tool_id": "TL-0002",
+      "field_path": "pricing_details.max",
+      "statement": "The Max plan is listed at $100 and the Ultra plan at $200 (billing period text not captured for these two).",
+      "source_id": "SRC-0003",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "currency": "USD",
+        "max": "100",
+        "ultra": "200"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "5x Pro usage every 5 hours and every week*",
+          "source_id": "SRC-0003"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$200 a month in API credits, up from $100 on Max",
+          "source_id": "SRC-0003"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000010",
+      "tool_id": "TL-0002",
+      "field_path": "api_availability",
+      "statement": "Docs describe the Claude API as a RESTful API at api.anthropic.com for sending messages to Claude models.",
+      "source_id": "SRC-0004",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "PUBLIC_API",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "The Claude API is a RESTful API at `https://api.anthropic.com`",
+          "source_id": "SRC-0004"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000011",
+      "tool_id": "TL-0002",
+      "field_path": "privacy_notes",
+      "statement": "The privacy policy lists 'training our models' among purposes for using personal data; whether this covers user conversations by plan is not settled by this excerpt.",
+      "source_id": "SRC-0005",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "trains_on_user_data": "NEEDS_HUMAN_READING"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "To improve the Services and conduct research, including training our models",
+          "source_id": "SRC-0005"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0003",
+      "url": "https://claude.com/pricing",
+      "final_url": "https://claude.com/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Anthropic",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:a7748b3f11c26a2010eb0406d40c2f92196b0e9c9d20ad9e6dfdd0d66a4a09d9",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0004",
+      "url": "https://docs.claude.com/en/api/overview",
+      "final_url": "https://docs.claude.com/en/api/overview",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Anthropic",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:e5c94f2c7a8ccf6a6e6f1751d8dbf38ebb57562e3cb479fe65cff3f656c343bf",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0005",
+      "url": "https://www.anthropic.com/legal/privacy",
+      "final_url": "https://www.anthropic.com/legal/privacy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Anthropic",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:71183f0e23902be679688332a300c1ff8a106445529d53df5ed95b082edb3832",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "MEDIUM",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.57,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "key_features",
+      "availability_status",
+      "open_source_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

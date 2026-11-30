@@ -1,0 +1,145 @@
+{
+  "tool_id": "TL-0008",
+  "name": "Cursor",
+  "slug": "cursor",
+  "official_website_url": "https://cursor.com/",
+  "developer_name": "UNKNOWN",
+  "primary_category": "coding-development",
+  "product_type": "DESKTOP_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "DISPUTED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [],
+    "pricing_model": "FREEMIUM",
+    "free_plan_available": "UNKNOWN",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "UNKNOWN",
+    "api_availability": "UNKNOWN",
+    "availability_status": "UNKNOWN",
+    "supported_platforms": [],
+    "target_audiences": [
+      "DEVELOPER"
+    ],
+    "use_case_summary": "Coding assistant (identity of the current product needs human review).",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000033",
+      "tool_id": "TL-0008",
+      "field_path": "pricing_details.retrieved",
+      "statement": "As retrieved, cursor.com/pricing shows plans Free, Plus $8/month, Premium $30/month, Super $100/month, Ultra $200/month with Grok features.",
+      "source_id": "SRC-0017",
+      "evidence_level": "E2",
+      "state": "DISPUTED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "retrieved_plans": [
+          "Free",
+          "Plus 8",
+          "Premium 30",
+          "Super 100",
+          "Ultra 200"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "$8/month",
+          "source_id": "SRC-0017"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Grok Chat, Voice, Imagine, and Build",
+          "source_id": "SRC-0017"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000034",
+      "tool_id": "TL-0008",
+      "field_path": "description",
+      "statement": "As retrieved, docs.cursor.com describes the Agents Window as the Grok Build desktop app.",
+      "source_id": "SRC-0018",
+      "evidence_level": "E2",
+      "state": "DISPUTED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V4",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "retrieved": "Grok Build desktop app"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "The Agents Window is the Grok Build desktop app",
+          "source_id": "SRC-0018"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0017",
+      "url": "https://cursor.com/pricing",
+      "final_url": "https://cursor.com/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "UNKNOWN",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:0c84c36566f32997a475d6de1420f00a4a163a65d5bf9d4263a0e25fdd7aca53",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0018",
+      "url": "https://docs.cursor.com/",
+      "final_url": "https://docs.cursor.com/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "UNKNOWN",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:7cd6d57589f61d61e410aee90e9548823b7e4fabb2f8183471dbc2809a9de5e7",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.14,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 2,
+    "missing_required_fields": [
+      "free_plan_available",
+      "key_features",
+      "api_availability",
+      "privacy_notes",
+      "availability_status",
+      "open_source_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

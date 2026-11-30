@@ -18,3 +18,8 @@ __pycache__/
 
 # Node (later phases)
 node_modules/
+
+# Phase 3 research engine: local evidence archive and databases are not committed
+research-engine/research-data/archive/
+research-engine/research-data/*.db
+*.db

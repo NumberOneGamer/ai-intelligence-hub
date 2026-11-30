@@ -1,0 +1,223 @@
+{
+  "tool_id": "TL-0005",
+  "name": "Runway",
+  "slug": "runway",
+  "official_website_url": "https://runwayml.com/",
+  "developer_name": "Runway",
+  "primary_category": "video-generation",
+  "product_type": "WEB_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [],
+    "pricing_model": "FREEMIUM",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "PROPRIETARY",
+    "api_availability": "PUBLIC_API",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WEB"
+    ],
+    "target_audiences": [
+      "CREATOR"
+    ],
+    "use_case_summary": "Web app for generating and editing video and images with AI models.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000021",
+      "tool_id": "TL-0005",
+      "field_path": "free_plan_available",
+      "statement": "A Free plan is listed: 'Free forever', with 125 credits (one time).",
+      "source_id": "SRC-0010",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "true",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Free forever. For people looking to explore Runway's AI Tools",
+          "source_id": "SRC-0010"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Includes 125 credits (one time)",
+          "source_id": "SRC-0010"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000022",
+      "tool_id": "TL-0005",
+      "field_path": "pricing_details.paid",
+      "statement": "Standard is shown at $12 ($8.40/month on the yearly toggle), Pro at $28 ($19.60), Max at $76 ($53.20); Standard includes 625 credits/month.",
+      "source_id": "SRC-0010",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "currency": "USD",
+        "max": [
+          "76",
+          "53.20"
+        ],
+        "pro": [
+          "28",
+          "19.60"
+        ],
+        "standard": [
+          "12",
+          "8.40"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "$12 $8.40 /month",
+          "source_id": "SRC-0010"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$28 $19.60 /month",
+          "source_id": "SRC-0010"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$76 $53.20 /month",
+          "source_id": "SRC-0010"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "625 credits/mo",
+          "source_id": "SRC-0010"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000023",
+      "tool_id": "TL-0005",
+      "field_path": "free_plan_limitations",
+      "statement": "Free plan credits are a one-time 125 credits with 5GB asset storage.",
+      "source_id": "SRC-0010",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "credits": 125,
+        "recurring": false,
+        "storage_gb": 5
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Includes 125 credits (one time)",
+          "source_id": "SRC-0010"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "5GB asset storage",
+          "source_id": "SRC-0010"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000024",
+      "tool_id": "TL-0005",
+      "field_path": "api_availability",
+      "statement": "Runway Dev lets developers use video, image and audio models through one API.",
+      "source_id": "SRC-0011",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "PUBLIC_API",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "through one API",
+          "source_id": "SRC-0011"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0010",
+      "url": "https://runwayml.com/pricing",
+      "final_url": "https://runwayml.com/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Runway",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:c7dbf6de22fcaee6ab44362d61262c15d2a5b94de5e16f95619c4935dd91ecbe",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0011",
+      "url": "https://docs.dev.runwayml.com/",
+      "final_url": "https://docs.dev.runwayml.com/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Runway",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:46a92ac2caa9ccabbdada5f1432ecf958a610f292fe9c60fc752ee5e7b0447d1",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.43,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "key_features",
+      "privacy_notes",
+      "availability_status",
+      "open_source_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "tool_id": "TL-0004",
+  "name": "Leonardo.Ai",
+  "slug": "leonardo-ai",
+  "official_website_url": "https://leonardo.ai/",
+  "developer_name": "Leonardo.Ai",
+  "primary_category": "image-generation",
+  "product_type": "WEB_APP",
+  "is_illustrative": 0,
+  "research_status": "IN_PROGRESS",
+  "verification_status": "UNVERIFIED",
+  "editorial_status": "RESEARCHING",
+  "record_version": 1,
+  "created_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-11-30T21:02:08Z",
+  "record": {
+    "official_domains": [],
+    "pricing_model": "FREEMIUM",
+    "free_plan_available": "true",
+    "trial_available": "UNKNOWN",
+    "open_source_status": "PROPRIETARY",
+    "api_availability": "PAID_API_ONLY",
+    "availability_status": "GENERALLY_AVAILABLE",
+    "supported_platforms": [
+      "WEB"
+    ],
+    "target_audiences": [
+      "CREATOR",
+      "FREELANCER"
+    ],
+    "use_case_summary": "Web app for generating images and video from prompts.",
+    "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
+    "is_illustrative_note": "Real product; record is research output, not approved content."
+  },
+  "aliases": [],
+  "claims": [
+    {
+      "claim_id": "CLM-000016",
+      "tool_id": "TL-0004",
+      "field_path": "pricing_details.free",
+      "statement": "A FREE plan at $0 per month with 150 fast tokens per day is listed (prices shown excluding tax).",
+      "source_id": "SRC-0008",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "currency": "USD",
+        "fast_tokens_per_day": 150,
+        "plan": "Free",
+        "price": "0"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "$0 /month",
+          "source_id": "SRC-0008"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Fast Tokens150 / day",
+          "source_id": "SRC-0008"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000017",
+      "tool_id": "TL-0004",
+      "field_path": "free_plan_available",
+      "statement": "The pricing page lists a FREE plan.",
+      "source_id": "SRC-0008",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "true",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Perfect for casual creators who want to explore AI art",
+          "source_id": "SRC-0008"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000018",
+      "tool_id": "TL-0004",
+      "field_path": "pricing_details.paid",
+      "statement": "Essential $12, Premium $30 and Ultimate $60 per month are listed, ex. tax.",
+      "source_id": "SRC-0008",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "currency": "USD",
+        "essential": "12",
+        "period": "MONTH",
+        "premium": "30",
+        "ultimate": "60"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "$12 /month",
+          "source_id": "SRC-0008"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$30 /month",
+          "source_id": "SRC-0008"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$60 /month",
+          "source_id": "SRC-0008"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000019",
+      "tool_id": "TL-0004",
+      "field_path": "free_plan_limitations",
+      "statement": "FREE plan: creations are public, model access is Auto only, 1 personal collection.",
+      "source_id": "SRC-0008",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": {
+        "creations": "Public",
+        "models": "Auto Only"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Model AccessAuto Only",
+          "source_id": "SRC-0008"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Creations accessPublic",
+          "source_id": "SRC-0008"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000020",
+      "tool_id": "TL-0004",
+      "field_path": "api_availability",
+      "statement": "Docs say API access is separate from free or web app subscriptions and needs purchased API credits.",
+      "source_id": "SRC-0009",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-11-30T21:02:08Z",
+      "value": "PAID_API_ONLY",
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "API access is separate from free or web app subscriptions.",
+          "source_id": "SRC-0009"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-0008",
+      "url": "https://leonardo.ai/pricing",
+      "final_url": "https://leonardo.ai/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Leonardo.Ai",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:29fc02075e2a48c73aa82ac8224ee91c79a4ccebbe6196731b310648db66c447",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0009",
+      "url": "https://docs.leonardo.ai/",
+      "final_url": "https://docs.leonardo.ai/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Leonardo.Ai",
+      "accessed_at": "2026-11-30T20:52:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:33a13bbf95d45bdd60a826e535e2d0d99650922600cf79e411480c456b4a9e2e",
+      "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    }
+  ],
+  "research_confidence": {
+    "label": "LOW",
+    "source_authority_r1_share": 1.0,
+    "completeness": 0.43,
+    "oldest_source_age_days": 0,
+    "fields_with_2plus_sources": 0,
+    "open_conflicts": 0,
+    "missing_required_fields": [
+      "key_features",
+      "privacy_notes",
+      "availability_status",
+      "open_source_status"
+    ],
+    "note": "Research confidence only. It is not an editorial rating and not a probability."
+  }
+}
