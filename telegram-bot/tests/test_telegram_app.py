@@ -69,7 +69,7 @@ class Client(unittest.TestCase):
     def test_method_params(self):
         c, sc, _ = self.mk(Resp({"ok": True, "result": []}), Resp({"ok": True, "result": True}))
         c.get_updates(5, 30); p = sc.reqs[0][1]; self.assertEqual((p["offset"], p["timeout"], p["allowed_updates"]), (5, 30, ["message", "callback_query"]))
-        c.set_my_commands(bot_commands()); self.assertEqual(len(sc.reqs[1][1]["commands"]), 11)
+        c.set_my_commands(bot_commands()); self.assertEqual(len(sc.reqs[1][1]["commands"]), 12)
 
 
 class ConfigAndSecrets(unittest.TestCase):

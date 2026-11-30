@@ -15,7 +15,7 @@ MAX_INPUT_CHARS = 500
 COMMANDS = {
     "start": "Welcome and main menu", "help": "How to use the bot", "search": "Search AI tools", "categories": "Browse categories",
     "workflows": "Practical workflows", "free": "Free resources", "premium": "Premium previews", "membership": "Membership information",
-    "account": "Your preferences and data", "support": "Get support", "terms": "How the service works",
+    "account": "Your preferences and data", "support": "Get support", "terms": "How the service works", "paysupport": "Payment help",
 }
 _CMD = re.compile(r"^/([A-Za-z0-9_]{1,32})(?:@([A-Za-z0-9_]{3,64}))?(?:\s+(.*))?$", re.S)
 
@@ -99,7 +99,7 @@ class Dispatcher:
         return {"start": lambda: s.start(uid, is_new), "help": lambda: s.help(uid), "categories": lambda: s.categories(uid),
                 "workflows": lambda: s.workflow_list(uid, "all", 1), "free": lambda: s.free_menu(uid), "premium": lambda: s.premium_list(uid, 1),
                 "membership": lambda: s.membership(uid), "account": lambda: s.account(uid), "support": lambda: s.support_screen(uid),
-                "terms": lambda: s.terms(uid),
+                "terms": lambda: s.terms(uid), "paysupport": lambda: s.paysupport(uid),
                 "search": lambda: s.search(uid, args) if args else Reply("What are you looking for? Example: /search free image generators", ())}[cmd]()
 
     # ---- callbacks ----

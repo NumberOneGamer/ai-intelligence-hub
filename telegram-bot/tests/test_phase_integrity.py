@@ -9,14 +9,14 @@ class Integrity(unittest.TestCase):
         r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=ROOT / "research-engine", capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr[-800:]); self.assertIn("Ran 84 tests", r.stderr)
 
-    def test_no_payment_or_publishing_code(self):
-        banned = re.compile(r"\bXTR\b|(?i:sendInvoice|createInvoiceLink|answerPreCheckoutQuery|successful_payment|pre_checkout|refundStarPayment|sendChannelPost|copyMessage|forwardMessage|publish_post)")
+    def test_no_publishing_code(self):
+        banned = re.compile(r"(?i:sendChannelPost|copyMessage|forwardMessage|publish_post)")
         for p in BOT.glob("*.py"):
             self.assertIsNone(banned.search(p.read_text()), p.name)
 
     def test_no_phase3_files_modified_by_phase4(self):
         r = subprocess.run(["git", "status", "--porcelain", "research-engine", "docs/01-business-foundation.md", "docs/02-content-infrastructure", "docs/03-ai-research-engine", "docs/decisions"], cwd=ROOT, capture_output=True, text=True)
-        changed = [l for l in r.stdout.splitlines() if not l.endswith(("0009-telegram-bot-stack-and-content-eligibility.md", "0010-premium-access-abstraction.md", "0011-bot-user-data-minimisation.md", "0012-bot-polling-transport.md"))]
+        changed = [l for l in r.stdout.splitlines() if not l.endswith(("0009-telegram-bot-stack-and-content-eligibility.md", "0010-premium-access-abstraction.md", "0011-bot-user-data-minimisation.md", "0012-bot-polling-transport.md", "0013-billing-foundations.md", "0014-premium-access-and-policy-gates.md"))]
         self.assertEqual(changed, [], changed)
 
     def test_bot_does_not_write_content_tables(self):

@@ -17,10 +17,12 @@ class TelegramError(Exception):
 class TelegramClient:
     def __init__(self, token, opener=None, max_retries=3, sleep=time.sleep, request_timeout=40, max_retry_after=30):
         self._token = token
+        self.payments_enabled = False          # set by the app when Phase 5 is configured
         self._open = opener or (lambda req, timeout: urllib.request.urlopen(req, timeout=timeout))
         self.max_retries, self._sleep, self.request_timeout, self.max_retry_after = max_retries, sleep, request_timeout, max_retry_after
 
     def call(self, method, params=None, timeout=None):
+        no_retry = method in {"answerPreCheckoutQuery", "refundStarPayment", "sendInvoice", "createChatInviteLink"}
         body = json.dumps(params or {}).encode()
         url = f"{API}/bot{self._token}/{method}"
         attempt = 0
@@ -33,18 +35,18 @@ class TelegramClient:
                 payload = self._read_error(e)
                 err = TelegramError(redact(payload.get("description", f"HTTP {e.code}"), self._token), payload.get("error_code", e.code),
                                     (payload.get("parameters") or {}).get("retry_after"))
-                if self._should_retry(err, attempt):
+                if not no_retry and self._should_retry(err, attempt):
                     self._backoff(err, attempt); attempt += 1; continue
                 raise err from None
             except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
                 err = TelegramError("network error: " + redact(type(e).__name__, self._token), None)
-                if attempt < self.max_retries:
+                if not no_retry and attempt < self.max_retries:
                     self._backoff(err, attempt); attempt += 1; continue
                 raise err from None
             if payload.get("ok"):
                 return payload.get("result")
             err = TelegramError(redact(payload.get("description", "unknown error"), self._token), payload.get("error_code"), (payload.get("parameters") or {}).get("retry_after"))
-            if self._should_retry(err, attempt):
+            if not no_retry and self._should_retry(err, attempt):
                 self._backoff(err, attempt); attempt += 1; continue
             raise err
 
@@ -69,6 +71,8 @@ class TelegramClient:
 
     def get_updates(self, offset=None, timeout=30):
         p = {"timeout": timeout, "allowed_updates": ["message", "callback_query"], "limit": 50}
+        if self.payments_enabled:
+            p["allowed_updates"] = ["message", "callback_query", "pre_checkout_query", "chat_join_request", "chat_member"]
         if offset is not None:
             p["offset"] = offset
         return self.call("getUpdates", p, timeout=timeout + 10)
@@ -93,3 +97,43 @@ class TelegramClient:
 
     def set_my_commands(self, commands):
         return self.call("setMyCommands", {"commands": [{"command": c, "description": d} for c, d in commands]})
+
+    # ---- Phase 5 methods. Official docs: https://core.telegram.org/bots/payments-stars and https://core.telegram.org/bots/api ----
+    def send_invoice(self, chat_id, title, description, payload, currency, prices):
+        """sendInvoice for Telegram Stars: provider_token is empty and prices holds exactly one item."""
+        if currency != "XTR" or len(prices) != 1:
+            raise ValueError("Stars invoices need currency XTR and exactly one price item")
+        return self.call("sendInvoice", {"chat_id": chat_id, "title": title, "description": description, "payload": payload,
+                                         "provider_token": "", "currency": currency, "prices": prices, "start_parameter": "premium"})
+
+    def answer_pre_checkout_query(self, query_id, ok, error_message=None):
+        p = {"pre_checkout_query_id": query_id, "ok": bool(ok)}
+        if not ok:
+            p["error_message"] = (error_message or "This payment cannot be processed.")[:200]
+        return self.call("answerPreCheckoutQuery", p, timeout=8)
+
+    def refund_star_payment(self, user_id, telegram_payment_charge_id):
+        return self.call("refundStarPayment", {"user_id": user_id, "telegram_payment_charge_id": telegram_payment_charge_id})
+
+    def create_chat_invite_link(self, chat_id, name, expire_date):
+        """Join-request links: creates_join_request=True (member_limit must then be omitted), so the backend approves each joiner by user id."""
+        return self.call("createChatInviteLink", {"chat_id": chat_id, "name": name[:32], "expire_date": int(expire_date), "creates_join_request": True})
+
+    def revoke_chat_invite_link(self, chat_id, invite_link):
+        return self.call("revokeChatInviteLink", {"chat_id": chat_id, "invite_link": invite_link})
+
+    def approve_chat_join_request(self, chat_id, user_id):
+        return self.call("approveChatJoinRequest", {"chat_id": chat_id, "user_id": user_id})
+
+    def decline_chat_join_request(self, chat_id, user_id):
+        return self.call("declineChatJoinRequest", {"chat_id": chat_id, "user_id": user_id})
+
+    def get_chat_member(self, chat_id, user_id):
+        return self.call("getChatMember", {"chat_id": chat_id, "user_id": user_id})
+
+    def ban_chat_member(self, chat_id, user_id):
+        return self.call("banChatMember", {"chat_id": chat_id, "user_id": user_id, "revoke_messages": False})
+
+    def unban_chat_member(self, chat_id, user_id):
+        """only_if_banned: do nothing when the user is not banned. Ban + unban removes a member without a lasting ban."""
+        return self.call("unbanChatMember", {"chat_id": chat_id, "user_id": user_id, "only_if_banned": True})

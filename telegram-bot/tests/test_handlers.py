@@ -16,7 +16,7 @@ class Commands(unittest.TestCase):
             self.assertEqual(len(self.c.sent), 1, cmd); self.assertTrue(self.c.sent[0][1])
 
     def test_registered_commands_match_brief(self):
-        self.assertEqual([c for c, _ in bot_commands()], ["start", "help", "search", "categories", "workflows", "free", "premium", "membership", "account", "support", "terms"])
+        self.assertEqual([c for c, _ in bot_commands()], ["start", "help", "search", "categories", "workflows", "free", "premium", "membership", "account", "support", "terms", "paysupport"])
 
     def test_start_onboarding_creates_user_and_event(self):
         self.d.handle_update(msg(7, "/start"))

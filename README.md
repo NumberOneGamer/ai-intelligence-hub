@@ -30,3 +30,8 @@ Phase 1 (Business Foundation) complete. Phase 2 (Content Infrastructure and Edit
 ## First commercial goal
 
 10-15 paying members.
+
+
+## Phase 5: offline premium foundations (PARTIAL, not launched)
+
+See [Phase 5 report](docs/05-premium-monetization/PHASE-5-REPORT.md). Billing services and mock-only tests are in `telegram-bot/aihbot/`; no live checkout or production migration is enabled. `/paysupport` is available. Owner acceptance, policy decisions and payment-update recovery are still blockers. No Phase 6 work started.

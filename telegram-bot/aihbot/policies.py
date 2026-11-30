@@ -20,7 +20,7 @@ def help_text():
     return ("AI Intelligence Hub help\n\n"
             "/start  welcome and main menu\n/search  search tools, e.g. /search image generators\n/categories  browse by category\n"
             "/workflows  practical workflows\n/free  free resources and free tools\n/premium  premium previews\n"
-            "/membership  membership information\n/account  your preferences and data\n/support  get help\n/terms  how the service works\n\n"
+            "/membership  membership information\n/account  your preferences and data\n/support  get help\n/paysupport  payment help\n/terms  how the service works\n\n"
             "You can also just type what you are looking for.")
 
 def support_text(contact):
@@ -43,3 +43,13 @@ def terms_text():
 def privacy_text():
     return ("We store your Telegram user id, when you first and last used the bot, your preferences, and anonymous usage counts. "
             "We do not store your messages or search text. You can delete your data from the Account screen.")
+
+
+def payment_support_text(contact):
+    dest = contact or "not configured yet; paid membership is unavailable"
+    return ("Payment support\n\nContact: " + dest + "\n\n"
+            "Ask about missing Premium access, failed or pending payments, duplicate charges, refund requests, "
+            "expiration or the wrong Telegram account. Include your Telegram user ID and the date of the payment. "
+            "Do not send passwords, login codes, OTPs or payment credentials. "
+            "The merchant handles purchase disputes; Telegram support cannot resolve purchases made through this bot.\n\n"
+            "Paid membership is not enabled. No payment is requested here.")
