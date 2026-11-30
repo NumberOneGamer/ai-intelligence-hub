@@ -66,11 +66,26 @@ Bot: 88 tests, OK. Engine: 84 run, OK, 13 skipped as before. Command: `cd telegr
 
 ## 12. Manual integration test results
 
-NOT PERFORMED. No bot token. No Telegram message was sent by any test or tool. Procedure for the owner is in [11](11-testing-and-validation.md) section 5.
+Date: 2026-12-01 (EET). Bot: @M4vxIT_Bot (development bot, fixture database, AIH_ENV=development, token passed by environment only). One tester (the owner), one private chat. Evidence: owner's confirmation relayed in chat plus the bot's own analytics rows (no message text stored). Results are limited to what was observed.
+
+| Item | Result | Note |
+|---|---|---|
+| Bot starts, getMe, long polling | PASS | Started against real Telegram, replied to the owner |
+| /start and onboarding | PASS | bot_started, onboarding_completed recorded |
+| Categories / category page | PASS | category_opened recorded |
+| Tool page from category/search | PASS | tool_viewed recorded (Fixture Coder) |
+| Search | PASS | search_performed, 1 result per query |
+| Support screen | PASS | support_opened recorded; /help separately NOT VERIFIED |
+| Back / Home | PASS (owner report) | Owner used them; no analytics event exists to confirm |
+| Delete my data, then /start again | NOT VERIFIED (partial evidence) | Owner interaction reported; bot_started recorded afterwards, but deletion was not checked before re-start. No second onboarding_completed row seen. |
+| Discover, premium workflow, Account preferences | NOT VERIFIED | Not seen in the analytics or reported |
+| Stale button after restart | NOT VERIFIED | Not performed |
+
+Observed: the fixture catalog has few fake tools, which confused the owner. They are test-only and must not be used with a production bot. No error was seen in the runtime log during this limited session. This does not establish that every checklist item passed. The development process was stopped after testing.
 
 ## 13. Known limitations
 
-- Never run against real Telegram. Request shapes follow the official Bot API pages listed in [08](08-message-design-and-ux.md); editMessageText and answerCallbackQuery details were not re-read this phase.
+- Tested against real Telegram only partially (section 12). Request shapes follow the official Bot API pages listed in [08](08-message-design-and-ux.md); editMessageText and answerCallbackQuery details were not re-read this phase.
 - Empty catalog. Featured needs an editor flag that nobody has set. "Popular categories" means most publishable tools, not most visited.
 - Search is simple word scoring over names, aliases, tags, descriptions and features. Not tuned on real content.
 - Every screen reloads all eligible tools. Fine for hundreds of tools, not thousands.
