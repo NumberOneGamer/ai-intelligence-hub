@@ -1,7 +1,7 @@
 # 0011 - Bot user data minimisation and analytics
 
 - **Date:** 2026-11-30
-- **Status:** Proposed (requires owner approval; not yet accepted)
+- **Status:** Accepted 2026-12-01 (owner-delegated: the owner asked the assistant to decide what research can settle; see docs/06-channel-publishing/16-owner-delegated-decisions-2026-12-01.md)
 
 ## Context
 

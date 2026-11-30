@@ -1,5 +1,9 @@
 # 13 Owner decisions and unresolved dependencies
 
+**Update 2026-12-01 (owner-delegated):** D6-01 to D6-10 were decided on the owner's delegation, with sources, in
+[16](16-owner-delegated-decisions-2026-12-01.md); the table below is the original Phase 6 snapshot. D6-07 is a draft
+([15](15-terms-and-privacy-draft.md)) pending legal review. D6-11, D6-12 and D6-13 remain open for the owner.
+
 ## Decision register (all Pending owner approval; none is production config)
 
 | ID | Decision | Proposed value | Repo value now | Status | Required owner action |
@@ -18,7 +22,14 @@
 | D6-12 | Production publishing | Disabled by default; enable only after acceptance | `AIH_PUB_ENABLED=false` default | Pending | Explicit authorization |
 | D6-13 | Editorial staffing | Human editor/approver identities (admin allowlist) | unset | Pending | Name editors |
 
-## ADR review (3.7): 0001 Accepted (business foundation). 0002-0014 remain **Proposed**: none was silently accepted
+## ADR status update (2026-12-01, owner-delegated)
+Accepted on the owner's delegation, because each rests on the Phase 2 brief, his stated rules or a verified source:
+0002 (Phase 2 brief requires 11 categories), 0005 (project is one operator), 0007 (resolves Phase 2 R-6 technically),
+0008 (matches his zero-paid-API rule), 0011 (data minimisation), 0014 (policy values now decided in doc 16; production
+remains gated). Still Proposed: 0003, 0004, 0006, 0009, 0010, 0012, 0013, 0015 (stack, persistence, hosting and
+foundation choices that research cannot settle), and Phase 4 formal acceptance stays PENDING.
+
+## ADR review (3.7, original Phase 6 snapshot): 0001 Accepted (business foundation). 0002-0014 remain **Proposed**: none was silently accepted
 by this phase; where Phase 6 code runs on Proposed stacks (SQLite, bot transport, admin ids) it does so provisionally,
 as Phases 3-5 did, without converting the ADRs. No ADR was superseded. 0015 (publishing foundations) added as
 Proposed. Blocking ADRs for production: 0004/0006 (persistence), 0013/0014 (billing policies).

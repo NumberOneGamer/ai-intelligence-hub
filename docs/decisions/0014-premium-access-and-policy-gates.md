@@ -1,7 +1,7 @@
 # 0014 Premium access and policy decisions
 
 Date: 2026-12-01
-Status: Proposed. No business-policy approval inferred.
+Status: Accepted 2026-12-01 (owner-delegated). Policy values are in docs/06-channel-publishing/16-owner-delegated-decisions-2026-12-01.md; production stays gated.
 
 ## Choices requiring owner approval
 - Exact Stars amount, duration, economics and customer terms. Do not convert $4.99 using a guessed exchange rate.
