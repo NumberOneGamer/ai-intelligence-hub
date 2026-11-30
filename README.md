@@ -40,3 +40,7 @@ See [Phase 5 report](docs/05-premium-monetization/PHASE-5-REPORT.md). Billing se
 ## Phase 6: channel and publishing foundations (not live)
 
 See [Phase 6 report](docs/06-channel-publishing/PHASE-6-REPORT.md). Publishing services and 81 mock-only tests are in `publishing/`; production publishing stays disabled (`AIH_PUB_ENABLED` unset), nothing was published, and all owner decisions (price, cadence, channels, terms) remain Pending.
+
+## Owner answers, 2026-12-01
+
+Phase 4 formally accepted by the owner. Channels created and verified read-only (bot is admin with post, invite and ban rights in both). Editors: owner only. Real publishing authorized in principle; no post goes out without the owner's separate OK for that post. Repo stays public until the remaining phases finish. Details: [doc 17](docs/06-channel-publishing/17-owner-answers-channels-editors-publishing-switch.md).

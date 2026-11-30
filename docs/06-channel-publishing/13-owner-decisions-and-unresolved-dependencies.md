@@ -2,7 +2,7 @@
 
 **Update 2026-12-01 (owner-delegated):** D6-01 to D6-10 were decided on the owner's delegation, with sources, in
 [16](16-owner-delegated-decisions-2026-12-01.md); the table below is the original Phase 6 snapshot. D6-07 is a draft
-([15](15-terms-and-privacy-draft.md)) pending legal review. D6-11, D6-12 and D6-13 remain open for the owner.
+([15](15-terms-and-privacy-draft.md)) pending legal review. D6-11, D6-12 and D6-13 were answered by the owner on 2026-12-01; see [17](17-owner-answers-channels-editors-publishing-switch.md).
 
 ## Decision register (all Pending owner approval; none is production config)
 
@@ -18,9 +18,9 @@
 | D6-08 | Public cadence | Recommend 3-4 high-quality posts/week (Phase 1 daily vs Phase 2 3-4 unresolved) | no cadence enforced | Pending | Decide cadence |
 | D6-09 | Premium cadence | Based on ability to deliver meaningful research; no daily promises | none | Pending | Decide |
 | D6-10 | Editorial timezone | Configurable, UTC storage; no final timezone assumed | `AIH_PUB_TIMEZONE` default UTC | Pending | Pick planning timezone |
-| D6-11 | Channel identities | Public + private Premium channels under the owner's control; bot as admin with post rights | not configured | Pending | Create/configure channels |
-| D6-12 | Production publishing | Disabled by default; enable only after acceptance | `AIH_PUB_ENABLED=false` default | Pending | Explicit authorization |
-| D6-13 | Editorial staffing | Human editor/approver identities (admin allowlist) | unset | Pending | Name editors |
+| D6-11 | Channel identities | Public + private Premium channels under the owner's control; bot as admin with post rights | not configured | Answered 2026-12-01 (see 17) | Done by owner; ids verified read-only |
+| D6-12 | Production publishing | Disabled by default; enable only after acceptance | `AIH_PUB_ENABLED=false` default | Authorized 2026-12-01 (see 17); no post without separate per-post OK | Per-post owner OK |
+| D6-13 | Editorial staffing | Human editor/approver identities (admin allowlist) | unset | Answered 2026-12-01: owner only (see 17) | Provide owner's numeric Telegram id |
 
 ## ADR status update (2026-12-01, owner-delegated)
 Accepted on the owner's delegation, because each rests on the Phase 2 brief, his stated rules or a verified source:

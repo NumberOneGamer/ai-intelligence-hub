@@ -57,3 +57,5 @@ No code, config default, or production switch changed. Premium config still refu
 the owner wires payments. Phase 5 stays PARTIAL, Phase 6 production publishing stays off. Before any paid launch the
 owner still needs: real-Stars test, `/terms` and `/paysupport` wired in the bot, legal review of doc 15, a withdrawal
 path check, and a tax check.
+
+**Update (same day, later):** the items above marked open were answered by the owner at 01:01 Cairo. See [17](17-owner-answers-channels-editors-publishing-switch.md). Phase 4 is now formally accepted.
