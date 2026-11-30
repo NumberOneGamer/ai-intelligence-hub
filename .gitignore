@@ -1,0 +1,20 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Python (later phases)
+__pycache__/
+*.pyc
+.venv/
+
+# Node (later phases)
+node_modules/
