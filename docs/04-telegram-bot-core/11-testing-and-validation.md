@@ -44,9 +44,9 @@ Status: Phase 4 | Code: `telegram-bot/tests/` | Run: `cd telegram-bot && python3
 - Tool, search and workflow behaviour is proven on fixture data. No real tool is publishable yet.
 - The engine's SQL was never run on PostgreSQL. This phase does not use PostgreSQL.
 
-## 5. Manual integration test with a development bot (NOT performed)
+## 5. Manual integration test with a development bot (partially performed)
 
-No bot token was available to this build and none was requested. To perform it:
+A partial authorized development-bot test was performed on 2026-12-01 (EET). See PHASE-4-REPORT.md section 12 for the observed results and items still NOT VERIFIED. To repeat or complete it:
 
 1. Create a development bot with BotFather (separate from production).
 2. `export AIH_BOT_TOKEN=...` and `export AIH_ENV=development` in your shell. Do not write the token in a file that is committed.
