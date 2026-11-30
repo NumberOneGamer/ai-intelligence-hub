@@ -24,7 +24,8 @@ Phase 1 (Business Foundation) complete. Phase 2 (Content Infrastructure and Edit
 | [docs/02-content-infrastructure/](docs/02-content-infrastructure/README.md) | Phase 2: content architecture, tool and workflow data models, taxonomy, rating system, sources, editorial workflow, templates, quality, lifecycle, calendar, database spec, acceptance criteria |
 | [docs/03-ai-research-engine/](docs/03-ai-research-engine/PHASE-3-REPORT.md) | Phase 3: evaluation protocols, research engine architecture, source collection, claim and evidence verification, extraction and drafts, operations, security, tests, real-world research results, acceptance criteria, phase report |
 | [docs/04-telegram-bot-core/](docs/04-telegram-bot-core/PHASE-4-REPORT.md) | Phase 4: bot architecture, commands and navigation, onboarding, tool discovery and search, workflows and resources, access control, user data and privacy, message design, error handling, analytics events, testing, deployment, acceptance criteria, phase report |
-| [telegram-bot/](telegram-bot/README.md) | Phase 4 code: Telegram bot (Python 3 standard library), 88 tests |
+| [telegram-bot/](telegram-bot/README.md) | Phase 4 code: Telegram bot (Python 3 standard library), 159 tests |
+| [publishing/](publishing/README.md) | Phase 6 code: channel and publishing system (Python 3 standard library), 81 tests |
 | [research-engine/](research-engine/README.md) | Phase 3 code: research engine (Python 3 standard library, SQLite), 84 tests, research data exports and unpublished drafts |
 
 ## First commercial goal
@@ -34,4 +35,8 @@ Phase 1 (Business Foundation) complete. Phase 2 (Content Infrastructure and Edit
 
 ## Phase 5: offline premium foundations (PARTIAL, not launched)
 
-See [Phase 5 report](docs/05-premium-monetization/PHASE-5-REPORT.md). Billing services and mock-only tests are in `telegram-bot/aihbot/`; no live checkout or production migration is enabled. `/paysupport` is available. Owner acceptance, policy decisions and payment-update recovery are still blockers. No Phase 6 work started.
+See [Phase 5 report](docs/05-premium-monetization/PHASE-5-REPORT.md). Billing services and mock-only tests are in `telegram-bot/aihbot/`; no live checkout or production migration is enabled. `/paysupport` is available. Owner acceptance, policy decisions and payment-update recovery are still blockers.
+
+## Phase 6: channel and publishing foundations (not live)
+
+See [Phase 6 report](docs/06-channel-publishing/PHASE-6-REPORT.md). Publishing services and 81 mock-only tests are in `publishing/`; production publishing stays disabled (`AIH_PUB_ENABLED` unset), nothing was published, and all owner decisions (price, cadence, channels, terms) remain Pending.
