@@ -13,16 +13,18 @@ A global, Telegram-first membership platform for discovering useful AI tools and
 
 ## Status
 
-Phase 1 (Business Foundation) complete. Phase 2 (Content Infrastructure and Editorial System) documentation delivered; see [PHASE-2-REPORT.md](docs/02-content-infrastructure/PHASE-2-REPORT.md). Phase 3 (AI Research Engine) delivered for owner review: research engine code plus 13 researched tools, unpublished drafts and full report in [PHASE-3-REPORT.md](docs/03-ai-research-engine/PHASE-3-REPORT.md); nothing is verified or published.
+Phase 1 (Business Foundation) complete. Phase 2 (Content Infrastructure and Editorial System) documentation delivered; see [PHASE-2-REPORT.md](docs/02-content-infrastructure/PHASE-2-REPORT.md). Phase 3 (AI Research Engine) delivered for owner review: research engine code plus 13 researched tools, unpublished drafts and full report in [PHASE-3-REPORT.md](docs/03-ai-research-engine/PHASE-3-REPORT.md); nothing is verified or published. Phase 4 (Telegram Bot Core) delivered for owner review: working bot code (tested with mocked Telegram only, never run against the real service) and the report in [PHASE-4-REPORT.md](docs/04-telegram-bot-core/PHASE-4-REPORT.md); the bot shows no tools yet because no claim is verified.
 
 ## Documentation
 
 | Doc | Contents |
 | --- | --- |
 | [docs/01-business-foundation.md](docs/01-business-foundation.md) | Phase 1 baseline: business model, pricing hypothesis, audience, positioning, content strategy, product definition, MVP scope, financial model, acquisition, budget, compliance, success metrics |
-| [docs/decisions/](docs/decisions/) | Decision records (0001 accepted; 0002 to 0008 proposed, awaiting owner approval) |
+| [docs/decisions/](docs/decisions/) | Decision records (0001 accepted; 0002 to 0012 proposed, awaiting owner approval) |
 | [docs/02-content-infrastructure/](docs/02-content-infrastructure/README.md) | Phase 2: content architecture, tool and workflow data models, taxonomy, rating system, sources, editorial workflow, templates, quality, lifecycle, calendar, database spec, acceptance criteria |
 | [docs/03-ai-research-engine/](docs/03-ai-research-engine/PHASE-3-REPORT.md) | Phase 3: evaluation protocols, research engine architecture, source collection, claim and evidence verification, extraction and drafts, operations, security, tests, real-world research results, acceptance criteria, phase report |
+| [docs/04-telegram-bot-core/](docs/04-telegram-bot-core/PHASE-4-REPORT.md) | Phase 4: bot architecture, commands and navigation, onboarding, tool discovery and search, workflows and resources, access control, user data and privacy, message design, error handling, analytics events, testing, deployment, acceptance criteria, phase report |
+| [telegram-bot/](telegram-bot/README.md) | Phase 4 code: Telegram bot (Python 3 standard library), 88 tests |
 | [research-engine/](research-engine/README.md) | Phase 3 code: research engine (Python 3 standard library, SQLite), 84 tests, research data exports and unpublished drafts |
 
 ## First commercial goal
