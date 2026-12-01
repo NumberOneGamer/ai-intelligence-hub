@@ -59,9 +59,10 @@ crons = ["*/5 * * * *"]
 
 # Billing is OFF in production: PREMIUM_STARS_PRICE is deliberately absent (no code default), so billing_ready() is false and /membership shows information only.
 [env.production.vars]
+OWNER_TELEGRAM_ID = "7869419524"      # owner-stated; numeric id only
 SUPPORT_CONTACT = "@M4vx_1"
 REFUNDS_ENABLED = "false"
-PREMIUM_CHANNEL_ID = ""
+# PREMIUM_CHANNEL_ID is a Worker SECRET in production (set with wrangler secret put), deliberately not in this file.
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "aih-bot-production"

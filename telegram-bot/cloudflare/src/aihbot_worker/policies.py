@@ -53,7 +53,7 @@ def refund_text():
             "Paid back as Stars to your Telegram balance, through Telegram. Not to a card or bank. When we refund a period, access for that period ends. "
             "If you started a chargeback with Apple, Google or your bank, tell us: we do not refund the same purchase twice.\n\n"
             "If we refuse and you think that is wrong, you can report it to Telegram (Settings > Your Stars, copy the transaction id).\n\n"
-            "NOT reviewed by a lawyer. The 7-day window is a proposal the owner has not confirmed.")
+            "NOT reviewed by a lawyer.")
 
 def privacy_text():
     return ("We store your Telegram user id, when you first and last used the bot, your preferences, and anonymous usage counts. "
