@@ -1,6 +1,6 @@
 # 03 Terms of service: DRAFT, not legal advice, not lawyer-reviewed
 
-**Status: working text v2, 2026-12-01; owner asked for the final version at 03:49 Cairo, so owner-decided values are applied. A plain summary is shown by the bot at /terms. Still NOT lawyer-reviewed; the `[ ]` placeholders (legal name, country, contact email, governing law) are unfilled because only the owner can supply them.** Written at the owner's request (WhatsApp 01:53 Cairo: "أعمل بحث برضو و اعملها").
+**Status: working text v2, 2026-12-01; owner asked for the final version at 03:49 Cairo, so owner-decided values are applied. A plain summary is shown by the bot at /terms. Still NOT lawyer-reviewed. Per the owner's decision (2026-12-01) the operator is identified only as the anonymous individual "M4vx", contact @M4vx_1; no legal name, country or email is published.** Written at the owner's request (WhatsApp 01:53 Cairo: "أعمل بحث برضو و اعملها").
 It replaces the shorter draft in [15](../06-channel-publishing/15-terms-and-privacy-draft.md) as the working text.
 **It is not legal advice. No lawyer has read it.** It must not be published or shown to buyers until a qualified
 person reviews it for the countries the service sells to. Anything in `[square brackets]` is a placeholder the owner
@@ -18,8 +18,9 @@ data handling follows [04](04-privacy-policy-draft.md).
 
 ### 1. Who we are
 
-AI Intelligence Hub ("we", "us") is operated by `[legal name of the person or company]`, `[country]`, contact
-`[contact email]`. We run a Telegram bot, @AI_lntelligence_Bot, and a private Telegram channel called "AI Intelligence
+AI Intelligence Hub ("we", "us") is operated by an anonymous individual known only as "M4vx". The owner has chosen not
+to publish a legal name, country or email address (owner decision, 2026-12-01). The only contact is @M4vx_1 on
+Telegram. We run a Telegram bot, @AI_lntelligence_Bot, and a private Telegram channel called "AI Intelligence
 Hub Premium". Telegram itself is not the seller and does not run this service.
 
 ### 2. What you are buying
@@ -118,12 +119,12 @@ or hosting providers.
 ### 13. Governing law and disputes
 
 13.1 `[Governing law and forum: owner and lawyer to decide.]`
-13.2 Before any formal step, write to `[contact email]` or @M4vx_1. We will try to resolve it within 30 days.
+13.2 Before any formal step, write to @M4vx_1 on Telegram. We will try to resolve it within 30 days.
 13.3 Consumers keep the right to use their local courts and consumer bodies where the law gives it.
 
 ### 14. Contact
 
-Operator: `[legal name]`, `[country]`. Support: @M4vx_1 or `/paysupport` in the bot. Email: `[contact email]`.
+Operator: an anonymous individual, "M4vx" (no legal name, country or email published, by the owner's choice). Support: @M4vx_1 or `/paysupport` in the bot.
 
 ---
 
@@ -139,8 +140,8 @@ Operator: `[legal name]`, `[country]`. Support: @M4vx_1 or `/paysupport` in the 
 
 ## What is missing before this can be published
 
-- Legal name, country, contact email, governing law.
-- Legal review, including EU/UK withdrawal mechanics and Egyptian consumer and tax law.
+- Governing law (the owner declined to supply a legal name, country and contact email, 2026-12-01 04:07 Cairo: "staying M4vx staying anonymous"; the operator is named only as the anonymous individual "M4vx" with contact @M4vx_1).
+- Legal review, including consumer and tax law in the countries the service sells to.
 - The `/terms` command and the pre-purchase consent step in the bot (**not built**).
 - A stable public URL for the text. Telegram users need to reach it; the repo is public today but the owner plans to
   make it private later ([17](../06-channel-publishing/17-owner-answers-channels-editors-publishing-switch.md)).

@@ -29,7 +29,7 @@ def support_text(contact):
             f"Contact: {dest}\n\n"
             "Report incorrect information: send the tool name and what looks wrong to the support contact, with a link to the page that shows the correct fact.\n"
             "Account issues: the Account screen shows exactly what is stored and lets you delete it.\n"
-            "Billing support: [placeholder, no billing exists yet and no billing support destination is configured]\n\n"
+            "Billing support: contact the support contact above. Paid membership is not enabled yet, so no payment is requested here.\n\n"
             "Please do not send passwords, login codes or payment details to anyone, including this bot.")
 
 def terms_text():
@@ -40,7 +40,8 @@ def terms_text():
             "We do not promise a number of posts or any income or career result. Access is personal: do not share your invite link or resell content.\n\n"
             "Payment is only in Telegram Stars, inside Telegram. We never ask for card details, passwords or login codes.\n\n"
             "Refunds: see /paysupport. Support: reply within 24 hours.\n\n"
-            "Status: these terms are a plain summary. They have NOT been reviewed by a lawyer, and the operator's legal details are not published yet. "
+            "Operator: an anonymous individual, \"M4vx\". The only contact is @M4vx_1 on Telegram; no legal name, country or email is published.\n\n"
+            "Status: these terms are a plain summary and have NOT been reviewed by a lawyer. "
             "Nothing here removes a right you have under the law where you live.")
 
 def refund_text():
