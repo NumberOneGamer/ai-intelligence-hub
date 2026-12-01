@@ -29,3 +29,30 @@ Consolidated from [Phase 9 doc 02](../09-launch-growth/02-dependency-and-owner-d
 | OD-25 (new) | P3 | Add pyproject/requirements-free runner or root test script | none | add | add | onboarding | small | No |
 
 Decisions the owner already made this session (from the session facts supplied to Phase 10): Phase 4 accepted; approval at 01:31 covered the Phase 7 editors/approve decision only (the code matches: EDITOR cannot approve). Phases 5 to 9 are not accepted.
+
+## Owner answers recorded 2026-12-01 (01:53 and 01:54 Cairo)
+
+Source: the owner's own WhatsApp messages, recorded in [11/01](../11-owner-policies/01-owner-answers-2026-12-01-monetisation-support-hosting.md). These are owner answers, not assistant proposals.
+
+| ID | Owner answer | New status |
+| --- | --- | --- |
+| OD-02 Price | "سعر حلو" (nice price) to the 250 Stars / 30 days proposal | **CONFIRMED: 250 Stars per 30 days.** Code still has no default price and no real-Stars purchase has been tested |
+| OD-06 Refund policy | write it after Phase 10 | **DRAFTED** ([02](../11-owner-policies/02-refund-policy-draft.md)); not approved, not implemented; refund execution still disabled by default |
+| OD-07 Terms and privacy | research and write them | **DRAFTS v2** ([03](../11-owner-policies/03-terms-of-service-draft.md), [04](../11-owner-policies/04-privacy-policy-draft.md)); not lawyer-reviewed; placeholders remain |
+| OD-11 Support promise | "24 ساعة" | **CONFIRMED: reply within 24 hours.** Replaces the earlier "3 business days" wording |
+| OD-14 Hosting | "مجاني" (free) | **CONFIRMED: free only.** Free options researched and one recommended ([05](../11-owner-policies/05-free-hosting-research.md)); nothing created |
+| OD-27 (new) | "@M4vx_1" as the support account | **CONFIRMED: @M4vx_1, shown to members**, with the owner's acceptance that it is his personal account |
+
+Second answer, 02:01 Cairo ("أعمل recommended و أنا موافق عليه", approving the recommendations):
+
+| ID | Owner answer | New status |
+| --- | --- | --- |
+| OD-08 Billing history on deletion | approved the recommendation | **OWNER APPROVED: keep a minimal billing record after a deletion request and say so in the privacy text.** The retention period is still open |
+| OD-09 Public cadence | approved the recommendation | **OWNER APPROVED: 3 posts per week, Mon/Wed/Fri, 15:00 Cairo; skip rather than post unverified** |
+| OD-10 Premium cadence | approved the recommendation | **OWNER APPROVED: up to 2 research posts per week, no number promised in the terms** |
+| OD-26 ADRs | approved the recommendation | **OWNER ACCEPTED as written: 0003, 0006, 0009, 0010, 0012, 0013, 0015, 0016.** ADR 0004 stays Proposed, and so does anything needing hosting or legal input |
+
+Documentation acceptance only: no launch, deployment, outreach or code change follows from it.
+
+Still open after these answers: legal name, country and contact address; governing law; legal review of terms, privacy and refund policy; data retention periods; the change-of-mind refund window; hosting choice and account creation; owner numeric Telegram id (OD-22); `/terms` and `/paysupport` wiring; real-Stars test.
+

@@ -67,3 +67,8 @@ Recommendation for all Proposed ADRs: accept 0003, 0006, 0009, 0010, 0012, 0013,
 | OD-23 | Beta group | Not defined | name testers | 3 to 5 people he knows | feedback | none | Stage B |
 
 Only OD-02, OD-06, OD-07, OD-08, OD-11, OD-14 need real business authorization before Stage C. The rest can wait or be decided on the recommendation.
+
+**Update 2026-12-01:** the owner answered on price, refund, terms, support and hosting. Answers and drafts: [11/01](../11-owner-policies/01-owner-answers-2026-12-01-monetisation-support-hosting.md). The consolidated register is [10/17](../10-final-audit-documentation/17-owner-decision-register.md).
+
+**Approved 2026-12-01 02:01 Cairo** ("أعمل recommended و أنا موافق عليه", approving the recommendations): OD-08 keep a minimal billing record and say so in the privacy text; OD-09 3 posts per week, Mon/Wed/Fri, 15:00 Cairo, skip rather than post unverified; OD-10 up to 2 research posts per week, no number promised. ADRs 0003, 0006, 0009, 0010, 0012, 0013, 0015, 0016 accepted as written; 0004 stays Proposed. Record: [11/01](../11-owner-policies/01-owner-answers-2026-12-01-monetisation-support-hosting.md).
+

@@ -8,9 +8,9 @@ Status words follow the repository: OWNER APPROVED, PROPOSED, PENDING OWNER APPR
 | --- | --- |
 | Positioning, audience, brand | OWNER APPROVED (ADR 0001, Phase 1): global English-speaking freelancers, solopreneurs, creators, developers; Telegram-first |
 | Revenue model | one paid tier "AI Insider" via Telegram Stars; Pro and annual DEFERRED |
-| Price | PENDING OWNER APPROVAL. Phase 1 hypothesis about $4.99/month; a 250 Stars per 30 days value is recorded as a delegated proposal (OD-02); code has no default price |
+| Price | **OWNER CONFIRMED 2026-12-01: 250 Telegram Stars per 30 days** ([answers](../11-owner-policies/01-owner-answers-2026-12-01-monetisation-support-hosting.md)). Code has no default price; no real-Stars purchase has been tested |
 | Monetization status | not live: no payment can be received |
-| Operating costs | estimates only (Phase 9 doc 15). Hosting not chosen (OD-14). LLM cap 0 |
+| Operating costs | estimates only (Phase 9 doc 15). Hosting budget confirmed free only; free options researched, one recommended, nothing created ([05](../11-owner-policies/05-free-hosting-research.md), OD-14). LLM cap 0 |
 | First goal | 10 to 15 paying members (Phase 1). No customers, revenue or conversion data exists |
 
 ## Content operations
@@ -19,11 +19,11 @@ Workflow: research engine -> human claim verification -> editorial approval -> p
 
 ## Membership operations
 
-Model: one plan, 30 days, manual renewal, cancellation stops reminders, refund policy recorded but not confirmed. Payment: offline code only. Entitlement: time-checked on read. Expiration worker not running. Channel access: channels exist and the bot is an admin there (read-only checks, recorded in Phase 6 doc 17); no invite flow has run.
+Model: one plan, 30 days, manual renewal, cancellation stops reminders, refund policy drafted 2026-12-01 ([02](../11-owner-policies/02-refund-policy-draft.md)), not approved. Payment: offline code only. Entitlement: time-checked on read. Expiration worker not running. Channel access: channels exist and the bot is an admin there (read-only checks, recorded in Phase 6 doc 17); no invite flow has run.
 
 ## Growth operations
 
-Acquisition channels, messaging, assets, experiments, KPIs, retention plan, launch stages: all drafted in Phase 9 docs 06 to 18. None executed. Controlled launch Stage A (no payments) is the only stage that could start without code changes, and still needs his authorization and a support contact.
+Acquisition channels, messaging, assets, experiments, KPIs, retention plan, launch stages: all drafted in Phase 9 docs 06 to 18. None executed. Controlled launch Stage A (no payments) is the only stage that could start without code changes, and still needs his authorization. Support contact is now @M4vx_1 with a 24-hour reply promise (owner, 2026-12-01).
 
 ## Launch blockers
 

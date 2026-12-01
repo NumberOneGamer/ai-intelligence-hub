@@ -1,7 +1,7 @@
 # 0013 Billing foundations, not a paid deployment
 
 Date: 2026-12-01
-Status: Proposed, requires owner approval. Does not accept ADRs 0002-0012.
+Status: Accepted 2026-12-01 by the owner (WhatsApp 02:01 Cairo: "أعمل recommended و أنا موافق عليه", approving the Phase 9 recommendation). Documentation acceptance only: it records the current implementation; nothing is deployed or exposed by it. Does not accept ADRs 0002-0012.
 
 ## Context
 Phase 5 explicitly gates completion on Phase 4 acceptance. The existing implementation provides a small provider interface and same-file SQLite persistence, but its ADRs remain Proposed. Phase 4 report is mock evidence, not owner approval.

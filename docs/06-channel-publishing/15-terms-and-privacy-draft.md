@@ -1,5 +1,7 @@
 # 15 Terms and Privacy: DRAFT, NOT LEGAL ADVICE
 
+> **Superseded for drafting purposes, 2026-12-01.** The working texts are now [03 terms](../11-owner-policies/03-terms-of-service-draft.md), [04 privacy](../11-owner-policies/04-privacy-policy-draft.md) and [02 refund policy](../11-owner-policies/02-refund-policy-draft.md). This page is kept as the earlier draft.
+
 **Status: draft written 2026-12-01 by the assistant on the owner's delegation. It has not had legal review and
 must not be published or shown to buyers until a qualified person has reviewed it for the audiences you sell to
 (global, including EU/UK consumers, who may have mandatory rights this draft does not capture).** Placeholders

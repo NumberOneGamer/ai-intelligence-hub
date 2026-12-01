@@ -73,6 +73,7 @@ No deployment configuration exists. Security status and open findings: [14](docs
 | [docs/07-admin-analytics/](docs/07-admin-analytics/PHASE-7-REPORT.md) | Phase 7 |
 | [docs/08-security-quality-assurance/](docs/08-security-quality-assurance/PHASE-8-REPORT.md) | Phase 8 |
 | [docs/09-launch-growth/](docs/09-launch-growth/PHASE-9-REPORT.md) | Phase 9 |
+| [docs/11-owner-policies/](docs/11-owner-policies/01-owner-answers-2026-12-01-monetisation-support-hosting.md) | Owner answers: price, refund, terms, privacy, free hosting (drafts, not legal advice) |
 | [docs/decisions/](docs/decisions/) | ADRs 0001 to 0016. Statuses are in each file; the table in [owner register](docs/10-final-audit-documentation/17-owner-decision-register.md) is current |
 
 Earlier phase documents are kept as written. Where they disagree with doc 10, doc 10 supersedes them ([03 consistency audit](docs/10-final-audit-documentation/03-cross-phase-consistency-audit.md)).

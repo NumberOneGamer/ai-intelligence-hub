@@ -1,7 +1,7 @@
 # 0015 Phase 6 publishing foundations, not a live publishing deployment
 
 Date: 2026-12-01
-Status: Proposed, requires owner approval. Does not accept ADRs 0002-0014.
+Status: Accepted 2026-12-01 by the owner (WhatsApp 02:01 Cairo: "أعمل recommended و أنا موافق عليه", approving the Phase 9 recommendation). Documentation acceptance only: it records the current implementation; nothing is deployed or exposed by it. Does not accept ADRs 0002-0014.
 
 ## Context
 Phase 6 needs a publishing system now, while the persistence ADRs (0004 PostgreSQL, 0006 Python/SQLite) and the
