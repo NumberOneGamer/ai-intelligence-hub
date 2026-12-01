@@ -51,4 +51,20 @@ database_name = "aih-bot-staging"
 database_id = "ed3bec4a-a9af-4ada-9c16-c556539eeb28"
 migrations_dir = "migrations"
 
+[env.production]
+name = "aih-telegram-bot"
+[env.production.triggers]
+crons = ["*/5 * * * *"]
+
+# Billing is OFF in production: PREMIUM_STARS_PRICE is deliberately absent (no code default), so billing_ready() is false and /membership shows information only.
+[env.production.vars]
+SUPPORT_CONTACT = "@M4vx_1"
+REFUNDS_ENABLED = "false"
+PREMIUM_CHANNEL_ID = ""
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "aih-bot-production"
+database_id = "4232bce6-2bd1-461a-b6f3-4da62237a039"
+migrations_dir = "migrations"
+
 # Secrets (never in this file): TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET. Set with `wrangler secret put`; locally use .dev.vars (gitignored).
