@@ -103,7 +103,12 @@ class FakeTelegram:
             raise f
         if method == "createChatInviteLink":
             return {"invite_link": "https://t.me/+fakelink%d" % len(self.calls)}
+        if method == "refundStarPayment":
+            return True
         return {}
+
+    async def refund_star_payment(self, user_id, charge_id):
+        return await self.call("refundStarPayment", {"user_id": user_id, "telegram_payment_charge_id": charge_id})
 
     async def send_message(self, chat_id, text, reply_markup=None):
         return await self.call("sendMessage", {"chat_id": chat_id, "text": text, "reply_markup": reply_markup})

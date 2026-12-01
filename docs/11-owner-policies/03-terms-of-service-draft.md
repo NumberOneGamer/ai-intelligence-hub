@@ -1,6 +1,6 @@
 # 03 Terms of service: DRAFT, not legal advice, not lawyer-reviewed
 
-**Status: draft v2, 2026-12-01.** Written at the owner's request (WhatsApp 01:53 Cairo: "أعمل بحث برضو و اعملها").
+**Status: working text v2, 2026-12-01; owner asked for the final version at 03:49 Cairo, so owner-decided values are applied. A plain summary is shown by the bot at /terms. Still NOT lawyer-reviewed; the `[ ]` placeholders (legal name, country, contact email, governing law) are unfilled because only the owner can supply them.** Written at the owner's request (WhatsApp 01:53 Cairo: "أعمل بحث برضو و اعملها").
 It replaces the shorter draft in [15](../06-channel-publishing/15-terms-and-privacy-draft.md) as the working text.
 **It is not legal advice. No lawyer has read it.** It must not be published or shown to buyers until a qualified
 person reviews it for the countries the service sells to. Anything in `[square brackets]` is a placeholder the owner

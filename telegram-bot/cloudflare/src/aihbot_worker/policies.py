@@ -33,23 +33,37 @@ def support_text(contact):
             "Please do not send passwords, login codes or payment details to anyone, including this bot.")
 
 def terms_text():
-    return ("How the service works\n\n"
-            "Tool information is gathered from official sources and may change after we check it. Every fact shows when it was last verified. "
-            "Check the official website before you pay for anything.\n"
-            "Editorial previews, if shown, are labelled as not verified.\n"
-            "Some workflows are documented but not tested. They say so.\n\n"
-            "Formal Terms of Service and Privacy Policy are not published yet. This text is a plain summary, not a legal agreement.")
+    return ("How the service works (summary)\n\n"
+            "AI Intelligence Hub (AI Insider): curated information about AI tools and workflows. Tool facts come from official sources, are checked by a person, "
+            "and show when they were last verified. Check the official website before you pay for anything.\n\n"
+            "Premium: 250 Telegram Stars for 30 days of access to the private Premium channel. One purchase is one 30-day period. No automatic renewal. "
+            "We do not promise a number of posts or any income or career result. Access is personal: do not share your invite link or resell content.\n\n"
+            "Payment is only in Telegram Stars, inside Telegram. We never ask for card details, passwords or login codes.\n\n"
+            "Refunds: see /paysupport. Support: reply within 24 hours.\n\n"
+            "Status: these terms are a plain summary. They have NOT been reviewed by a lawyer, and the operator's legal details are not published yet. "
+            "Nothing here removes a right you have under the law where you live.")
+
+def refund_text():
+    return ("Refunds for Premium (250 Stars per 30 days)\n\n"
+            "Full refund if: you were charged twice for the same period; you paid and got no channel access within 24 hours and support could not fix it; "
+            "a confirmed fault on our side stopped you using what you paid for and we could not fix it within 24 hours; we end the service before your period ends "
+            "(unused full days); or the law where you live gives you a refund.\n\n"
+            "Change of mind: contact us within 7 days of payment. We review each request. If you already used the Premium content we may refuse, unless the law says otherwise. "
+            "If you did not, we normally refund.\n\n"
+            "Paid back as Stars to your Telegram balance, through Telegram. Not to a card or bank. When we refund a period, access for that period ends. "
+            "If you started a chargeback with Apple, Google or your bank, tell us: we do not refund the same purchase twice.\n\n"
+            "If we refuse and you think that is wrong, you can report it to Telegram (Settings > Your Stars, copy the transaction id).\n\n"
+            "NOT reviewed by a lawyer. The 7-day window is a proposal the owner has not confirmed.")
 
 def privacy_text():
     return ("We store your Telegram user id, when you first and last used the bot, your preferences, and anonymous usage counts. "
             "We do not store your messages or search text. You can delete your data from the Account screen.")
 
 
-def payment_support_text(contact):
-    dest = contact or "not configured yet; paid membership is unavailable"
-    return ("Payment support\n\nContact: " + dest + "\n\n"
-            "Ask about missing Premium access, failed or pending payments, duplicate charges, refund requests, "
-            "expiration or the wrong Telegram account. Include your Telegram user ID and the date of the payment. "
-            "Do not send passwords, login codes, OTPs or payment credentials. "
-            "The merchant handles purchase disputes; Telegram support cannot resolve purchases made through this bot.\n\n"
-            "Paid membership is not enabled. No payment is requested here.")
+def payment_support_text(contact, billing_on=False):
+    dest = contact or "not configured yet"
+    head = ("Payment support\n\nContact: " + dest + " (reply within 24 hours)\n\n"
+            "Ask about missing Premium access, failed or pending payments, duplicate charges, refund requests, expiry or the wrong Telegram account. "
+            "Include your Telegram user ID and the date of the payment. Do not send passwords, login codes, OTPs or payment credentials.\n\n")
+    tail = "" if billing_on else "Paid membership is not enabled yet. No payment is requested here.\n\n"
+    return head + tail + refund_text()

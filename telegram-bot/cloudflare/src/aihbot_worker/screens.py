@@ -57,7 +57,7 @@ class Screens:
         return Reply(fit(policies.support_text(self.support)), kb([Button("How it works", cb("m", "terms")), Button("Help", cb("m", "help"))], home_row()))
 
     async def paysupport(self, uid):
-        return Reply(fit(policies.payment_support_text(self.support)), kb(home_row()))
+        return Reply(fit(policies.payment_support_text(self.support, self.billing_ready)), kb(home_row()))
 
     async def membership(self, uid):
         self.an.record("support_opened", uid, topic="membership")

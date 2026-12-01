@@ -17,6 +17,7 @@ from .nav import NavState
 from .screens import Screens
 from .search import SearchService
 from .users import UserService
+from .owner import OwnerCommands, is_owner, parse_owner_command
 import datetime as dt
 
 MAX_BODY = 256 * 1024
@@ -127,6 +128,9 @@ class Webhook:
                 now = iso(self.clock())
                 await self.db.execute("INSERT INTO bot_user(user_id,first_seen_at,last_seen_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET last_seen_at=excluded.last_seen_at", (uid, now, now))
                 return await self._membership(uid, chat)
+        if is_owner(self.cfg, msg) and parse_owner_command(msg):
+            await OwnerCommands(self.db, self.tg, self.cfg, self.clock).handle(msg)
+            return
         reply = await self.app.handle_message(msg)
         if reply is not None:
             await self.app.send_reply(chat, uid, reply)

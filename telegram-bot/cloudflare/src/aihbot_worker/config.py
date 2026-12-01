@@ -23,7 +23,8 @@ class Config:
         self.stars_price = self._int(g("PREMIUM_STARS_PRICE"))
         self.duration_days = self._int(g("PREMIUM_DURATION_DAYS"))
         self.invoice_ttl_minutes = self._int(g("INVOICE_TTL_MINUTES", "60")) or 60
-        self.refunds_enabled = g("REFUNDS_ENABLED", "false").lower() == "true"   # refund processing is not ported; the flag is read and ignored (see docs)
+        self.refunds_enabled = g("REFUNDS_ENABLED", "false").lower() == "true"   # refund processing needs this AND an owner id
+        self.owner_id = self._int(g("OWNER_TELEGRAM_ID"))                         # numeric Telegram id of the single owner; unset = every owner command is refused
 
     @staticmethod
     def _int(v):

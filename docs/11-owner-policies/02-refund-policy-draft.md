@@ -1,6 +1,6 @@
 # 02 Refund policy: DRAFT for owner approval, not legal advice
 
-**Status: draft, 2026-12-01.** Written because the owner asked for it after Phase 10 ("الـ refund: أعملها بعد ما
+**Status: working text, 2026-12-01 03:50 Cairo. Owner asked for the final version ("اعملها"); values he gave are applied (250 Stars / 30 days, 24h support, @M4vx_1). NOT lawyer-reviewed (NOT VERIFIED legally). The 7-day change-of-mind window is still the assistant's proposal, not confirmed by him.** Earlier status: draft, 2026-12-01. Written because the owner asked for it after Phase 10 ("الـ refund: أعملها بعد ما
 Phase 10 يخلص", WhatsApp 01:53 Cairo). It is **not legal advice and has not been reviewed by a lawyer**. It records
 what Telegram's own rules say (verified from Telegram's pages on 2026-12-01) and proposes a policy on top of them.
 The owner has not approved the policy text yet, and nothing here is wired into the bot: refunds are still disabled by

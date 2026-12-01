@@ -58,6 +58,9 @@ class TelegramClient:
     async def set_my_commands(self, commands):
         return await self.call("setMyCommands", {"commands": [{"command": c, "description": d} for c, d in commands]})
 
+    async def refund_star_payment(self, user_id, charge_id):
+        return await self.call("refundStarPayment", {"user_id": user_id, "telegram_payment_charge_id": charge_id})
+
     async def send_invoice(self, chat_id, params):
         # Stars: provider_token must be empty, currency XTR, exactly one price item.
         return await self.call("sendInvoice", dict(params, chat_id=chat_id, provider_token=""))
