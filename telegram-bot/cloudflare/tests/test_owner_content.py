@@ -79,6 +79,9 @@ class T(unittest.TestCase):
         self.assertEqual(self.cards(), [])
         self.say("/approve_tool zeta")
         self.assertIn("APPROVED", self.last())
+        self.assertIn("did not post it", self.last())          # approval and posting are separate steps
+        self.assertIn("/post zeta public|premium", self.last())
+        self.assertIn("Sending is currently OFF", self.last())
         self.assertEqual([c.slug for c in self.cards()], ["zeta"])
 
     def test_approve_refuses_unverified_tool(self):

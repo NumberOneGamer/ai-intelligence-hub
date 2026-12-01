@@ -30,7 +30,7 @@ HELP = ("Owner commands (only you can use these):\n"
         "/pending  tools waiting for your verification, with what they still need\n"
         "/claims <tool_slug>  the researched claims of one tool, so you can check them against the official site\n"
         "/verify <tool_slug>  mark that tool's proposed claims verified. Only you can do this; nothing is auto-verified\n"
-        "/approve_tool <tool_slug>  show a verified tool in the library (needs a verified description and pricing claim)\n"
+        "/approve_tool <tool_slug>  show a verified tool in the library. This does NOT post it: posting is /post then /approve <post_id>\n"
         "/hide_tool <tool_slug>  take a tool out of the library again\n"
         "Broadcast does not exist in this bot, so there is nothing to turn off.")
 
@@ -248,7 +248,9 @@ class OwnerCommands:
             ("UPDATE tool SET editorial_status='APPROVED' WHERE tool_id=?", (tool["tool_id"],)),
             audit_sql("ADMIN", owner, "TOOL_APPROVED", "tool", tool["tool_id"], None, now),
         ])
-        return "%s is now APPROVED and shows in the library. Nothing was posted to any channel." % tool["name"]
+        return ("%s is now APPROVED and shows in the library. This did not post it.\n"
+                "To post it to a channel: /post %s public|premium, then /approve <post_id>. Sending is currently %s."
+                % (tool["name"], slug, "ON" if self.cfg.pub_enabled else "OFF"))
 
     async def c_hide_tool(self, owner, args):
         slug = self._slug(args)
