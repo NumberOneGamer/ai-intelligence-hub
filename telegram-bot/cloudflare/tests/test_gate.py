@@ -91,6 +91,15 @@ class T(unittest.TestCase):
         run(w.handle("POST", self.h, json.dumps({"update_id": 500, "message": {"message_id": 1, "from": {"id": 8}, "chat": {"id": 8, "type": "private"}, "text": "/categories"}})))
         self.assertFalse(any(c[0] == "getChatMember" for c in self.tg.calls))
 
+    def test_screens_are_valid_html_with_one_emoji(self):
+        from aihbot_worker import fmt
+        from aihbot_worker.handlers import _mode
+        g = self.w.app.gate
+        for st in ("not_member", "unknown"):
+            r = g.screen(st)
+            self.assertEqual(_mode(r), "HTML"); self.assertTrue(fmt.validate(r.text))
+            self.assertTrue(r.text.startswith("<b>\U0001F512")); self.assertNotIn("&lt;", r.text); self.assertNotIn("\u2728", r.text)
+
     def test_restricted_member_flag(self):
         self.tg.members[7] = "restricted"
         self.assertIn("Join the public channel first", self.say("/free")[0][1]["text"])

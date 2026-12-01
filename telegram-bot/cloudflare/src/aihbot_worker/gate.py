@@ -34,12 +34,12 @@ class Gate:
     def screen(self, state):
         url = "https://t.me/" + self.username
         if state == UNKNOWN:
-            text = ("\U0001F512 Could not verify your membership\n\nTelegram did not answer the membership check. "
+            text = ("<b>\U0001F512 Could not verify your membership</b>\n\nTelegram did not answer the membership check. "
                     "Make sure you have joined the public channel, then press Verify to try again.")
         else:
-            text = ("\U0001F512 Join the public channel first\n\nTo use the AI Intelligence Hub bot you need to be a member of the public channel. "
+            text = ("<b>\U0001F512 Join the public channel first</b>\n\nTo use the AI Intelligence Hub bot you need to be a member of the public channel. "
                     "Join it, then press Verify.")
-        return Reply(text, kb([Button("Join the public channel", url=url)], [Button("Verify membership", "v")]))
+        return Reply(text, kb([Button("Join the public channel", url=url)], [Button("Verify membership", "v")]), html=True)
 
     def blocked_screen_note(self):
         return "You are not a member of the public channel yet. Join it, then press Verify."
