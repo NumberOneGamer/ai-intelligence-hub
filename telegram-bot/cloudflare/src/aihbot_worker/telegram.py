@@ -31,10 +31,12 @@ class TelegramClient:
             raise TelegramError(data.get("error_code", status), str(data.get("description", "")))
         return data.get("result")
 
-    async def send_message(self, chat_id, text, reply_markup=None):
+    async def send_message(self, chat_id, text, reply_markup=None, parse_mode=None):
         p = {"chat_id": chat_id, "text": text[:4000], "disable_web_page_preview": True}
         if reply_markup:
             p["reply_markup"] = reply_markup
+        if parse_mode:
+            p["parse_mode"] = parse_mode
         return await self.call("sendMessage", p)
 
     async def answer_pre_checkout(self, query_id, ok, error_message=None):
@@ -43,10 +45,12 @@ class TelegramClient:
             p["error_message"] = (error_message or "Payment could not be verified.")[:200]
         return await self.call("answerPreCheckoutQuery", p)
 
-    async def edit_message_text(self, chat_id, message_id, text, reply_markup=None):
+    async def edit_message_text(self, chat_id, message_id, text, reply_markup=None, parse_mode=None):
         p = {"chat_id": chat_id, "message_id": message_id, "text": text[:4000], "disable_web_page_preview": True}
         if reply_markup:
             p["reply_markup"] = reply_markup
+        if parse_mode:
+            p["parse_mode"] = parse_mode
         return await self.call("editMessageText", p)
 
     async def answer_callback_query(self, callback_query_id, text=None):

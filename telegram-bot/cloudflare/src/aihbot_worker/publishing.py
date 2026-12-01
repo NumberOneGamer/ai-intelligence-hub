@@ -20,20 +20,26 @@ class PubError(Exception):
 
 
 def build_text(d):
+    """The channel post body as Telegram HTML. Every value is escaped; only the tags in fmt.py are added.
+    The facts and their wording are exactly the verified claim text; this function only lays it out."""
     from .content import PRICING_LABEL
-    L = [d.card.name, "%s | %s" % (taxonomy.label(d.card.category), PRICING_LABEL[d.card.pricing_model])]
+    from . import fmt
+    L = [fmt.b(d.card.name),
+         fmt.i("%s | %s" % (taxonomy.label(d.card.category), PRICING_LABEL[d.card.pricing_model]))]
     if d.developer:
-        L.append("By " + d.developer)
-    L += ["", d.description]
+        L.append("By " + fmt.esc(d.developer))
+    L += ["", fmt.esc(d.description)]
     if d.features:
-        L += ["", "Key features:"] + ["- " + x for x in d.features[:5]]
+        L += ["", fmt.b("Key features")] + ["• " + fmt.esc(x) for x in d.features[:5]]
     if d.pricing:
-        L += ["", "Pricing:"] + ["- " + x for x in d.pricing[:3]]
+        L += ["", fmt.b("Pricing")] + ["• " + fmt.esc(x) for x in d.pricing[:3]]
     if d.free_plan:
-        L += ["", "Free plan: " + d.free_plan]
-    L += ["", "Facts from the official source, last verified %s. Prices change, so confirm on the official site." % (d.card.last_verified or "")[:10],
-          "Official website: " + d.website, "", "More in the bot: @AI_lntelligence_Bot"]
-    return "\n".join(L)[:3900]
+        L += ["", fmt.b("Free plan")] + ["• " + fmt.esc(d.free_plan)]
+    L += ["", fmt.quote("Facts from the official source, last verified %s. Prices change, so confirm on the official site."
+                        % (d.card.last_verified or "")[:10]),
+          "🔗 " + fmt.link(d.website),
+          "🤖 More in the bot: @AI_lntelligence_Bot"]
+    return fmt.truncate("\n".join(L), 3900)
 
 
 class Publisher:
@@ -63,8 +69,12 @@ class Publisher:
         self._owner(actor)
         text = await self.preview(slug, key)
         chat_ok = bool((self.cfg.public_channel_id if key == "public" else self.cfg.channel_id))
-        return ("DRY RUN, nothing sent. Target: %s channel (%s). Sending enabled: %s. Daily cap: %s.\n\n%s"
-                % (key, "configured" if chat_ok else "NOT configured", "yes" if self.cfg.pub_enabled else "no", self.cfg.pub_daily_cap, text))
+        from . import fmt
+        head = ("👀 <b>DRY RUN</b> - nothing sent.\n"
+                "Target: %s channel (%s). Sending enabled: %s. Daily cap: %s."
+                % (fmt.esc(key), "configured" if chat_ok else "NOT configured",
+                   "yes" if self.cfg.pub_enabled else "no", fmt.esc(self.cfg.pub_daily_cap)))
+        return head + "\n\n" + text
 
     async def draft(self, actor, slug, key):
         self._owner(actor)
@@ -134,7 +144,7 @@ class Publisher:
         text = build_text(d)
         try:
             chat = self._chat(p["channel_key"])
-            msg = await self.tg.send_message(chat, text)
+            msg = await self.tg.send_message(chat, text, parse_mode="HTML")
         except PubError as e:
             await self._end(p, "FAILED", str(e))
             return {"enabled": True, "failed": 1}

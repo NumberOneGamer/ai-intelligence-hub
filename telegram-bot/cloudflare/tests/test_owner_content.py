@@ -48,7 +48,7 @@ class T(unittest.TestCase):
         self.seed()
         self.say("/pending")
         t = self.last()
-        self.assertIn("zeta", t); self.assertIn("RESEARCHING", t); self.assertIn("description-verified", t)
+        self.assertIn("zeta", t); self.assertIn("RESEARCHING", t); self.assertIn("description no", t); self.assertIn("pricing no", t)
 
     def test_claims_shows_statements_for_owner(self):
         self.seed()

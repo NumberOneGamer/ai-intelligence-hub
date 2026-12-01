@@ -17,11 +17,23 @@ def membership_text():
             "This bot never asks for card details or passwords.")
 
 def help_text():
-    return ("AI Intelligence Hub help\n\n"
-            "/start  welcome and main menu\n/search  search tools, e.g. /search image generators\n/categories  browse by category\n"
-            "/workflows  practical workflows\n/free  free resources and free tools\n/premium  premium previews\n"
-            "/membership  membership information\n/account  your preferences and data\n/support  get help\n/paysupport  payment help\n/terms  how the service works\n\n"
-            "You can also just type what you are looking for.")
+    from . import fmt
+    L = ["🧭 <b>AI Intelligence Hub help</b>", "",
+         "<b>Find things</b>",
+         "🔎 /search - search tools, e.g. /search image generators",
+         "🗂 /categories - browse by category",
+         "🧩 /workflows - practical workflows",
+         "🆓 /free - free resources and free tools",
+         "🔒 /premium - premium previews", "",
+         "<b>Your account and support</b>",
+         "🎟 /membership - membership information",
+         "👤 /account - your preferences and data",
+         "💬 /support - get help",
+         "💳 /paysupport - payment help",
+         "📄 /terms - how the service works", "",
+         "✨ /start - welcome and main menu", "",
+         "You can also just type what you are looking for."]
+    return "\n".join(L)
 
 def support_text(contact):
     dest = contact if contact else "not configured yet"

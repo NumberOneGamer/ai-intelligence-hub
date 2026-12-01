@@ -50,6 +50,12 @@ def _btn(b):
 class Reply:
     text: str
     keyboard: tuple = field(default_factory=tuple)   # rows of Button
+    html: bool = False                              # True means the text is already Telegram HTML and is left as is
+
+    def __post_init__(self):
+        from . import fmt
+        if not self.html:
+            object.__setattr__(self, "text", fmt.screen(self.text))
 
     def markup(self):
         return {"inline_keyboard": [[_btn(b) for b in row] for row in self.keyboard]}

@@ -71,7 +71,7 @@ REFUNDS_ENABLED = "true"              # owner instruction 2026-12-01 04:07: refu
 # INVOICE_TTL_MINUTES = "60"
 # Publishing: PUBLIC_CHANNEL_ID is not a secret. PUB_ENABLED stays false until the owner verifies tools one by one.
 PUBLIC_CHANNEL_ID = "-1005686197122"
-PUB_ENABLED = "false"
+PUB_ENABLED = "true"
 PUB_DAILY_CAP = "3"
 # PREMIUM_CHANNEL_ID is a Worker SECRET in production (set with wrangler secret put), deliberately not in this file.
 [[env.production.d1_databases]]

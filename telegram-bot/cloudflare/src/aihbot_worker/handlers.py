@@ -162,7 +162,8 @@ class Dispatcher:
         if reply is None:
             return None
         try:
-            await self.client.send_message(cid, reply.text, reply.markup() if reply.keyboard else None)
+            await self.client.send_message(cid, reply.text, reply.markup() if reply.keyboard else None,
+                                           _mode(reply))
         except TelegramError as e:
             await self._after_send_error(uid, e)
 
@@ -170,7 +171,8 @@ class Dispatcher:
         if reply is None:
             return None
         try:
-            await self.client.edit_message_text(cid, mid, reply.text, reply.markup() if reply.keyboard else None)
+            await self.client.edit_message_text(cid, mid, reply.text, reply.markup() if reply.keyboard else None,
+                                               _mode(reply))
         except TelegramError as e:
             if e.code == 400 and "not modified" in (e.description or "").lower():
                 return None
@@ -188,3 +190,9 @@ class Dispatcher:
 
 async def _async_value(v):
     return v
+
+
+def _mode(reply):
+    """parse_mode for one reply: HTML only when the text really is valid Telegram HTML (so a bad value can never break a send)."""
+    from . import fmt
+    return "HTML" if fmt.validate(reply.text) else None

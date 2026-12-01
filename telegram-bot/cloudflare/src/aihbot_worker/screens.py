@@ -46,7 +46,7 @@ class Screens:
         return await table[name](uid)
 
     async def help(self, uid):
-        return Reply(fit(policies.help_text()), kb(home_row()))
+        return Reply(fit(policies.help_text()), kb(home_row()), html=True)
 
     async def terms(self, uid):
         self.an.record("support_opened", uid, topic="terms")
@@ -68,7 +68,7 @@ class Screens:
         return Reply(fit(text), kb([Button("Premium preview", cb("m", "prem"))], home_row()))
 
     async def unknown_command(self, uid):
-        return Reply("That command is not available. Here is what the bot can do.\n\n" + policies.help_text(), kb(home_row()))
+        return Reply("That command is not available. Here is what the bot can do.\n\n" + policies.help_text(), kb(home_row()), html=True)
 
     async def invalid_callback(self, uid):
         return Reply("That button is no longer valid. Please start again from the menu.", kb(home_row()))

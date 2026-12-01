@@ -11,28 +11,32 @@ from .telegram import TelegramError
 from .publishing import PubError, Publisher
 from .content import ContentService
 from .access import AccessPolicy
+from . import fmt
 
 OWNER_COMMANDS = ("admin", "status", "users", "payments", "grant", "revoke", "refund", "dryrun", "post", "approve", "cancelpost", "unpublish", "publog",
                   "pending", "claims", "verify", "approve_tool", "hide_tool")
 _CMD = re.compile(r"^/([A-Za-z0-9_]{1,32})(?:@[A-Za-z0-9_]{3,64})?(?:\s+(.*))?$", re.S)
 
-HELP = ("Owner commands (only you can use these):\n"
-        "/status  users, premium members, payments, refunds, queue health\n"
-        "/users  recent users (ids only)\n"
-        "/payments <user_id>  that user's payments and membership\n"
-        "/grant <user_id> [days]  give premium days (default 30, max 366), audited\n"
-        "/revoke <user_id>  end premium access now, audited\n"
-        "/refund <payment_id> [reason]  refund a paid payment through Telegram (needs REFUNDS_ENABLED)\n"
-        "/dryrun <tool_slug> public|premium  show exactly what would be posted, sends nothing\n"
-        "/post <tool_slug> public|premium  make a draft (only for verified, approved tools)\n"
-        "/approve <post_id>  queue a draft; the 5-minute job sends it only if PUB_ENABLED=true\n"
-        "/cancelpost <post_id>, /unpublish <post_id> (deletes the channel message), /publog  list posts, channels, message ids\n"
-        "/pending  tools waiting for your verification, with what they still need\n"
-        "/claims <tool_slug>  the researched claims of one tool, so you can check them against the official site\n"
-        "/verify <tool_slug>  mark that tool's proposed claims verified. Only you can do this; nothing is auto-verified\n"
-        "/approve_tool <tool_slug>  show a verified tool in the library. This does NOT post it: posting is /post then /approve <post_id>\n"
-        "/hide_tool <tool_slug>  take a tool out of the library again\n"
-        "Broadcast does not exist in this bot, so there is nothing to turn off.")
+HELP = ("👑 <b>Owner commands</b> (only you can use these)\n"
+        "\n<b>People and money</b>\n"
+        "📊 /status  users, premium members, payments, refunds, queue health\n"
+        "👥 /users  recent users (ids only)\n"
+        "💳 /payments &lt;user_id&gt;  that user's payments and membership\n"
+        "🎁 /grant &lt;user_id&gt; [days]  give premium days (default 30, max 366), audited\n"
+        "⛔ /revoke &lt;user_id&gt;  end premium access now, audited\n"
+        "↩️ /refund &lt;payment_id&gt; [reason]  refund a paid payment through Telegram (needs REFUNDS_ENABLED)\n"
+        "\n<b>Content</b>\n"
+        "👀 /dryrun &lt;tool_slug&gt; public|premium  show exactly what would be posted, sends nothing\n"
+        "📝 /post &lt;tool_slug&gt; public|premium  make a draft (only for verified, approved tools)\n"
+        "✅ /approve &lt;post_id&gt;  queue a draft; the 5-minute job sends it only if PUB_ENABLED=true\n"
+        "🚫 /cancelpost &lt;post_id&gt;, 🗑 /unpublish &lt;post_id&gt; (deletes the channel message), 🗂 /publog  list posts, channels, message ids\n"
+        "\n<b>Verification</b>\n"
+        "🧪 /pending  tools waiting for your verification, with what they still need\n"
+        "📋 /claims &lt;tool_slug&gt;  the researched claims of one tool, so you can check them against the official site\n"
+        "🔍 /verify &lt;tool_slug&gt;  mark that tool's proposed claims verified. Only you can do this; nothing is auto-verified\n"
+        "✅ /approve_tool &lt;tool_slug&gt;  show a verified tool in the library. This does NOT post it: posting is /post then /approve &lt;post_id&gt;\n"
+        "🙈 /hide_tool &lt;tool_slug&gt;  take a tool out of the library again\n"
+        "\n📣 Broadcast does not exist in this bot, so there is nothing to turn off.")
 
 
 def is_owner(cfg, msg):
@@ -67,7 +71,9 @@ class OwnerCommands:
             text = str(e)
         except PermissionError:
             return None
-        await self.tg.send_message(owner, text)
+        if not fmt.validate(text):
+            text = fmt.screen(text)
+        await self.tg.send_message(owner, text, parse_mode="HTML" if fmt.validate(text) else None)
 
     async def c_admin(self, owner, args):
         return HELP
@@ -192,10 +198,12 @@ class OwnerCommands:
             "FROM tool t ORDER BY t.slug")
         if not rows:
             return "No tools loaded yet. Run scripts/load_content_to_d1.py and apply content.sql to this database."
-        out = ["slug  verified  editorial  proposed-claims  description-verified  pricing-verified"]
+        out = ["🧪 <b>Tools</b>", ""]
         for r in rows:
-            out.append("%s  %s  %s  %d  %s  %s" % (r["slug"], r["verification_status"], r["editorial_status"], r["proposed"],
-                                                   "yes" if r["desc_ok"] else "no", "yes" if r["price_ok"] else "no"))
+            icon = "✅" if r["editorial_status"] == "APPROVED" else ("🔍" if r["verification_status"] == "VERIFIED" else "🧪")
+            out.append("%s <b>%s</b> - %s / %s, %d proposed, description %s, pricing %s"
+                       % (icon, fmt.esc(r["slug"]), fmt.esc(r["verification_status"]), fmt.esc(r["editorial_status"]),
+                          r["proposed"], "yes" if r["desc_ok"] else "no", "yes" if r["price_ok"] else "no"))
         return "\n".join(out)
 
     async def c_claims(self, owner, args):
@@ -206,10 +214,12 @@ class OwnerCommands:
         rows = await self.db.all("SELECT claim_id,field_path,state,statement FROM claim WHERE tool_id=? ORDER BY field_path", (tool["tool_id"],))
         if not rows:
             return "%s has no claims." % tool["name"]
-        out = ["%s (%s) claims, official site: %s" % (tool["name"], slug, tool["official_website_url"])]
+        out = ["📋 <b>%s</b> (%s)" % (fmt.esc(tool["name"]), fmt.esc(slug)),
+               "Official site: " + fmt.link(tool["official_website_url"]), ""]
         for r in rows:
-            out.append("[%s] %s: %s" % (r["state"], r["field_path"], r["statement"][:220]))
-        out.append("Check these against the official site, then /verify %s." % slug)
+            icon = {"VERIFIED": "✅", "PROPOSED": "🟡", "UNKNOWN": "❔", "DISPUTED": "⚠️", "SUPERSEDED": "🗄"}.get(r["state"], "•")
+            out.append("%s <code>%s</code> %s: %s" % (icon, fmt.esc(r["field_path"]), fmt.esc(r["state"]), fmt.esc(r["statement"][:220])))
+        out += ["", "Check these against the official site, then /verify %s." % fmt.esc(slug)]
         return "\n".join(out)
 
     async def c_verify(self, owner, args):

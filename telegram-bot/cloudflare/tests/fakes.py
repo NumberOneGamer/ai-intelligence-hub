@@ -110,14 +110,14 @@ class FakeTelegram:
     async def refund_star_payment(self, user_id, charge_id):
         return await self.call("refundStarPayment", {"user_id": user_id, "telegram_payment_charge_id": charge_id})
 
-    async def send_message(self, chat_id, text, reply_markup=None):
+    async def send_message(self, chat_id, text, reply_markup=None, parse_mode=None):
         r = await self.call("sendMessage", {"chat_id": chat_id, "text": text, "reply_markup": reply_markup})
         return {"message_id": len(self.calls) + 100}
 
     async def delete_message(self, chat_id, message_id):
         return await self.call("deleteMessage", {"chat_id": chat_id, "message_id": message_id})
 
-    async def edit_message_text(self, chat_id, message_id, text, reply_markup=None):
+    async def edit_message_text(self, chat_id, message_id, text, reply_markup=None, parse_mode=None):
         return await self.call("editMessageText", {"chat_id": chat_id, "message_id": message_id, "text": text, "reply_markup": reply_markup})
 
     async def answer_callback_query(self, qid, text=None):
