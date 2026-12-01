@@ -10,7 +10,7 @@ Safety rules:
 from .billing import audit_sql
 from .telegram import TelegramError
 from .timeutil import iso, utcnow, add_days
-from . import taxonomy
+from . import fmt, taxonomy
 
 CHANNELS = ("public", "premium")
 
@@ -130,18 +130,28 @@ class Publisher:
             return {"enabled": False}
         now = self.clock()
         since = iso(now - __import__("datetime").timedelta(hours=24))
-        sent = await self.db.value("SELECT count(*) FROM pub_post WHERE status IN ('PUBLISHED','UNKNOWN','SENDING') AND approved_at>=?", (since,))
-        if sent >= self.cfg.pub_daily_cap:
-            return {"enabled": True, "capped": True}
-        res = await self.db.query("UPDATE pub_post SET status='SENDING', updated_at=? WHERE post_id=(SELECT post_id FROM pub_post WHERE status='QUEUED' ORDER BY post_id LIMIT 1) AND status='QUEUED' RETURNING *", (iso(now),))
-        if not res.rows:
+        p = None
+        for key in ("public", "premium"):               # the daily cap is per channel, so premium posts never use up the public cap
+            sent = await self.db.value("SELECT count(*) FROM pub_post WHERE channel_key=? AND status IN ('PUBLISHED','UNKNOWN','SENDING') AND approved_at>=?", (key, since))
+            if sent >= self.cfg.pub_daily_cap:
+                continue
+            res = await self.db.query("UPDATE pub_post SET status='SENDING', updated_at=? WHERE post_id=(SELECT post_id FROM pub_post WHERE status='QUEUED' AND channel_key=? ORDER BY post_id LIMIT 1) AND status='QUEUED' RETURNING *", (iso(now), key))
+            if res.rows:
+                p = res.rows[0]
+                break
+        if p is None:
             return {"enabled": True, "sent": 0}
-        p = res.rows[0]
-        d = await self.content.tool_detail(p["subject_slug"])
-        if d is None:                                   # withdrawn or no longer verified since approval
-            await self._end(p, "FAILED", "tool no longer eligible at send time")
-            return {"enabled": True, "sent": 0, "failed": 1}
-        text = build_text(d)
+        if p["subject_slug"].startswith("doc-"):         # a written guide: the stored, reviewed body is sent as is
+            text = p["body"]
+            if not fmt.validate(text):
+                await self._end(p, "FAILED", "stored guide is not valid Telegram HTML")
+                return {"enabled": True, "failed": 1}
+        else:
+            d = await self.content.tool_detail(p["subject_slug"])
+            if d is None:                                   # withdrawn or no longer verified since approval
+                await self._end(p, "FAILED", "tool no longer eligible at send time")
+                return {"enabled": True, "sent": 0, "failed": 1}
+            text = build_text(d)
         try:
             chat = self._chat(p["channel_key"])
             msg = await self.tg.send_message(chat, text, parse_mode="HTML")

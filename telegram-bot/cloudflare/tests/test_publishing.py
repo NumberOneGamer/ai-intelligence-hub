@@ -46,6 +46,31 @@ class T(unittest.TestCase):
     def sends_to(self, chat):
         return [p for m, p in self.tg.calls if m == "sendMessage" and p["chat_id"] == chat]
 
+    def doc(self, slug, key, body, status="QUEUED"):
+        self.raw.c.execute("INSERT INTO pub_post(subject_slug,channel_key,body,status,created_by,approved_by,approved_at,created_at,updated_at) VALUES(?,?,?,?,0,0,?,?,?)",
+                           (slug, key, body, status, "2026-12-01T00:00:00Z", "2026-12-01T00:00:00Z", "2026-12-01T00:00:00Z"))
+
+    def test_written_guide_sent_as_stored_html_to_premium_only(self):
+        self.doc("doc-test", "premium", "<b>Guide</b>\nStep one")
+        self.cron(PUB_ENABLED="true")
+        self.assertEqual(self.sends_to("-100PUBLIC"), [])
+        self.assertEqual(self.sends_to("-100PREMIUM")[0]["text"], "<b>Guide</b>\nStep one")
+        self.assertEqual(self.q("SELECT status FROM pub_post")[0]["status"], "PUBLISHED")
+
+    def test_invalid_stored_guide_is_not_sent(self):
+        self.doc("doc-bad", "premium", "<b>unclosed")
+        self.cron(PUB_ENABLED="true")
+        self.assertEqual(self.sends_to("-100PREMIUM"), [])
+        self.assertEqual(self.q("SELECT status FROM pub_post")[0]["status"], "FAILED")
+
+    def test_daily_cap_is_per_channel(self):
+        self.over["PUB_DAILY_CAP"] = "1"
+        self.doc("doc-p1", "public", "<b>a</b>"); self.doc("doc-p2", "public", "<b>b</b>"); self.doc("doc-m1", "premium", "<b>c</b>")
+        for _ in range(3):
+            self.cron(PUB_ENABLED="true", PUB_DAILY_CAP="1")
+        self.assertEqual(len(self.sends_to("-100PUBLIC")), 1)
+        self.assertEqual(len(self.sends_to("-100PREMIUM")), 1)
+
     def test_dry_run_sends_nothing_public(self):
         self.seed()
         self.say("/dryrun zeta public")
