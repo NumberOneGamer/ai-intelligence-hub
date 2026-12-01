@@ -1,0 +1,43 @@
+# Phase 11 Worker config. NOTHING here has been deployed. No Cloudflare resource exists yet.
+# database_id values are placeholders on purpose: they are filled in by the person who creates the D1 database (see docs/hosting/DEPLOYMENT_GUIDE.md).
+name = "aih-telegram-bot"
+main = "src/entry.py"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["python_workers"]
+workers_dev = true
+
+[triggers]
+crons = ["*/5 * * * *"]             # one scheduler; Free plan allows 5 cron triggers
+
+[observability]
+enabled = true
+
+[vars]
+# Non-secret configuration. Price and duration have NO code default: billing stays disabled until the owner sets them.
+PREMIUM_PLAN_ID = "premium30"
+PREMIUM_PLAN_NAME = "AIH Premium"
+PREMIUM_PLAN_DESCRIPTION = "30 days of AIH Premium membership"
+PREMIUM_STARS_PRICE = "250"          # owner-confirmed 2026-12-01 (250 Stars per 30 days)
+PREMIUM_DURATION_DAYS = "30"
+SUPPORT_CONTACT = "@M4vx_1"          # owner-stated
+INVOICE_TTL_MINUTES = "60"
+REFUNDS_ENABLED = "false"
+PREMIUM_CHANNEL_ID = ""              # owner supplies; empty = no channel provisioning
+
+[[d1_databases]]
+binding = "DB"
+database_name = "aih-bot"
+database_id = "REPLACE_WITH_REAL_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[env.staging]
+name = "aih-telegram-bot-staging"
+[env.staging.triggers]
+crons = ["*/5 * * * *"]
+[[env.staging.d1_databases]]
+binding = "DB"
+database_name = "aih-bot-staging"
+database_id = "REPLACE_WITH_REAL_STAGING_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Secrets (never in this file): TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET. Set with `wrangler secret put`; locally use .dev.vars (gitignored).

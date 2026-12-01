@@ -81,3 +81,6 @@ Earlier phase documents are kept as written. Where they disagree with doc 10, do
 ## Support and contribution
 
 Single owner and operator. First commercial goal: 10 to 15 paying members, not started. No contribution process exists; open an issue or contact the owner. The repository is public until the remaining work is finished; do not add secrets, channel invite links or real user data.
+
+## Phase 11: Cloudflare Workers + D1 (PARTIAL, not deployed)
+See `docs/hosting/PHASE_11_FINAL_REPORT.md`. Worker code: `telegram-bot/cloudflare/`. Run its tests with `(cd telegram-bot/cloudflare && python3 -m unittest discover -s tests)` (51).

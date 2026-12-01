@@ -1,0 +1,8 @@
+[project]
+name = "aih-telegram-worker"
+version = "0.1.0"
+description = "AIH Telegram bot on Cloudflare Python Workers + D1 (Phase 11, not deployed)"
+requires-python = ">=3.13"
+
+[dependency-groups]
+dev = ["workers-py"]

@@ -131,3 +131,6 @@ No step above has been taken.
 - Fly.io's $5 free allowance persisting; free allowances change.
 - Railway and PythonAnywhere figures come from a secondary round-up, not their own pages, and were not re-checked.
 - Latency from Frankfurt or Jeddah to Telegram's API for a polling bot; not measured.
+
+
+> Phase 11 update (2026-12-01): a Cloudflare Python Workers + D1 build now exists in `telegram-bot/cloudflare/` (partial, not deployed, CPU limit unverified). See `docs/hosting/`. The hosting choice is still the owner's.

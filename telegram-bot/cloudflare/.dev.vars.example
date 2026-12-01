@@ -1,0 +1,6 @@
+# Copy to .dev.vars (gitignored) for LOCAL wrangler dev only. Never put real production secrets in a file you might commit.
+TELEGRAM_BOT_TOKEN=000000:LOCAL_FAKE_TOKEN_FOR_TESTS_ONLY
+TELEGRAM_WEBHOOK_SECRET=local-test-secret-change-me
+# Only for scripts/local_integration.sh (local mock Telegram server + a fake channel id). Do not set these in production.
+# TELEGRAM_API_BASE=http://127.0.0.1:8991
+# PREMIUM_CHANNEL_ID=-1001234567890

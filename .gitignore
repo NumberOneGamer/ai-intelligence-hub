@@ -23,3 +23,9 @@ node_modules/
 research-engine/research-data/archive/
 research-engine/research-data/*.db
 *.db
+
+# Phase 11 Cloudflare Worker
+.dev.vars
+.wrangler/
+python_modules/
+.venv-workers/
