@@ -31,7 +31,7 @@ STYLE = {"Start exploring": "primary", "Discover tools": "primary", "Discover To
 EMOJI = {"Start exploring": "\U0001F680", "Discover tools": "\U0001F50D", "Discover Tools": "\U0001F50D", "Search": "\U0001F50E", "Browse Categories": "\U0001F4C2",
          "Practical Workflows": "\U0001F6E0", "Free Resources": "\U0001F381", "Premium Preview": "\u2B50", "Membership": "\U0001F451", "Account": "\U0001F464",
          "Help & Support": "\U0001F4AC", "Official website": "\U0001F310", "Delete my data": "\U0001F5D1", "Yes, delete my data": "\U0001F5D1", "Home": "\U0001F3E0",
-         "Back": "\u2B05\uFE0F", "Done": "\u2705"}
+         "Back": "\u2B05\uFE0F", "Done": "\u2705", "Join the public channel": "\U0001F4E2", "Verify membership": "\u2705"}
 
 
 def _btn(b):
