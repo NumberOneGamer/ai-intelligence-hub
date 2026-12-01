@@ -24,6 +24,9 @@ class Config:
         self.duration_days = self._int(g("PREMIUM_DURATION_DAYS"))
         self.invoice_ttl_minutes = self._int(g("INVOICE_TTL_MINUTES", "60")) or 60
         self.refunds_enabled = g("REFUNDS_ENABLED", "false").lower() == "true"   # refund processing needs this AND an owner id
+        self.pub_enabled = g("PUB_ENABLED", "false").lower() == "true"             # sending to channels; everything else (drafts, dry runs) works without it
+        self.public_channel_id = g("PUBLIC_CHANNEL_ID")
+        self.pub_daily_cap = self._int(g("PUB_DAILY_CAP", "3")) or 3
         self.owner_id = self._int(g("OWNER_TELEGRAM_ID"))                         # numeric Telegram id of the single owner; unset = every owner command is refused
 
     @staticmethod

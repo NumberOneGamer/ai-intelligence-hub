@@ -8,8 +8,11 @@ from .billing import audit_sql, outbox_sql, valid_user_id
 from .refunds import RefundError, Refunds
 from .timeutil import add_days, iso, utcnow
 from .telegram import TelegramError
+from .publishing import PubError, Publisher
+from .content import ContentService
+from .access import AccessPolicy
 
-OWNER_COMMANDS = ("admin", "status", "users", "payments", "grant", "revoke", "refund")
+OWNER_COMMANDS = ("admin", "status", "users", "payments", "grant", "revoke", "refund", "dryrun", "post", "approve", "cancelpost", "unpublish", "publog")
 _CMD = re.compile(r"^/([A-Za-z0-9_]{1,32})(?:@[A-Za-z0-9_]{3,64})?(?:\s+(.*))?$", re.S)
 
 HELP = ("Owner commands (only you can use these):\n"
@@ -19,6 +22,10 @@ HELP = ("Owner commands (only you can use these):\n"
         "/grant <user_id> [days]  give premium days (default 30, max 366), audited\n"
         "/revoke <user_id>  end premium access now, audited\n"
         "/refund <payment_id> [reason]  refund a paid payment through Telegram (needs REFUNDS_ENABLED)\n"
+        "/dryrun <tool_slug> public|premium  show exactly what would be posted, sends nothing\n"
+        "/post <tool_slug> public|premium  make a draft (only for verified, approved tools)\n"
+        "/approve <post_id>  queue a draft; the 5-minute job sends it only if PUB_ENABLED=true\n"
+        "/cancelpost <post_id>, /unpublish <post_id> (deletes the channel message), /publog  list posts, channels, message ids\n"
         "Broadcast does not exist in this bot, so there is nothing to turn off.")
 
 
@@ -43,13 +50,14 @@ class OwnerCommands:
     def __init__(self, db, tg, cfg, clock=utcnow):
         self.db, self.tg, self.cfg, self.clock = db, tg, cfg, clock
         self.refunds = Refunds(db, tg, cfg, clock)
+        self.pub = Publisher(db, tg, cfg, ContentService(db, AccessPolicy(db, clock)), clock)
 
     async def handle(self, msg):
         cmd, args = parse_owner_command(msg)
         owner = self.cfg.owner_id
         try:
             text = await getattr(self, "c_" + cmd)(owner, args)
-        except RefundError as e:
+        except (RefundError, PubError) as e:
             text = str(e)
         except PermissionError:
             return None
@@ -142,6 +150,44 @@ class OwnerCommands:
             raise RefundError("Usage: /refund <payment_id> [reason]  (find the id with /payments <user_id>)")
         outcome, text = await self.refunds.refund_payment(owner, int(parts[0]), parts[1] if len(parts) > 1 else "")
         return text
+
+    async def c_dryrun(self, owner, args):
+        slug, key = self._slugkey(args)
+        return await self.pub.dry_run(owner, slug, key)
+
+    async def c_post(self, owner, args):
+        slug, key = self._slugkey(args)
+        pid, text = await self.pub.draft(owner, slug, key)
+        return "Draft %s created for the %s channel. Nothing is sent yet. Preview:\n\n%s\n\n/approve %s to queue it." % (pid, key, text, pid)
+
+    async def c_approve(self, owner, args):
+        await self.pub.approve(owner, self._pid(args))
+        return "Post %s queued. It is sent by the 5-minute job only if PUB_ENABLED=true (now: %s)." % (args.strip(), "yes" if self.cfg.pub_enabled else "no")
+
+    async def c_cancelpost(self, owner, args):
+        await self.pub.cancel(owner, self._pid(args))
+        return "Post %s cancelled." % args.strip()
+
+    async def c_unpublish(self, owner, args):
+        await self.pub.unpublish(owner, self._pid(args))
+        return "Post %s deleted from its channel and marked UNPUBLISHED." % args.strip()
+
+    async def c_publog(self, owner, args):
+        rows = await self.pub.log()
+        return "Posts (id, tool, channel, status, message id):\n" + ("\n".join("%s  %s  %s  %s  %s" % (r["post_id"], r["subject_slug"], r["channel_key"], r["status"], r["message_id"] or "-") for r in rows) or "none")
+
+    @staticmethod
+    def _slugkey(args):
+        p = args.split()
+        if len(p) != 2 or p[1] not in ("public", "premium") or not re.match(r"^[a-z0-9\-]{1,80}$", p[0]):
+            raise PubError("Usage: <tool_slug> public|premium")
+        return p[0], p[1]
+
+    @staticmethod
+    def _pid(args):
+        if not args.strip().isdigit():
+            raise PubError("Give a numeric post id (see /publog).")
+        return int(args.strip())
 
     @staticmethod
     def _uid(s):

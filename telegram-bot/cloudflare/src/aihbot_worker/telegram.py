@@ -61,6 +61,9 @@ class TelegramClient:
     async def refund_star_payment(self, user_id, charge_id):
         return await self.call("refundStarPayment", {"user_id": user_id, "telegram_payment_charge_id": charge_id})
 
+    async def delete_message(self, chat_id, message_id):
+        return await self.call("deleteMessage", {"chat_id": chat_id, "message_id": message_id})
+
     async def send_invoice(self, chat_id, params):
         # Stars: provider_token must be empty, currency XTR, exactly one price item.
         return await self.call("sendInvoice", dict(params, chat_id=chat_id, provider_token=""))

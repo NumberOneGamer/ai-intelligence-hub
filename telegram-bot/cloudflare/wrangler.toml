@@ -57,11 +57,21 @@ name = "aih-telegram-bot"
 [env.production.triggers]
 crons = ["*/5 * * * *"]
 
-# Billing is OFF in production: PREMIUM_STARS_PRICE is deliberately absent (no code default), so billing_ready() is false and /membership shows information only.
+# Billing is ON in production since 2026-12-01, on the owner's instruction (WhatsApp 04:03:51). Price and duration are owner-confirmed values, not code defaults.
 [env.production.vars]
 OWNER_TELEGRAM_ID = "7869419524"      # owner-stated; numeric id only
 SUPPORT_CONTACT = "@M4vx_1"
-REFUNDS_ENABLED = "false"
+REFUNDS_ENABLED = "true"
+PREMIUM_PLAN_ID = "premium30"
+PREMIUM_PLAN_NAME = "AIH Premium"
+PREMIUM_PLAN_DESCRIPTION = "30 days of AIH Premium membership"
+PREMIUM_STARS_PRICE = "250"
+PREMIUM_DURATION_DAYS = "30"
+INVOICE_TTL_MINUTES = "60"
+# Publishing: PUBLIC_CHANNEL_ID is not a secret. PUB_ENABLED stays false until the owner verifies tools one by one.
+PUBLIC_CHANNEL_ID = "-1005686197122"
+PUB_ENABLED = "false"
+PUB_DAILY_CAP = "3"
 # PREMIUM_CHANNEL_ID is a Worker SECRET in production (set with wrangler secret put), deliberately not in this file.
 [[env.production.d1_databases]]
 binding = "DB"

@@ -23,13 +23,36 @@ class Button:
             raise ValueError("url buttons must be https")
 
 
+# Telegram button colours (Bot API 9.4 `style`: primary=blue, success=green, danger=red) and plain static emoji.
+# Static Unicode emoji only: no custom/animated emoji, so nothing here needs Telegram Premium. Applied centrally so the screens stay plain.
+STYLE = {"Start exploring": "primary", "Discover tools": "primary", "Discover Tools": "primary", "Search": "primary", "Browse Categories": "primary",
+         "Official website": "success", "Membership": "success", "Membership info": "success", "Premium preview": "success", "Premium Preview": "success",
+         "Choose categories": "success", "Done": "success", "Help": "primary", "Delete my data": "danger", "Yes, delete my data": "danger"}
+EMOJI = {"Start exploring": "\U0001F680", "Discover tools": "\U0001F50D", "Discover Tools": "\U0001F50D", "Search": "\U0001F50E", "Browse Categories": "\U0001F4C2",
+         "Practical Workflows": "\U0001F6E0", "Free Resources": "\U0001F381", "Premium Preview": "\u2B50", "Membership": "\U0001F451", "Account": "\U0001F464",
+         "Help & Support": "\U0001F4AC", "Official website": "\U0001F310", "Delete my data": "\U0001F5D1", "Yes, delete my data": "\U0001F5D1", "Home": "\U0001F3E0",
+         "Back": "\u2B05\uFE0F", "Done": "\u2705"}
+
+
+def _btn(b):
+    label = b.text
+    d = {"text": (EMOJI.get(label, "") + " " + label if label in EMOJI else label)[:60]}
+    if b.data is not None:
+        d["callback_data"] = b.data
+    else:
+        d["url"] = b.url
+    if label in STYLE:
+        d["style"] = STYLE[label]
+    return d
+
+
 @dataclass(frozen=True)
 class Reply:
     text: str
     keyboard: tuple = field(default_factory=tuple)   # rows of Button
 
     def markup(self):
-        return {"inline_keyboard": [[({"text": b.text[:60], "callback_data": b.data} if b.data is not None else {"text": b.text[:60], "url": b.url}) for b in row] for row in self.keyboard]}
+        return {"inline_keyboard": [[_btn(b) for b in row] for row in self.keyboard]}
 
 
 def fit(text, limit=MAX_TEXT):
