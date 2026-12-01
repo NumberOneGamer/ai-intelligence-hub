@@ -46,6 +46,8 @@ SUPPORT_CONTACT = "@M4vx_1"
 INVOICE_TTL_MINUTES = "60"
 REFUNDS_ENABLED = "true"
 PREMIUM_CHANNEL_ID = ""
+PUBLIC_CHANNEL_ID = "-1005686197122"          # staging uses the same public channel only for the membership check (getChatMember), never posts
+PUBLIC_CHANNEL_USERNAME = "ai_intelligence_hub"
 [[env.staging.d1_databases]]
 binding = "DB"
 database_name = "aih-bot-staging"
