@@ -102,6 +102,10 @@ class Database:
         self.rows_read += res.rows_read
         return res
 
+    async def all(self, sql, params=()):
+        """A SELECT. Returns the list of row dicts."""
+        return (await self.query(sql, params)).rows
+
     async def first(self, sql, params=()):
         res = await self.query(sql, params)
         return res.first()

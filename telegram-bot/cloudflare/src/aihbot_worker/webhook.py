@@ -9,6 +9,14 @@ from .billing import Billing, BillingUnavailable, valid_user_id
 from .db import D1Error
 from .telegram import TelegramError
 from .timeutil import iso, utcnow
+from .access import AccessPolicy
+from .analytics import Analytics
+from .content import ContentService
+from .handlers import Dispatcher, RateLimiter
+from .nav import NavState
+from .screens import Screens
+from .search import SearchService
+from .users import UserService
 import datetime as dt
 
 MAX_BODY = 256 * 1024
@@ -17,10 +25,21 @@ STALE_CLAIM_SECONDS = 120
 HELP = ("AI Intelligence Hub bot (Cloudflare Workers build).\n/membership - premium membership\n/paysupport - payment help\n/help - this message")
 
 
+_LIMITER = RateLimiter()           # per isolate, courtesy only
+
+
 class Webhook:
     def __init__(self, db, tg, config, clock=utcnow):
         self.db, self.tg, self.cfg, self.clock = db, tg, config, clock
         self.billing = Billing(db, config, clock)
+        self.app = self._build_app()
+
+    def _build_app(self):
+        db, clock = self.db, self.clock
+        content = ContentService(db, AccessPolicy(db, clock))
+        users, an, nav = UserService(db, clock), Analytics(db, clock), NavState(db, clock)
+        screens = Screens(content, SearchService(content), users, an, nav, self.cfg.support_contact or "", self.cfg.billing_ready())
+        return Dispatcher(self.tg, screens, users, (an, nav), limiter=_LIMITER)
 
     async def handle(self, method, headers, body_text):
         if method != "POST":
@@ -88,6 +107,13 @@ class Webhook:
                 outcome, _ = await self.billing.process_successful_payment(frm.get("id"), msg["successful_payment"])
                 return outcome
             await self._message(msg, frm)
+            await self.app.flush(self.db)
+        elif "callback_query" in u and isinstance(u["callback_query"], dict):
+            res = await self.app.handle_callback(u["callback_query"])
+            if res:
+                cid, mid, uid, reply = res
+                await self.app.edit_or_send(cid, mid, uid, reply)
+            await self.app.flush(self.db)
         elif "chat_join_request" in u:
             await self._join_request(u["chat_join_request"])
         # other update types (callback_query, chat_member, ...) are acknowledged and ignored in this build
@@ -95,18 +121,15 @@ class Webhook:
     async def _message(self, msg, frm):
         uid, chat = frm.get("id"), (msg.get("chat") or {}).get("id")
         text = msg.get("text")
-        if not valid_user_id(uid) or not isinstance(text, str) or (msg.get("chat") or {}).get("type") != "private":
-            return
-        cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
-        now = iso(self.clock())
-        await self.db.execute("INSERT INTO bot_user(user_id,first_seen_at,last_seen_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET last_seen_at=excluded.last_seen_at", (uid, now, now))
-        if cmd == "/membership":
-            await self._membership(uid, chat)
-        elif cmd == "/paysupport":
-            who = self.cfg.support_contact or "the bot owner"
-            await self.tg.send_message(chat, "Payment problems: contact %s and include your payment reference (shown with your invoice). No refund is promised by this bot; refund handling is decided by the owner." % who)
-        else:
-            await self.tg.send_message(chat, HELP)
+        if (msg.get("chat") or {}).get("type") == "private" and valid_user_id(uid) and isinstance(text, str):
+            cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
+            if cmd == "/membership" and self.cfg.billing_ready():
+                now = iso(self.clock())
+                await self.db.execute("INSERT INTO bot_user(user_id,first_seen_at,last_seen_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET last_seen_at=excluded.last_seen_at", (uid, now, now))
+                return await self._membership(uid, chat)
+        reply = await self.app.handle_message(msg)
+        if reply is not None:
+            await self.app.send_reply(chat, uid, reply)
 
     async def _membership(self, uid, chat):
         try:

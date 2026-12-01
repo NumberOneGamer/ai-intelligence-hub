@@ -27,3 +27,14 @@ Free plan: 10 ms CPU per HTTP request and per cron run; network and D1 wait does
 A) Proceed on the free plan, accept termination risk, monitor `exceededCpu` in Workers metrics.
 B) Workers Paid plan: CPU limit becomes minutes, gate passes by construction (costs money).
 C) Keep the fallback host plan in doc 05 for the bot; keep Cloudflare for other projects.
+
+## Content-bot port on staging (Dec 1, 2026, ~03:17 Cairo)
+
+Content bot (screens, search, callbacks, users, nav, analytics) ported to async D1 in `telegram-bot/cloudflare/src/aihbot_worker`; migration 0002 applied to staging D1.
+Synthetic webhook traffic (/start, plain-text search, /help, callback `m:cats`; empty library; fake user ids, Telegram sends to them fail harmlessly):
+
+- fetch CPU per request (Cloudflare GraphQL, 17 samples-windows): about 11 ms best, typically 35-40 ms, worst 66 ms.
+- 0 errors, 0 exceededCpu, status `success` on every invocation, including values far above 10 ms.
+- Cron runs (no content work) measured 31-37 ms CPU, also `success`.
+- NOT VERIFIED: why no exceededCpu is reported at 35-66 ms on the free plan. Docs say 10 ms CPU per request; consistent overage gives Error 1102. Enforcement may be lenient/averaged or not shown in this metric. Do not rely on it for launch.
+- Two of 14 synthetic requests returned our own 5xx (retry path); cause NOT VERIFIED (possible transient Telegram/D1 error). Telegram retries those.

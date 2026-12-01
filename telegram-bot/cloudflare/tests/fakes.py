@@ -34,7 +34,10 @@ class Stmt:
 class FakeD1:
     def __init__(self):
         self.c = sqlite3.connect(":memory:", isolation_level=None)
-        self.c.executescript(open(MIGRATION).read()) if False else self.c.executescript(__import__("pathlib").Path(MIGRATION).read_text())
+        import glob, pathlib
+        for mig in sorted(glob.glob(os.path.join(os.path.dirname(MIGRATION), "*.sql"))):
+            self.c.executescript(pathlib.Path(mig).read_text())
+        import aihbot_worker.webhook as _w; _w._LIMITER.events.clear()      # the isolate-level limiter must not leak between tests
         self.fail_next = None          # set to an Exception to make the next call fail (simulates a D1 outage)
         self.calls = 0
 
@@ -104,6 +107,12 @@ class FakeTelegram:
 
     async def send_message(self, chat_id, text, reply_markup=None):
         return await self.call("sendMessage", {"chat_id": chat_id, "text": text, "reply_markup": reply_markup})
+
+    async def edit_message_text(self, chat_id, message_id, text, reply_markup=None):
+        return await self.call("editMessageText", {"chat_id": chat_id, "message_id": message_id, "text": text, "reply_markup": reply_markup})
+
+    async def answer_callback_query(self, qid, text=None):
+        return await self.call("answerCallbackQuery", {"id": qid, "text": text})
 
     async def answer_pre_checkout(self, qid, ok, err=None):
         return await self.call("answerPreCheckoutQuery", {"id": qid, "ok": ok, "error": err})

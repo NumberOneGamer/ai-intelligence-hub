@@ -43,6 +43,21 @@ class TelegramClient:
             p["error_message"] = (error_message or "Payment could not be verified.")[:200]
         return await self.call("answerPreCheckoutQuery", p)
 
+    async def edit_message_text(self, chat_id, message_id, text, reply_markup=None):
+        p = {"chat_id": chat_id, "message_id": message_id, "text": text[:4000], "disable_web_page_preview": True}
+        if reply_markup:
+            p["reply_markup"] = reply_markup
+        return await self.call("editMessageText", p)
+
+    async def answer_callback_query(self, callback_query_id, text=None):
+        p = {"callback_query_id": callback_query_id}
+        if text:
+            p["text"] = text[:200]
+        return await self.call("answerCallbackQuery", p)
+
+    async def set_my_commands(self, commands):
+        return await self.call("setMyCommands", {"commands": [{"command": c, "description": d} for c, d in commands]})
+
     async def send_invoice(self, chat_id, params):
         # Stars: provider_token must be empty, currency XTR, exactly one price item.
         return await self.call("sendInvoice", dict(params, chat_id=chat_id, provider_token=""))
