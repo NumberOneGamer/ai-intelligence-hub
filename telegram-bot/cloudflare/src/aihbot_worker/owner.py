@@ -12,7 +12,8 @@ from .publishing import PubError, Publisher
 from .content import ContentService
 from .access import AccessPolicy
 
-OWNER_COMMANDS = ("admin", "status", "users", "payments", "grant", "revoke", "refund", "dryrun", "post", "approve", "cancelpost", "unpublish", "publog")
+OWNER_COMMANDS = ("admin", "status", "users", "payments", "grant", "revoke", "refund", "dryrun", "post", "approve", "cancelpost", "unpublish", "publog",
+                  "pending", "claims", "verify", "approve_tool", "hide_tool")
 _CMD = re.compile(r"^/([A-Za-z0-9_]{1,32})(?:@[A-Za-z0-9_]{3,64})?(?:\s+(.*))?$", re.S)
 
 HELP = ("Owner commands (only you can use these):\n"
@@ -26,6 +27,11 @@ HELP = ("Owner commands (only you can use these):\n"
         "/post <tool_slug> public|premium  make a draft (only for verified, approved tools)\n"
         "/approve <post_id>  queue a draft; the 5-minute job sends it only if PUB_ENABLED=true\n"
         "/cancelpost <post_id>, /unpublish <post_id> (deletes the channel message), /publog  list posts, channels, message ids\n"
+        "/pending  tools waiting for your verification, with what they still need\n"
+        "/claims <tool_slug>  the researched claims of one tool, so you can check them against the official site\n"
+        "/verify <tool_slug>  mark that tool's proposed claims verified. Only you can do this; nothing is auto-verified\n"
+        "/approve_tool <tool_slug>  show a verified tool in the library (needs a verified description and pricing claim)\n"
+        "/hide_tool <tool_slug>  take a tool out of the library again\n"
         "Broadcast does not exist in this bot, so there is nothing to turn off.")
 
 
@@ -175,6 +181,93 @@ class OwnerCommands:
     async def c_publog(self, owner, args):
         rows = await self.pub.log()
         return "Posts (id, tool, channel, status, message id):\n" + ("\n".join("%s  %s  %s  %s  %s" % (r["post_id"], r["subject_slug"], r["channel_key"], r["status"], r["message_id"] or "-") for r in rows) or "none")
+
+    # ---------- content: the owner is the only human who can verify a claim ----------
+    async def c_pending(self, owner, args):
+        rows = await self.db.all(
+            "SELECT t.slug, t.verification_status, t.editorial_status, "
+            " (SELECT count(*) FROM claim c WHERE c.tool_id=t.tool_id AND c.state='PROPOSED') proposed, "
+            " (SELECT count(*) FROM claim c WHERE c.tool_id=t.tool_id AND c.state='VERIFIED' AND c.field_path LIKE 'description%') desc_ok, "
+            " (SELECT count(*) FROM claim c WHERE c.tool_id=t.tool_id AND c.state='VERIFIED' AND (c.field_path LIKE 'pricing_details%' OR c.field_path='free_plan_available')) price_ok "
+            "FROM tool t ORDER BY t.slug")
+        if not rows:
+            return "No tools loaded yet. Run scripts/load_content_to_d1.py and apply content.sql to this database."
+        out = ["slug  verified  editorial  proposed-claims  description-verified  pricing-verified"]
+        for r in rows:
+            out.append("%s  %s  %s  %d  %s  %s" % (r["slug"], r["verification_status"], r["editorial_status"], r["proposed"],
+                                                   "yes" if r["desc_ok"] else "no", "yes" if r["price_ok"] else "no"))
+        return "\n".join(out)
+
+    async def c_claims(self, owner, args):
+        slug = self._slug(args)
+        tool = await self.db.first("SELECT tool_id,name,official_website_url FROM tool WHERE slug=?", (slug,))
+        if not tool:
+            raise PubError("No tool with slug %s (see /pending)." % slug)
+        rows = await self.db.all("SELECT claim_id,field_path,state,statement FROM claim WHERE tool_id=? ORDER BY field_path", (tool["tool_id"],))
+        if not rows:
+            return "%s has no claims." % tool["name"]
+        out = ["%s (%s) claims, official site: %s" % (tool["name"], slug, tool["official_website_url"])]
+        for r in rows:
+            out.append("[%s] %s: %s" % (r["state"], r["field_path"], r["statement"][:220]))
+        out.append("Check these against the official site, then /verify %s." % slug)
+        return "\n".join(out)
+
+    async def c_verify(self, owner, args):
+        slug = self._slug(args)
+        now = self.clock()
+        tool = await self.db.first("SELECT tool_id,name FROM tool WHERE slug=?", (slug,))
+        if not tool:
+            raise PubError("No tool with slug %s (see /pending)." % slug)
+        pending = await self.db.first("SELECT count(*) n FROM claim WHERE tool_id=? AND state='PROPOSED'", (tool["tool_id"],))
+        if not pending or not pending["n"]:
+            return "%s has no proposed claims left to verify. /approve_tool %s to show it in the library." % (tool["name"], slug)
+        await self.db.batch([
+            ("UPDATE claim SET state='VERIFIED', verified_at=?, verified_by=? WHERE tool_id=? AND state='PROPOSED'", (iso(now), str(owner), tool["tool_id"])),
+            ("UPDATE tool SET verification_status='VERIFIED' WHERE tool_id=?", (tool["tool_id"],)),
+            audit_sql("ADMIN", owner, "TOOL_VERIFIED", "tool", tool["tool_id"], None, now, claims=pending["n"]),
+        ])
+        return ("%s: %d claims marked VERIFIED by you. It becomes visible after /approve_tool %s."
+                % (tool["name"], pending["n"], slug))
+
+    async def c_approve_tool(self, owner, args):
+        slug = self._slug(args)
+        now = self.clock()
+        tool = await self.db.first("SELECT tool_id,name,verification_status FROM tool WHERE slug=?", (slug,))
+        if not tool:
+            raise PubError("No tool with slug %s (see /pending)." % slug)
+        if tool["verification_status"] != "VERIFIED":
+            raise PubError("%s is not verified yet. /claims %s, then /verify %s." % (tool["name"], slug, slug))
+        ok = await self.db.first(
+            "SELECT (SELECT count(*) FROM claim WHERE tool_id=? AND state='VERIFIED' AND field_path LIKE 'description%') desc_ok, "
+            "(SELECT count(*) FROM claim WHERE tool_id=? AND state='VERIFIED' AND (field_path LIKE 'pricing_details%' OR field_path='free_plan_available')) price_ok",
+            (tool["tool_id"], tool["tool_id"]))
+        if not ok["desc_ok"] or not ok["price_ok"]:
+            raise PubError("%s is missing a verified %s claim; it would not be shown anyway." % (
+                tool["name"], "description" if not ok["desc_ok"] else "pricing"))
+        await self.db.batch([
+            ("UPDATE tool SET editorial_status='APPROVED' WHERE tool_id=?", (tool["tool_id"],)),
+            audit_sql("ADMIN", owner, "TOOL_APPROVED", "tool", tool["tool_id"], None, now),
+        ])
+        return "%s is now APPROVED and shows in the library. Nothing was posted to any channel." % tool["name"]
+
+    async def c_hide_tool(self, owner, args):
+        slug = self._slug(args)
+        now = self.clock()
+        tool = await self.db.first("SELECT tool_id,name FROM tool WHERE slug=?", (slug,))
+        if not tool:
+            raise PubError("No tool with slug %s (see /pending)." % slug)
+        await self.db.batch([
+            ("UPDATE tool SET editorial_status='RESEARCHING' WHERE tool_id=?", (tool["tool_id"],)),
+            audit_sql("ADMIN", owner, "TOOL_HIDDEN", "tool", tool["tool_id"], None, now),
+        ])
+        return "%s is hidden from the library again." % tool["name"]
+
+    @staticmethod
+    def _slug(args):
+        s = args.strip()
+        if not re.match(r"^[a-z0-9\-]{1,80}$", s):
+            raise PubError("Give one tool slug, e.g. /verify chatgpt (see /pending).")
+        return s
 
     @staticmethod
     def _slugkey(args):
