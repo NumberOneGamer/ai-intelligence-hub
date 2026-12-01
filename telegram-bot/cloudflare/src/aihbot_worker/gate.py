@@ -34,7 +34,7 @@ class Gate:
     def screen(self, state):
         url = "https://t.me/" + self.username
         if state == UNKNOWN:
-            text = ("<b>\U0001F512 Could not verify your membership</b>\n\nTelegram did not answer the membership check. "
+            text = ("<b>\U0001F512 Could not verify your membership</b>\n\n\u26A0\uFE0F Telegram did not answer the membership check. "
                     "\U0001F4E2 Make sure you have joined the public channel, then press Verify \u2705 to try again. \U0001F501")
         else:
             text = ("<b>\U0001F512 Join the public channel first</b>\n\n\U0001F916 To use the AI Intelligence Hub bot you need to be a member of the public channel. "
