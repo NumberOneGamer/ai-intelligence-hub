@@ -34,10 +34,21 @@ migrations_dir = "migrations"
 name = "aih-telegram-bot-staging"
 [env.staging.triggers]
 crons = ["*/5 * * * *"]
+
+[env.staging.vars]
+PREMIUM_PLAN_ID = "premium30"
+PREMIUM_PLAN_NAME = "AIH Premium"
+PREMIUM_PLAN_DESCRIPTION = "30 days of AIH Premium membership"
+PREMIUM_STARS_PRICE = "250"
+PREMIUM_DURATION_DAYS = "30"
+SUPPORT_CONTACT = "@M4vx_1"
+INVOICE_TTL_MINUTES = "60"
+REFUNDS_ENABLED = "false"
+PREMIUM_CHANNEL_ID = ""
 [[env.staging.d1_databases]]
 binding = "DB"
 database_name = "aih-bot-staging"
-database_id = "REPLACE_WITH_REAL_STAGING_D1_DATABASE_ID"
+database_id = "ed3bec4a-a9af-4ada-9c16-c556539eeb28"
 migrations_dir = "migrations"
 
 # Secrets (never in this file): TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET. Set with `wrangler secret put`; locally use .dev.vars (gitignored).
