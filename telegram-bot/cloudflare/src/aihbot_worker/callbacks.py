@@ -44,6 +44,7 @@ GRAMMAR = {
     "pl": [_page],
     "pv": [_re(PID)],
     "s": [_page],
+    "v": [],
     "a": None,        # account actions handled below
 }
 ACCOUNT = {

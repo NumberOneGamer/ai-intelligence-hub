@@ -105,6 +105,8 @@ class FakeTelegram:
             return {"invite_link": "https://t.me/+fakelink%d" % len(self.calls)}
         if method == "refundStarPayment":
             return True
+        if method == "getChatMember":
+            return {"status": getattr(self, "members", {}).get(params["user_id"], "left")} if getattr(self, "members", None) is not None else {}
         return {}
 
     async def refund_star_payment(self, user_id, charge_id):

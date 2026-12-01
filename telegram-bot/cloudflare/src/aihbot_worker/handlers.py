@@ -46,8 +46,9 @@ class RateLimiter:
 
 
 class Dispatcher:
-    def __init__(self, client, screens, users, flushables=(), bot_username=None, limiter=None):
+    def __init__(self, client, screens, users, flushables=(), bot_username=None, limiter=None, gate=None):
         self.client, self.screens, self.users = client, screens, users
+        self.gate = gate                                     # optional public-channel membership gate (gate.Gate)
         self.flushables = flushables                         # objects with async statements(): analytics, nav
         self.bot_username = (bot_username or "").lower()
         self.limiter = limiter or RateLimiter()
@@ -75,8 +76,25 @@ class Dispatcher:
         if len(text) > MAX_INPUT_CHARS:
             return await self._send(cid, uid, Reply("That message is too long. Please send a short search or use the menu. /help", ()))
         user, is_new = await self.users.touch(uid)
+        blocked = await self._gate_text(uid, text)
+        if blocked is not None:
+            return await self._send(cid, uid, blocked)
         reply = await self._safe(self._route_text(uid, text, is_new))
         return reply
+
+    async def _gate_text(self, uid, text):
+        """None = allowed. Otherwise the join/verify screen. Runs on every message, so leaving the channel blocks the user again."""
+        if self.gate is None or not self.gate.enabled:
+            return None
+        m = _CMD.match(text.strip())
+        if m:
+            target = (m.group(2) or "").lower()
+            if target and self.bot_username and target != self.bot_username:
+                return None
+            if m.group(1).lower() in _gate_exempt():
+                return None
+        state = await self.gate.check(uid)
+        return None if state == "member" else self.gate.screen(state)
 
     async def _route_text(self, uid, text, is_new):
         text = text.strip()
@@ -111,13 +129,32 @@ class Dispatcher:
         if not (isinstance(cid, int) and isinstance(mid, int) and cid == uid):
             await self._answer(qid); return None
         parsed = callbacks.parse(q.get("data"))
+        if parsed is not None and parsed[0] == "v":
+            return await self._verify(qid, cid, mid, uid)
         await self._answer(qid)
         await self.users.touch(uid)
+        if parsed is not None and self.gate is not None and self.gate.enabled and not _gate_exempt_cb(parsed):
+            state = await self.gate.check(uid)
+            if state != "member":
+                return (cid, mid, uid, self.gate.screen(state))
         if parsed is None:
             reply = await self.screens.invalid_callback(uid)
         else:
             reply = await self._safe(self._route_callback(uid, *parsed))
         return (cid, mid, uid, reply)
+
+    async def _verify(self, qid, cid, mid, uid):
+        """Verify button: re-check membership. Member: show the welcome screen. Not yet: say so and keep the join screen (retry any time)."""
+        if self.gate is None or not self.gate.enabled:
+            await self._answer(qid); return None
+        state = await self.gate.check(uid)
+        await self.users.touch(uid)
+        if state == "member":
+            await self._answer(qid, "Verified. Welcome!")
+            return (cid, mid, uid, await self._safe(self.screens.start(uid, False)))
+        await self._answer(qid, "Not a member yet. Join the channel, then press Verify." if state == "not_member"
+                           else "Could not verify right now. Press Verify to try again.")
+        return (cid, mid, uid, self.gate.screen(state))
 
     async def _route_callback(self, uid, verb, a):
         s = self.screens
@@ -196,3 +233,14 @@ def _mode(reply):
     """parse_mode for one reply: HTML only when the text really is valid Telegram HTML (so a bad value can never break a send)."""
     from . import fmt
     return "HTML" if fmt.validate(reply.text) else None
+
+
+def _gate_exempt():
+    from .gate import EXEMPT_COMMANDS
+    return EXEMPT_COMMANDS
+
+
+def _gate_exempt_cb(parsed):
+    from .gate import EXEMPT_MENUS
+    verb, a = parsed
+    return verb == "x" or (verb == "m" and a[0] in EXEMPT_MENUS)

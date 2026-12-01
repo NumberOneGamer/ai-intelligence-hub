@@ -12,6 +12,7 @@ from .timeutil import iso, utcnow
 from .access import AccessPolicy
 from .analytics import Analytics
 from .content import ContentService
+from .gate import Gate
 from .handlers import Dispatcher, RateLimiter
 from .nav import NavState
 from .screens import Screens
@@ -40,7 +41,8 @@ class Webhook:
         content = ContentService(db, AccessPolicy(db, clock))
         users, an, nav = UserService(db, clock), Analytics(db, clock), NavState(db, clock)
         screens = Screens(content, SearchService(content), users, an, nav, self.cfg.support_contact or "", self.cfg.billing_ready())
-        return Dispatcher(self.tg, screens, users, (an, nav), limiter=_LIMITER)
+        gate = Gate(self.tg, self.cfg.public_channel_id, self.cfg.public_channel_username, self.cfg.owner_id)
+        return Dispatcher(self.tg, screens, users, (an, nav), limiter=_LIMITER, gate=gate)
 
     async def handle(self, method, headers, body_text):
         if method != "POST":
@@ -125,6 +127,10 @@ class Webhook:
         if (msg.get("chat") or {}).get("type") == "private" and valid_user_id(uid) and isinstance(text, str):
             cmd = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
             if cmd == "/membership" and self.cfg.billing_ready():
+                blocked = await self.app._gate_text(uid, text)            # the public-channel gate applies here too
+                if blocked is not None:
+                    await self.app.send_reply(chat, uid, blocked)
+                    return
                 now = iso(self.clock())
                 await self.db.execute("INSERT INTO bot_user(user_id,first_seen_at,last_seen_at) VALUES(?,?,?) ON CONFLICT(user_id) DO UPDATE SET last_seen_at=excluded.last_seen_at", (uid, now, now))
                 return await self._membership(uid, chat)

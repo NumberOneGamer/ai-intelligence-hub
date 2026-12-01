@@ -26,6 +26,7 @@ class Config:
         self.refunds_enabled = g("REFUNDS_ENABLED", "false").lower() == "true"   # refund processing needs this AND an owner id
         self.pub_enabled = g("PUB_ENABLED", "false").lower() == "true"             # sending to channels; everything else (drafts, dry runs) works without it
         self.public_channel_id = g("PUBLIC_CHANNEL_ID")
+        self.public_channel_username = g("PUBLIC_CHANNEL_USERNAME").lstrip("@")   # public join link; the membership gate is on only when this and PUBLIC_CHANNEL_ID are set
         self.pub_daily_cap = self._int(g("PUB_DAILY_CAP", "3")) or 3
         self.owner_id = self._int(g("OWNER_TELEGRAM_ID"))                         # numeric Telegram id of the single owner; unset = every owner command is refused
 
