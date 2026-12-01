@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [
       "openai.com"
@@ -33,7 +33,9 @@
     ],
     "use_case_summary": "General-purpose AI assistant used for drafting and editing text.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: key_features, open_source_status; vendor does not state or fetch failed (UNKNOWN): key_features, open_source_status, pricing_details",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -128,7 +130,7 @@
       "statement": "The page has a 'Content is used to train our models' row but the per-plan values were not captured; no privacy position can be stated.",
       "source_id": "SRC-0001",
       "evidence_level": "E1",
-      "state": "UNKNOWN",
+      "state": "SUPERSEDED",
       "proposed_by": "AI_ASSISTANT",
       "verified_by": null,
       "verified_at": null,
@@ -136,7 +138,7 @@
       "volatility": "V3",
       "supersedes_id": null,
       "created_at": "2026-11-30T21:02:08Z",
-      "updated_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-12-01T02:08:00Z",
       "value": {
         "value": "UNKNOWN",
         "note": "not stated in the captured page text"
@@ -167,6 +169,109 @@
           "source_id": "SRC-0002"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000050",
+      "tool_id": "TL-0001",
+      "field_path": "privacy_notes",
+      "statement": "OpenAI's privacy policy says it may use Content you provide to train the models that power ChatGPT, with an opt-out.",
+      "source_id": "SRC-0028",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": "CLM-000004",
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "model_training": "may use content, opt-out available"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "we may use Content you provide us to improve our Services, for example to train the models that power ChatGPT",
+          "source_id": "SRC-0028"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Read our instructions",
+          "source_id": "SRC-0028"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000051",
+      "tool_id": "TL-0001",
+      "field_path": "availability_status",
+      "statement": "The OpenAI Help Center says ChatGPT is free to use, with subscription plans on the pricing page.",
+      "source_id": "SRC-0029",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "ChatGPT is free to use, though we do have subscription plans available on our pricing page.",
+          "source_id": "SRC-0029"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000052",
+      "tool_id": "TL-0001",
+      "field_path": "key_features",
+      "statement": "Official docs fetched do not give a current feature list (help article is dated and describes GPT-3.5; chatgpt.com/features is a login wall).",
+      "source_id": "SRC-0029",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated in fetched official docs"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000053",
+      "tool_id": "TL-0001",
+      "field_path": "open_source_status",
+      "statement": "The vendor legal page fetched does not state the product's open-source status.",
+      "source_id": "SRC-0028",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated; absence is not evidence"
+      },
+      "evidence": []
     }
   ],
   "sources": [
@@ -195,19 +300,43 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:bad837b662df530de6720f391b58a4398d55e0972aeb90354b274f88920ea63f",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0028",
+      "url": "https://openai.com/policies/privacy-policy/",
+      "final_url": "https://openai.com/policies/privacy-policy/",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "OpenAI",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:4bf5b4e2bc1676f6cb529e5db581f5a21e9f15be193a96a8d6ce3001bec62d98",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0029",
+      "url": "https://help.openai.com/en/articles/6783457-what-is-chatgpt",
+      "final_url": "https://help.openai.com/en/articles/6783457-what-is-chatgpt",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "OpenAI",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:d1166a3e86b0fc82c9d5bccef199620c77fc08fc2057f953fd2971c2708ba0df",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "MEDIUM",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.43,
+    "completeness": 0.71,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
     "missing_required_fields": [
       "key_features",
-      "privacy_notes",
-      "availability_status",
       "open_source_status"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."

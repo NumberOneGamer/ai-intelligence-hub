@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [],
     "pricing_model": "FREEMIUM",
@@ -31,7 +31,9 @@
     ],
     "use_case_summary": "Text to speech, speech to text and voice tools.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: open_source_status; vendor does not state or fetch failed (UNKNOWN): open_source_status",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -154,6 +156,120 @@
           "source_id": "SRC-0014"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000063",
+      "tool_id": "TL-0006",
+      "field_path": "privacy_notes",
+      "statement": "ElevenLabs privacy policy says it uses personal information to research, build, train and improve its AI models.",
+      "source_id": "SRC-0036",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "model_training": "yes per policy"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "We use your personal information to research, build, train and improve our AI models.",
+          "source_id": "SRC-0036"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000064",
+      "tool_id": "TL-0006",
+      "field_path": "key_features",
+      "statement": "ElevenLabs docs describe text-to-speech, speech-to-text, voice cloning, voice agents and generative audio.",
+      "source_id": "SRC-0037",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "features": [
+          "text-to-speech",
+          "speech-to-text",
+          "voice cloning",
+          "voice agents",
+          "generative audio"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "ElevenLabs provides AI voice infrastructure: text-to-speech, speech-to-text, voice cloning, voice agents, and generative audio.",
+          "source_id": "SRC-0037"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000065",
+      "tool_id": "TL-0006",
+      "field_path": "availability_status",
+      "statement": "ElevenLabs pricing page lists a Free tier including Text to Speech, Speech to Text and Sound Effects (page carried a Black Friday banner when fetched).",
+      "source_id": "SRC-0038",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "### Free",
+          "source_id": "SRC-0038"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "- Text to Speech",
+          "source_id": "SRC-0038"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000066",
+      "tool_id": "TL-0006",
+      "field_path": "open_source_status",
+      "statement": "The vendor legal page fetched does not state the product's open-source status.",
+      "source_id": "SRC-0036",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated; absence is not evidence"
+      },
+      "evidence": []
     }
   ],
   "sources": [
@@ -195,19 +311,55 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:e05a9d733b8a32326112acf9382d757f82aa800f58d2b1c4377e488b1956d72a",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0036",
+      "url": "https://elevenlabs.io/privacy-policy",
+      "final_url": "https://elevenlabs.io/privacy-policy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "ElevenLabs",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:f5f493cd77f7a6905a4f5ec3bd20f08814d31c3acb3639be001adcc0e8d2b29a",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0037",
+      "url": "https://elevenlabs.io/docs/overview/intro",
+      "final_url": "https://elevenlabs.io/docs/overview/intro",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "ElevenLabs",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:d0e7bdfaea4d5ca1f80be420f127ac0c7f853c430583016366d40f284e23e6ff",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0038",
+      "url": "https://elevenlabs.io/pricing",
+      "final_url": "https://elevenlabs.io/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "ElevenLabs",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:1ef35fc125fdb6419c5341dbd9a66d7df5c5a3b5667a5d539102aee7325e820d",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "HIGH",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.43,
+    "completeness": 0.86,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
     "missing_required_fields": [
-      "key_features",
-      "privacy_notes",
-      "availability_status",
       "open_source_status"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."

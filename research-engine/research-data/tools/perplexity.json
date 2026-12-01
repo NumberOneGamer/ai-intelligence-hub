@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [],
     "pricing_model": "FREEMIUM",
@@ -30,7 +30,9 @@
     ],
     "use_case_summary": "Answer engine that searches the web and cites sources.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: free_plan_available, privacy_notes, open_source_status; vendor does not state or fetch failed (UNKNOWN): free_plan_available, open_source_status, privacy_notes",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -110,6 +112,131 @@
           "source_id": "SRC-0020"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000090",
+      "tool_id": "TL-0009",
+      "field_path": "free_plan_available",
+      "statement": "The Perplexity Pro page fetched (served in Spanish) does not clearly state whether a free plan exists; existing UNKNOWN stands.",
+      "source_id": "SRC-0054",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated clearly in fetched page"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000091",
+      "tool_id": "TL-0009",
+      "field_path": "key_features",
+      "statement": "Perplexity API docs describe a platform of seven APIs sharing one API key and host.",
+      "source_id": "SRC-0055",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "features": [
+          "Search API",
+          "Agent API",
+          "Embeddings API",
+          "Monitor API"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "The Perplexity API Platform is seven APIs that share one API key and one host",
+          "source_id": "SRC-0055"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000092",
+      "tool_id": "TL-0009",
+      "field_path": "privacy_notes",
+      "statement": "Perplexity's privacy policy page could not be fetched (empty result); the Terms of Service only refer to it. Training use not confirmed.",
+      "source_id": "SRC-0056",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "privacy policy page not retrievable"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000093",
+      "tool_id": "TL-0009",
+      "field_path": "availability_status",
+      "statement": "Perplexity Pro page lists a paid plan billed annually (page served in Spanish).",
+      "source_id": "SRC-0054",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Elige tu plan",
+          "source_id": "SRC-0054"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000094",
+      "tool_id": "TL-0009",
+      "field_path": "open_source_status",
+      "statement": "The vendor legal page fetched does not state the product's open-source status.",
+      "source_id": "SRC-0056",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated; absence is not evidence"
+      },
+      "evidence": []
     }
   ],
   "sources": [
@@ -138,20 +265,57 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:571340bf6a127a2916dfcaa0b194f426ed4d71c6b2fe3cc5c92c4ab5986b4102",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0054",
+      "url": "https://www.perplexity.ai/pro",
+      "final_url": "https://www.perplexity.ai/pro",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Perplexity",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:87119af98fc232bd3c8134db3ae0fab09613544145eb0742c57bb2f18a6589c1",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0055",
+      "url": "https://docs.perplexity.ai/",
+      "final_url": "https://docs.perplexity.ai/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Perplexity",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:571340bf6a127a2916dfcaa0b194f426ed4d71c6b2fe3cc5c92c4ab5986b4102",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0056",
+      "url": "https://www.perplexity.ai/hub/legal/terms-of-service",
+      "final_url": "https://www.perplexity.ai/hub/legal/terms-of-service",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Perplexity",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:ef85d077808ab4110493ac57cc8228da20bcc45667777b104679803f90f9d7e8",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "MEDIUM",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.29,
+    "completeness": 0.57,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
     "missing_required_fields": [
       "free_plan_available",
-      "key_features",
       "privacy_notes",
-      "availability_status",
       "open_source_status"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."

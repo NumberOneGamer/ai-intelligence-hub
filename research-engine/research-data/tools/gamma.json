@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [],
     "pricing_model": "FREEMIUM",
@@ -30,7 +30,9 @@
     ],
     "use_case_summary": "AI presentation, document and website builder (would sit under 'design' if ADR 0002 is accepted).",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: open_source_status; vendor does not state or fetch failed (UNKNOWN): open_source_status",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -104,7 +106,7 @@
       "statement": "Price amounts are absent from the retrieved pricing page text.",
       "source_id": "SRC-0027",
       "evidence_level": "E1",
-      "state": "UNKNOWN",
+      "state": "SUPERSEDED",
       "proposed_by": "AI_ASSISTANT",
       "verified_by": null,
       "verified_at": null,
@@ -112,10 +114,200 @@
       "volatility": "V1",
       "supersedes_id": null,
       "created_at": "2026-11-30T21:02:08Z",
-      "updated_at": "2026-11-30T21:02:08Z",
+      "updated_at": "2026-12-01T02:08:00Z",
       "value": {
         "value": "UNKNOWN",
         "note": "not stated in the captured page text"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000067",
+      "tool_id": "TL-0013",
+      "field_path": "pricing_details",
+      "statement": "Gamma pricing page lists Free (400 credits at signup), Plus (1,500 monthly credits) and Pro (4,000 monthly credits), with Plus at $9 and Pro at $18 per month.",
+      "source_id": "SRC-0039",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": "CLM-000049",
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "plans": [
+          "Free",
+          "Plus",
+          "Pro",
+          "Ultra"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "400 credits at signup",
+          "source_id": "SRC-0039"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "1,500 monthly credits",
+          "source_id": "SRC-0039"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "4,000 monthly credits",
+          "source_id": "SRC-0039"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$9 USD / month",
+          "source_id": "SRC-0039"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$18 USD / month",
+          "source_id": "SRC-0039"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000068",
+      "tool_id": "TL-0013",
+      "field_path": "key_features",
+      "statement": "Gamma developer docs say its API and MCP can generate branded presentations, documents, webpages and social posts, then read, edit and export them.",
+      "source_id": "SRC-0040",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "features": [
+          "generate presentations/documents/webpages/social posts",
+          "read, edit, export"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "generate branded presentations, documents, webpages, and social posts, then read, edit, and export them",
+          "source_id": "SRC-0040"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000069",
+      "tool_id": "TL-0013",
+      "field_path": "api_availability",
+      "statement": "Gamma docs say API keys are available on all plans including Free, usage limited by credits and plan limits.",
+      "source_id": "SRC-0040",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "api": "REST API and MCP"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "API keys are available on all plans, including Free; usage is limited by your credits and your plan's limits",
+          "source_id": "SRC-0040"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000070",
+      "tool_id": "TL-0013",
+      "field_path": "privacy_notes",
+      "statement": "Gamma's privacy policy says personal information may be used to train its AI models.",
+      "source_id": "SRC-0041",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "model_training": "may be used per policy"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "to train our artificial intelligence models",
+          "source_id": "SRC-0041"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000071",
+      "tool_id": "TL-0013",
+      "field_path": "availability_status",
+      "statement": "Gamma pricing page offers a Free plan with signup credits.",
+      "source_id": "SRC-0039",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Free includes:",
+          "source_id": "SRC-0039"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "400 credits at signup",
+          "source_id": "SRC-0039"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000072",
+      "tool_id": "TL-0013",
+      "field_path": "open_source_status",
+      "statement": "The vendor legal page fetched does not state the product's open-source status.",
+      "source_id": "SRC-0041",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated; absence is not evidence"
       },
       "evidence": []
     }
@@ -133,21 +325,55 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:65aedbd18af1e5e14d4f028f4b665889a8da6228dea068ccda8dbe4b9768895a",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0039",
+      "url": "https://gamma.app/pricing",
+      "final_url": "https://gamma.app/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Gamma",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:a80c15bff50574e8d80dce588987c610e00f5064625839e19d647f3d73a3b6af",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0040",
+      "url": "https://developers.gamma.app/",
+      "final_url": "https://developers.gamma.app/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Gamma",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:3293c5b353c4e887421b08b97707ffd720a32697af5954a2a8fbb5901a6d54c8",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0041",
+      "url": "https://gamma.app/privacy",
+      "final_url": "https://gamma.app/privacy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Gamma",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:29ef0c064c5285d097732b750035b2eead70e5e2bb30806e688a10231057859a",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "HIGH",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.14,
+    "completeness": 0.86,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
     "missing_required_fields": [
-      "pricing_details",
-      "key_features",
-      "api_availability",
-      "privacy_notes",
-      "availability_status",
       "open_source_status"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."

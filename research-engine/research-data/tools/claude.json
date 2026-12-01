@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [
       "anthropic.com",
@@ -37,7 +37,9 @@
     ],
     "use_case_summary": "AI assistant used for writing, analysis and coding help.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: open_source_status; vendor does not state or fetch failed (UNKNOWN): open_source_status",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -215,6 +217,122 @@
           "source_id": "SRC-0005"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000054",
+      "tool_id": "TL-0002",
+      "field_path": "privacy_notes",
+      "statement": "Anthropic's privacy policy says Inputs and Outputs may be used to train models unless the user opts out in account settings, with exceptions for flagged or reported content.",
+      "source_id": "SRC-0030",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "model_training": "yes unless opted out; exceptions"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "We may use your Inputs and Outputs to train and improve Anthropic AI models, unless you opt out through your account settings.",
+          "source_id": "SRC-0030"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000055",
+      "tool_id": "TL-0002",
+      "field_path": "key_features",
+      "statement": "Claude API docs list a Messages API for conversational use and a Message Batches API for asynchronous bulk requests.",
+      "source_id": "SRC-0031",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "features": [
+          "Messages API",
+          "Message Batches API"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Messages API: Send messages to Claude for conversational interactions",
+          "source_id": "SRC-0031"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Message Batches API: Process large volumes of Messages requests asynchronously",
+          "source_id": "SRC-0031"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000056",
+      "tool_id": "TL-0002",
+      "field_path": "availability_status",
+      "statement": "Anthropic docs point users to claude.ai for chat and describe building on Claude through the API.",
+      "source_id": "SRC-0032",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Looking to chat with Claude? Visit claude.ai.",
+          "source_id": "SRC-0032"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Anthropic offers two ways to build with Claude",
+          "source_id": "SRC-0032"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000057",
+      "tool_id": "TL-0002",
+      "field_path": "open_source_status",
+      "statement": "The vendor legal page fetched does not state the product's open-source status.",
+      "source_id": "SRC-0030",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated; absence is not evidence"
+      },
+      "evidence": []
     }
   ],
   "sources": [
@@ -256,18 +374,55 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:71183f0e23902be679688332a300c1ff8a106445529d53df5ed95b082edb3832",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0030",
+      "url": "https://www.anthropic.com/legal/privacy",
+      "final_url": "https://www.anthropic.com/legal/privacy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Anthropic",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:71183f0e23902be679688332a300c1ff8a106445529d53df5ed95b082edb3832",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0031",
+      "url": "https://docs.claude.com/en/api/overview",
+      "final_url": "https://docs.claude.com/en/api/overview",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Anthropic",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:e5c94f2c7a8ccf6a6e6f1751d8dbf38ebb57562e3cb479fe65cff3f656c343bf",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0032",
+      "url": "https://docs.claude.com/en/docs/intro",
+      "final_url": "https://docs.claude.com/en/docs/intro",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Anthropic",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:4610c7fb61e0f9a6c92c93cf929e7afacd026a9bc27c031ade9672af89e22993",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "MEDIUM",
+    "label": "HIGH",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.57,
+    "completeness": 0.86,
     "oldest_source_age_days": 0,
-    "fields_with_2plus_sources": 0,
+    "fields_with_2plus_sources": 1,
     "open_conflicts": 0,
     "missing_required_fields": [
-      "key_features",
-      "availability_status",
       "open_source_status"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."

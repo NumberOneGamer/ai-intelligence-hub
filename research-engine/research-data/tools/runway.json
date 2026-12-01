@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [],
     "pricing_model": "FREEMIUM",
@@ -29,7 +29,9 @@
     ],
     "use_case_summary": "Web app for generating and editing video and images with AI models.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: open_source_status; vendor does not state or fetch failed (UNKNOWN): open_source_status",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -175,6 +177,121 @@
           "source_id": "SRC-0011"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000095",
+      "tool_id": "TL-0005",
+      "field_path": "key_features",
+      "statement": "Runway Dev docs say it brings video, image and audio models from Runway and other labs into apps through one API.",
+      "source_id": "SRC-0057",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "features": [
+          "video/image/audio models via one API"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Runway Dev lets you bring video, image and audio models from Runway and other labs, including Kling, Seedance and GPT Image, directly into your apps, products, platforms and websites through one API.",
+          "source_id": "SRC-0057"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000096",
+      "tool_id": "TL-0005",
+      "field_path": "privacy_notes",
+      "statement": "Runway's privacy policy says information may be used to improve the Service and conduct research. Model-training use is not stated in the text fetched.",
+      "source_id": "SRC-0058",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "improvement_and_research": "yes per policy"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Service improvement, research, and analytics.",
+          "source_id": "SRC-0058"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000097",
+      "tool_id": "TL-0005",
+      "field_path": "availability_status",
+      "statement": "Runway pricing page lists a Free plan at $0 per month with 125 one-time credits.",
+      "source_id": "SRC-0059",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Free forever. For people looking to explore Runway's AI Tools",
+          "source_id": "SRC-0059"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$0 /month",
+          "source_id": "SRC-0059"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Includes 125 credits (one time)",
+          "source_id": "SRC-0059"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000098",
+      "tool_id": "TL-0005",
+      "field_path": "open_source_status",
+      "statement": "The vendor legal page fetched does not state open-source status for Runway's main product (Runway Robotics model is a separate product).",
+      "source_id": "SRC-0058",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated for the main product"
+      },
+      "evidence": []
     }
   ],
   "sources": [
@@ -203,19 +320,55 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:46a92ac2caa9ccabbdada5f1432ecf958a610f292fe9c60fc752ee5e7b0447d1",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0057",
+      "url": "https://docs.dev.runwayml.com/",
+      "final_url": "https://docs.dev.runwayml.com/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Runway",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:46a92ac2caa9ccabbdada5f1432ecf958a610f292fe9c60fc752ee5e7b0447d1",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0058",
+      "url": "https://runwayml.com/privacy-policy",
+      "final_url": "https://runwayml.com/privacy-policy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Runway",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:bb6ebedf9dc08f17bf66bf4c1933b3c969f376e2fd96c9a3acce57c54a1b1784",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0059",
+      "url": "https://runwayml.com/pricing",
+      "final_url": "https://runwayml.com/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Runway",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:9052baa5e72eb5febb39bc0cbd7e158cc061bdd674b19e345ae8bb1c56bf8b7d",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "HIGH",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.43,
+    "completeness": 0.86,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
     "missing_required_fields": [
-      "key_features",
-      "privacy_notes",
-      "availability_status",
       "open_source_status"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."

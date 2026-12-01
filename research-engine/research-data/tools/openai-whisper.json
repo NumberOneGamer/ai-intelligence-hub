@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [
       "openai.com"
@@ -41,7 +41,9 @@
     ],
     "use_case_summary": "Open-source speech recognition model and command-line tool.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: pricing_details, free_plan_available, privacy_notes; vendor does not state or fetch failed (UNKNOWN): free_plan_available, pricing_details, privacy_notes",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -149,6 +151,131 @@
           "source_id": "SRC-0016"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000085",
+      "tool_id": "TL-0007",
+      "field_path": "pricing_details",
+      "statement": "Whisper is a self-hosted model with no pricing page; hosted API pricing was not collected.",
+      "source_id": "SRC-0051",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "no official pricing source for the open model"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000086",
+      "tool_id": "TL-0007",
+      "field_path": "free_plan_available",
+      "statement": "No pricing page applies to the open model; free-plan concept not applicable and not stated.",
+      "source_id": "SRC-0051",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not applicable/not stated"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000087",
+      "tool_id": "TL-0007",
+      "field_path": "api_availability",
+      "statement": "OpenAI's speech-to-text guide lists the whisper-1 model among models for the hosted transcriptions endpoint.",
+      "source_id": "SRC-0052",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "api": "OpenAI audio transcriptions endpoint (hosted)"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "`whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`,",
+          "source_id": "SRC-0052"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "https://api.openai.com/v1/audio/transcriptions",
+          "source_id": "SRC-0052"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000088",
+      "tool_id": "TL-0007",
+      "field_path": "privacy_notes",
+      "statement": "Whisper (self-hosted) has no vendor privacy statement of its own; the OpenAI privacy policy covers OpenAI services, not local use. Not stated.",
+      "source_id": "SRC-0053",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated for self-hosted use"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000089",
+      "tool_id": "TL-0007",
+      "field_path": "availability_status",
+      "statement": "The Whisper GitHub repository is available with a MIT License entry.",
+      "source_id": "SRC-0051",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "License: MIT License",
+          "source_id": "SRC-0051"
+        }
+      ]
     }
   ],
   "sources": [
@@ -177,21 +304,58 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:616525c45ef4ffbebc39bb528ff9dc6c7cc9248871b0b4b8ae6b1c3b84cc783a",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0051",
+      "url": "https://github.com/openai/whisper",
+      "final_url": "https://github.com/openai/whisper",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "OpenAI",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:9c2189ab5cd26c39256a652ece22ebb914f2ab278a1d4867f43ce0540f1ee151",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0052",
+      "url": "https://platform.openai.com/docs/guides/speech-to-text",
+      "final_url": "https://platform.openai.com/docs/guides/speech-to-text",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "OpenAI",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:831341a122e0bb9df5685fc39a0786f085afc4391542c263982a75b83c37b18d",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0053",
+      "url": "https://openai.com/policies/privacy-policy/",
+      "final_url": "https://openai.com/policies/privacy-policy/",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "OpenAI",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:4bf5b4e2bc1676f6cb529e5db581f5a21e9f15be193a96a8d6ce3001bec62d98",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "MEDIUM",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.29,
+    "completeness": 0.57,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
     "missing_required_fields": [
       "pricing_details",
       "free_plan_available",
-      "api_availability",
-      "privacy_notes",
-      "availability_status"
+      "privacy_notes"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."
   }

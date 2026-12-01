@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [],
     "pricing_model": "FREEMIUM",
@@ -30,7 +30,9 @@
     ],
     "use_case_summary": "No-code workflow automation connecting apps.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: pricing_details, open_source_status; vendor does not state or fetch failed (UNKNOWN): open_source_status, pricing_details",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -105,6 +107,135 @@
           "source_id": "SRC-0024"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000099",
+      "tool_id": "TL-0011",
+      "field_path": "pricing_details",
+      "statement": "Zapier pricing text fetched did not expose plan prices in extractable text; existing UNKNOWN stands.",
+      "source_id": "SRC-0060",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "prices not in fetched text"
+      },
+      "evidence": []
+    },
+    {
+      "claim_id": "CLM-000100",
+      "tool_id": "TL-0011",
+      "field_path": "key_features",
+      "statement": "Zapier docs say Zapier MCP gives MCP clients governed access to apps and actions.",
+      "source_id": "SRC-0061",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "features": [
+          "Zapier MCP",
+          "SDK",
+          "SDK CLI"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Zapier MCP: One MCP server gives Claude, ChatGPT, Gemini, and any MCP client governed access to your apps and actions.",
+          "source_id": "SRC-0061"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000101",
+      "tool_id": "TL-0011",
+      "field_path": "privacy_notes",
+      "statement": "Zapier's privacy policy says information is used for analytics and product development; model-training use is not stated in the text fetched.",
+      "source_id": "SRC-0062",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "product_development": "yes per policy"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Analytics and Product Development, including to analyze usage trends and preferences in order to improve our Sites and Services",
+          "source_id": "SRC-0062"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000102",
+      "tool_id": "TL-0011",
+      "field_path": "availability_status",
+      "statement": "Zapier pricing page says new accounts are enrolled in a free 14-day trial of the Professional plan.",
+      "source_id": "SRC-0060",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Yes! When you create a new Zapier account, you're instantly enrolled in a free 14-day trial of the Zapier Professional plan.",
+          "source_id": "SRC-0060"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000103",
+      "tool_id": "TL-0011",
+      "field_path": "open_source_status",
+      "statement": "The vendor legal page fetched does not state the product's open-source status.",
+      "source_id": "SRC-0062",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated; absence is not evidence"
+      },
+      "evidence": []
     }
   ],
   "sources": [
@@ -133,20 +264,56 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:453b8b14c3f92c38280effca65d879914a79b66529f189e82a55e06d40a39bba",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0060",
+      "url": "https://zapier.com/pricing",
+      "final_url": "https://zapier.com/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Zapier",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:e0f79dfbefdb52cafdf8842cef52219fd022c2fba40303f648dcdf1240124a11",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0061",
+      "url": "https://docs.zapier.com/",
+      "final_url": "https://docs.zapier.com/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Zapier",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:453b8b14c3f92c38280effca65d879914a79b66529f189e82a55e06d40a39bba",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0062",
+      "url": "https://zapier.com/privacy",
+      "final_url": "https://zapier.com/privacy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Zapier",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:4bb9622ffe9888e0c8b9631e6e327e7db884da44ce4faffdd133ddd3134d5b96",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "MEDIUM",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.29,
+    "completeness": 0.71,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
     "missing_required_fields": [
       "pricing_details",
-      "key_features",
-      "privacy_notes",
-      "availability_status",
       "open_source_status"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."

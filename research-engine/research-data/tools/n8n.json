@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [],
     "official_repo_prefixes": [
@@ -37,7 +37,9 @@
     ],
     "use_case_summary": "Workflow automation platform with AI nodes, hosted or self-hosted.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README)",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -131,6 +133,127 @@
           "source_id": "SRC-0022"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000077",
+      "tool_id": "TL-0010",
+      "field_path": "key_features",
+      "statement": "n8n docs describe it as a fair-code licensed workflow automation tool combining AI features with business process automation.",
+      "source_id": "SRC-0045",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "features": [
+          "workflow automation",
+          "AI features"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "n8n is a fair-code licensed workflow automation tool that combines AI features with business process automation.",
+          "source_id": "SRC-0045"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000078",
+      "tool_id": "TL-0010",
+      "field_path": "api_availability",
+      "statement": "n8n docs say a public REST API is available on Cloud Starter, Pro and Enterprise and all self-hosted editions, not on the free trial.",
+      "source_id": "SRC-0046",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "api": "REST API"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Use n8n's public REST API to perform tasks programmatically instead of through the GUI.",
+          "source_id": "SRC-0046"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Self-hosted: All editions",
+          "source_id": "SRC-0046"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "It isn't available on the free trial.",
+          "source_id": "SRC-0046"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000079",
+      "tool_id": "TL-0010",
+      "field_path": "privacy_notes",
+      "statement": "n8n's privacy notice says personal data processed through its website or services is not used to train n8n or third-party ML models.",
+      "source_id": "SRC-0047",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "model_training": "no, per notice"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "We do not use personal data processed in connection with the Website or Services, including data from third-party services or integrations, to train n8n or third party machine learning (ML) models.",
+          "source_id": "SRC-0047"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000080",
+      "tool_id": "TL-0010",
+      "field_path": "availability_status",
+      "statement": "n8n docs list Cloud plans Starter, Pro and Enterprise and self-hosted editions.",
+      "source_id": "SRC-0046",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "n8n Cloud: Starter, Pro, Enterprise",
+          "source_id": "SRC-0046"
+        }
+      ]
     }
   ],
   "sources": [
@@ -159,21 +282,55 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:2fc2ce32b5b3ba203dd4bfa8af2c9361365eecd3a14796ca56474eacd899e3db",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0045",
+      "url": "https://docs.n8n.io/",
+      "final_url": "https://docs.n8n.io/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "n8n",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:21f8e96e6ca7396c9894b2ee2be116b351fe386afb1ba4b63ce3b839318e9170",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0046",
+      "url": "https://docs.n8n.io/api/",
+      "final_url": "https://docs.n8n.io/api/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "n8n",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:1ae67a547709f38fc7ec20927a1e989a17d6a9dd37dc253663a192bc9d969e0e",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0047",
+      "url": "https://n8n.io/legal/privacy",
+      "final_url": "https://n8n.io/legal/privacy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "n8n",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:bef650bf21b710e5e334de690d0a13b539f53a2a8aa2f352fc8ed9a6f37a8cb1",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "HIGH",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.43,
+    "completeness": 1.0,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
-    "missing_required_fields": [
-      "key_features",
-      "api_availability",
-      "privacy_notes",
-      "availability_status"
-    ],
+    "missing_required_fields": [],
     "note": "Research confidence only. It is not an editorial rating and not a probability."
   }
 }

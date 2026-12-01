@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [],
     "pricing_model": "FREEMIUM",
@@ -30,7 +30,9 @@
     ],
     "use_case_summary": "Web app for generating images and video from prompts.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README); no claim yet for: open_source_status; vendor does not state or fetch failed (UNKNOWN): open_source_status",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -192,6 +194,128 @@
           "source_id": "SRC-0009"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000073",
+      "tool_id": "TL-0004",
+      "field_path": "key_features",
+      "statement": "Leonardo docs have guides for music, sound effects and dialogue generation via the REST API (docs also cover image generation).",
+      "source_id": "SRC-0042",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "features": [
+          "music",
+          "sound effects",
+          "dialogue"
+        ]
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "This guide shows how to generate music using the Music v1 model via the Leonardo.AI REST API.",
+          "source_id": "SRC-0042"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "This guide shows how to generate spoken dialogue using the Dialogue v3 model via the Leonardo.AI REST API.",
+          "source_id": "SRC-0042"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000074",
+      "tool_id": "TL-0004",
+      "field_path": "privacy_notes",
+      "statement": "Leonardo's privacy policy says it may analyse user Content to train its algorithms and models, with an opt-out described on the page.",
+      "source_id": "SRC-0043",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "model_training": "may analyse content; opt-out mentioned"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "We may analyse your Content and related data in your account to improve the Service, and to train our algorithms, models, and AI products and services using machine learning",
+          "source_id": "SRC-0043"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000075",
+      "tool_id": "TL-0004",
+      "field_path": "availability_status",
+      "statement": "Leonardo pricing page lists a FREE plan at $0 per month with a daily token allowance.",
+      "source_id": "SRC-0044",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "### FREE",
+          "source_id": "SRC-0044"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "$0 /month",
+          "source_id": "SRC-0044"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "Fast Tokens150 / day",
+          "source_id": "SRC-0044"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000076",
+      "tool_id": "TL-0004",
+      "field_path": "open_source_status",
+      "statement": "The vendor legal page fetched does not state the product's open-source status.",
+      "source_id": "SRC-0043",
+      "evidence_level": "E1",
+      "state": "UNKNOWN",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "value": "UNKNOWN",
+        "note": "not stated; absence is not evidence"
+      },
+      "evidence": []
     }
   ],
   "sources": [
@@ -220,19 +344,55 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:33a13bbf95d45bdd60a826e535e2d0d99650922600cf79e411480c456b4a9e2e",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0042",
+      "url": "https://docs.leonardo.ai/",
+      "final_url": "https://docs.leonardo.ai/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Leonardo.Ai",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:61d8492cdafedeb4c8ba709dce13b0edd133e462a00559fc61cf5ed1f46e7191",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0043",
+      "url": "https://leonardo.ai/privacy-policy",
+      "final_url": "https://leonardo.ai/privacy-policy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Leonardo.Ai",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:f47e3de4df29e09ceafd5dcdf3f9da279c666d33fbe63b609df2f394d21a3561",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0044",
+      "url": "https://leonardo.ai/pricing",
+      "final_url": "https://leonardo.ai/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Leonardo.Ai",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:29fc02075e2a48c73aa82ac8224ee91c79a4ccebbe6196731b310648db66c447",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "HIGH",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.43,
+    "completeness": 0.86,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
     "missing_required_fields": [
-      "key_features",
-      "privacy_notes",
-      "availability_status",
       "open_source_status"
     ],
     "note": "Research confidence only. It is not an editorial rating and not a probability."

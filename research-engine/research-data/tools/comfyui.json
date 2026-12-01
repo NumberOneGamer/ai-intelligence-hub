@@ -12,7 +12,7 @@
   "editorial_status": "RESEARCHING",
   "record_version": 1,
   "created_at": "2026-11-30T21:02:08Z",
-  "updated_at": "2026-11-30T21:02:08Z",
+  "updated_at": "2026-12-01T02:08:00Z",
   "record": {
     "official_domains": [
       "comfy.org"
@@ -41,7 +41,9 @@
     ],
     "use_case_summary": "Node-graph interface for running image, video and audio generation models locally.",
     "record_status_note": "Field values in this record are PROPOSED from the claims below; none is VERIFIED.",
-    "is_illustrative_note": "Real product; record is research output, not approved content."
+    "is_illustrative_note": "Real product; record is research output, not approved content.",
+    "editorial_hold_reason": "awaiting human verification: every claim is PROPOSED or UNKNOWN; only a human can set VERIFIED (research-engine README)",
+    "research_refreshed_at": "2026-12-01T02:08:00Z"
   },
   "aliases": [],
   "claims": [
@@ -148,6 +150,156 @@
           "source_id": "SRC-0006"
         }
       ]
+    },
+    {
+      "claim_id": "CLM-000058",
+      "tool_id": "TL-0003",
+      "field_path": "pricing_details",
+      "statement": "Comfy Cloud pricing page lists a $0 tier with 5 free runs and a paid Standard plan; the local ComfyUI app is not priced on this page.",
+      "source_id": "SRC-0033",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "cloud_free_runs": 5
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "$0",
+          "source_id": "SRC-0033"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "5 free runs on Comfy Cloud Standard plan",
+          "source_id": "SRC-0033"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "After your 5 free runs, you’ll need a paid plan to keep using Comfy Cloud.",
+          "source_id": "SRC-0033"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000059",
+      "tool_id": "TL-0003",
+      "field_path": "free_plan_available",
+      "statement": "For Comfy Cloud, new users who sign up with Google or Github get 5 free runs; after that a paid plan is needed.",
+      "source_id": "SRC-0033",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V1",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "free": "limited trial runs on Comfy Cloud"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "For new users who sign up with Google or Github:",
+          "source_id": "SRC-0033"
+        },
+        {
+          "role": "PRIMARY",
+          "excerpt": "5 free runs on Comfy Cloud Standard plan",
+          "source_id": "SRC-0033"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000060",
+      "tool_id": "TL-0003",
+      "field_path": "api_availability",
+      "statement": "ComfyUI docs describe Comfy Router, one API endpoint with a single key for partner models.",
+      "source_id": "SRC-0034",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "api": "Comfy Router (partner models)"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Call partner models through one API endpoint with a single key",
+          "source_id": "SRC-0034"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000061",
+      "tool_id": "TL-0003",
+      "field_path": "privacy_notes",
+      "statement": "Comfy's privacy page says it does not sell personal information. It does not address model training in the text fetched.",
+      "source_id": "SRC-0035",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V3",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "sells_personal_info": false
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "We do not sell personal information.",
+          "source_id": "SRC-0035"
+        }
+      ]
+    },
+    {
+      "claim_id": "CLM-000062",
+      "tool_id": "TL-0003",
+      "field_path": "availability_status",
+      "statement": "ComfyUI docs offer installation on Windows, macOS and Linux.",
+      "source_id": "SRC-0034",
+      "evidence_level": "E2",
+      "state": "PROPOSED",
+      "proposed_by": "AI_ASSISTANT",
+      "verified_by": null,
+      "verified_at": null,
+      "expires_at": null,
+      "volatility": "V2",
+      "supersedes_id": null,
+      "created_at": "2026-12-01T02:08:00Z",
+      "updated_at": "2026-12-01T02:08:00Z",
+      "value": {
+        "availability": "GENERALLY_AVAILABLE"
+      },
+      "evidence": [
+        {
+          "role": "PRIMARY",
+          "excerpt": "Install ComfyUI on Windows, macOS, or Linux",
+          "source_id": "SRC-0034"
+        }
+      ]
     }
   ],
   "sources": [
@@ -176,22 +328,55 @@
       "verification_status": "CHECKED",
       "content_hash": "sha256:56c81a6b530cda2e2f4ec3b30380a4f7266f431fcc82bc219a64188d300592db",
       "notes": "Fetched 2026-11-30 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0033",
+      "url": "https://www.comfy.org/pricing",
+      "final_url": "https://www.comfy.org/pricing",
+      "source_type": "OFFICIAL_PRICING",
+      "publisher": "Comfy Org",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:a9e19f6cd2008c8c716788e82eb3e8d5f63988b8e2041ddb8b5f41739a2edce9",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0034",
+      "url": "https://docs.comfy.org/",
+      "final_url": "https://docs.comfy.org/",
+      "source_type": "OFFICIAL_DOCS",
+      "publisher": "Comfy Org",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:27ba7a289464aa2eb000bf55c5505158251cbcf11bb89924d56dba7beedf923d",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
+    },
+    {
+      "source_id": "SRC-0035",
+      "url": "https://www.comfy.org/privacy",
+      "final_url": "https://www.comfy.org/privacy",
+      "source_type": "OFFICIAL_LEGAL",
+      "publisher": "Comfy Org",
+      "accessed_at": "2026-12-01T02:05:00Z",
+      "http_status": null,
+      "reliability": "R1",
+      "verification_status": "CHECKED",
+      "content_hash": "sha256:955e96f32bbdecf7d9189b28970d6e424068538d32e3027317a909cc5136687e",
+      "notes": "Fetched 2026-12-01 with the platform web_fetch tool (Markdown text, HTTP status not reported)."
     }
   ],
   "research_confidence": {
-    "label": "LOW",
+    "label": "HIGH",
     "source_authority_r1_share": 1.0,
-    "completeness": 0.29,
+    "completeness": 1.0,
     "oldest_source_age_days": 0,
     "fields_with_2plus_sources": 0,
     "open_conflicts": 0,
-    "missing_required_fields": [
-      "pricing_details",
-      "free_plan_available",
-      "api_availability",
-      "privacy_notes",
-      "availability_status"
-    ],
+    "missing_required_fields": [],
     "note": "Research confidence only. It is not an editorial rating and not a probability."
   }
 }
