@@ -63,6 +63,14 @@ class T(unittest.TestCase):
         self.assertEqual(self.sends_to("-100PREMIUM"), [])
         self.assertEqual(self.q("SELECT status FROM pub_post")[0]["status"], "FAILED")
 
+    def test_old_approval_backlog_still_respects_daily_cap(self):
+        for i in range(5):
+            self.doc("doc-old%d" % i, "public", "<b>x%d</b>" % i)
+        for _ in range(6):
+            self.cron(PUB_ENABLED="true")
+        self.assertEqual(len(self.sends_to("-100PUBLIC")), 3)
+        self.assertEqual(self.q("SELECT count(*) n FROM pub_post WHERE status='QUEUED'")[0]["n"], 2)
+
     def test_daily_cap_is_per_channel(self):
         self.over["PUB_DAILY_CAP"] = "1"
         self.doc("doc-p1", "public", "<b>a</b>"); self.doc("doc-p2", "public", "<b>b</b>"); self.doc("doc-m1", "premium", "<b>c</b>")

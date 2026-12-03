@@ -132,7 +132,7 @@ class Publisher:
         since = iso(now - __import__("datetime").timedelta(hours=24))
         p = None
         for key in ("public", "premium"):               # the daily cap is per channel, so premium posts never use up the public cap
-            sent = await self.db.value("SELECT count(*) FROM pub_post WHERE channel_key=? AND status IN ('PUBLISHED','UNKNOWN','SENDING') AND approved_at>=?", (key, since))
+            sent = await self.db.value("SELECT count(*) FROM pub_post WHERE channel_key=? AND status IN ('PUBLISHED','UNPUBLISHED','UNKNOWN','SENDING') AND COALESCE(published_at, updated_at)>=?", (key, since))
             if sent >= self.cfg.pub_daily_cap:
                 continue
             res = await self.db.query("UPDATE pub_post SET status='SENDING', updated_at=? WHERE post_id=(SELECT post_id FROM pub_post WHERE status='QUEUED' AND channel_key=? ORDER BY post_id LIMIT 1) AND status='QUEUED' RETURNING *", (iso(now), key))
